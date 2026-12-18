@@ -73,7 +73,7 @@ C. Sa banque
 
 **En gros.** Ta pension a trois étages : la pension légale, celle de ton employeur, et ce que tu épargnes toi-même. Plus tu montes, moins c'est collectif.
 
-**Le chiffre.** Épargne-pension 2026 : jusqu'à 1 050 € par an, et l'État t'en rend 30 % en impôts.
+**Le chiffre.** Épargne-pension 2026 : jusqu'à 1 050 € par an, et l'État t'en rend 30 % en impôts.
 
 **Question.** L'épargne-pension que tu ouvres toi-même à ta banque, c'est quel pilier ?  
 A. Le 1er pilier  
@@ -82,7 +82,7 @@ C. Le 3e pilier ✅
 
 **Explication.** Le 1er pilier, c'est la pension légale ; le 2e, la pension complémentaire payée via ton employeur ; le 3e, ton épargne personnelle. On peut ouvrir une épargne-pension dès 18 ans.
 
-**Combat** (provisoire). Budget, 70 PV, coût 1 € : Premier Pilier (1 €, 20 dégâts) ; Avantage Fiscal (2 €, 40 dégâts, Récupère 1 € au tour suivant).
+**Combat** (provisoire). Budget, 70 PV, coût 1 € : Premier Pilier (1 €, 20 dégâts) ; Avantage Fiscal (2 €, 40 dégâts, Récupère 1 € au tour suivant).
 
 **Sources**
 
@@ -118,7 +118,7 @@ C. Le 3e pilier ✅
 
 **Explication.** La loi votée en 2015 fait passer l'âge légal à 66 ans en 2025, puis à 67 ans en 2030. Partir plus tôt reste possible sous conditions de carrière : c'est la pension anticipée.
 
-**Combat** (provisoire). Institution, 80 PV, coût 2 € : Tic Tac Légal (1 €, 20 dégâts) ; Report d'Âge (2 €, 40 dégâts, L'adversaire perd 1 € au tour suivant).
+**Combat** (provisoire). Institution, 80 PV, coût 2 € : Tic Tac Légal (1 €, 20 dégâts) ; Report d'Âge (2 €, 40 dégâts, L'adversaire perd 1 € au tour suivant).
 
 **Liée à :** Le Bonus-Malus (pensions-04)
 
@@ -158,7 +158,7 @@ C. Celui qui travaille après l'âge légal
 
 **Explication.** Pour éviter le malus, il faut notamment 35 ans de carrière avec assez de jours réellement travaillés ; il est prévu à partir de 2027. Le gouvernement et les patrons parlent d'une réforme nécessaire pour payer les pensions ; syndicats et opposition dénoncent une perte pour les carrières hachées, souvent celles des femmes.
 
-**Effet Actu en combat.** Pendant la partie, les cartes de type Solidarité coûtent 1 € de plus.
+**Effet Actu en combat.** Pendant la partie, les cartes de type Solidarité coûtent 1 € de plus.
 
 **Combat** (provisoire). Budget, 60 PV, coût 2 € : Malus (1 €, 30 dégâts) ; Bonus (2 €, 40 dégâts, +20 PV à une carte alliée).
 
@@ -195,7 +195,7 @@ C. Celui qui travaille après l'âge légal
 
 **En gros.** Avec une carrière assez longue, ta pension ne peut pas descendre sous un minimum. C'est la « pension minimum garantie ».
 
-**Le chiffre.** Mars 2026 : 2 305,44 € brut par mois pour un ménage, après une carrière complète de salarié.
+**Le chiffre.** Mars 2026 : 2 305,44 € brut par mois pour un ménage, après une carrière complète de salarié.
 
 **Question.** Vrai ou faux : Pour toucher la pension minimum garantie, il suffit d'avoir travaillé un an.  
 **Réponse :** Faux
@@ -231,7 +231,7 @@ C. Celui qui travaille après l'âge légal
 
 `pensions-06` · Rare · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** On vit plus longtemps et il y a plus de pensionnés : les dépenses sociales grimpent. Selon les experts, elles passeront de 25,7 % à 27,2 % du PIB entre 2025 et 2050.
+**En gros.** On vit plus longtemps et il y a plus de pensionnés : les dépenses sociales grimpent. Selon les experts, elles passeront de 25,7 % à 27,2 % du PIB entre 2025 et 2050.
 
 **À table.** Pour payer les pensions de demain : travailler plus longtemps, cotiser plus, ou toucher moins ?
 
@@ -240,7 +240,7 @@ A. La richesse produite par le pays en un an ✅
 B. Le budget de l'État  
 C. L'argent des pensionnés
 
-**Explication.** Le PIB mesure tout ce que le pays produit en un an. Dire que les dépenses sociales passent de 25,7 % à 27,2 % du PIB, c'est dire qu'elles prendront une part un peu plus grande de cette richesse.
+**Explication.** Le PIB mesure tout ce que le pays produit en un an. Dire que les dépenses sociales passent de 25,7 % à 27,2 % du PIB, c'est dire qu'elles prendront une part un peu plus grande de cette richesse.
 
 **Combat** (provisoire). Budget, 90 PV, coût 2 € : Papy-Boom (2 €, 40 dégâts) ; Grain de Sable (3 €, 60 dégâts, Bloque une attaque de type Solidarité).
 

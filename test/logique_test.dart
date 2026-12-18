@@ -66,6 +66,26 @@ void main() {
       }
     });
 
+    test('les montants ne se coupent pas en fin de ligne', () {
+      // Espace insécable entre les milliers et devant € ou % : « 1 194 € ».
+      final coupe = RegExp(r'\d (\d{3}(?!\d)|[€%])');
+      for (final carte in catalogue.cartes) {
+        final textes = [
+          carte.enGros,
+          carte.encadre.texte,
+          carte.question.texte,
+          carte.question.explication,
+        ];
+        for (final texte in textes) {
+          expect(
+            coupe.hasMatch(texte),
+            isFalse,
+            reason: '${carte.id} : $texte',
+          );
+        }
+      }
+    });
+
     test('« En gros » tient en deux phrases', () {
       for (final carte in catalogue.cartes) {
         final phrases = RegExp(r'[.!?…](\s|$)').allMatches(carte.enGros);

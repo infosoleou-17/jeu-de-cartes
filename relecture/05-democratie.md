@@ -161,9 +161,9 @@ C. Le projet a été abandonné
 
 **Explication.** En avril puis en juillet 2026, le Sénat et la Chambre ont voté la révision de l'article 195 de la Constitution, qui ouvre la voie. Pour les partisans, c'est une économie et une simplification ; pour les opposants, on perd un lieu de dialogue entre Communautés.
 
-**Effet Actu en combat.** Pendant la partie, les cartes de type Institution coûtent 1 € de plus.
+**Effet Actu en combat.** Pendant la partie, les cartes de type Institution coûtent 1 € de plus.
 
-**Combat** (provisoire). Institution, 60 PV, coût 2 € : Article 195 (1 €, 30 dégâts) ; Dernière Séance (3 €, 60 dégâts, Si cette carte est KO, l'adversaire gagne 1 €).
+**Combat** (provisoire). Institution, 60 PV, coût 2 € : Article 195 (1 €, 30 dégâts) ; Dernière Séance (3 €, 60 dégâts, Si cette carte est KO, l'adversaire gagne 1 €).
 
 **Liée à :** La Septième Réforme ? (institutions-04)
 
@@ -241,7 +241,7 @@ C. Le projet a été abandonné
 
 **Explication.** Les sièges sont répartis à la proportionnelle et chaque parti ne se présente que d'un côté de la frontière linguistique. Il faut donc toujours une coalition de plusieurs partis, ce qui peut prendre très longtemps.
 
-**Combat** (provisoire). Institution, 100 PV, coût 3 € : Note du Formateur (1 €, 10 dégâts, L'adversaire passe son prochain tour à 50 % de chance) ; Coalition (2 €, 50 dégâts).
+**Combat** (provisoire). Institution, 100 PV, coût 3 € : Note du Formateur (1 €, 10 dégâts, L'adversaire passe son prochain tour à 50 % de chance) ; Coalition (2 €, 50 dégâts).
 
 **Liée à :** Le Compromis à la Belge (institutions-06)
 

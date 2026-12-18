@@ -33,12 +33,12 @@ Le comité est pluraliste : ses membres viennent d'horizons et de sensibilités 
 
 **En gros.** Chez le généraliste, ta mutuelle paie presque tout. Ce qui reste pour toi s'appelle le « ticket modérateur ».
 
-**Le chiffre.** Une consultation coûte environ 34 €. Avec un DMG, tu paies 4 € (1 € si tu es BIM).
+**Le chiffre.** Une consultation coûte environ 34 €. Avec un DMG, tu paies 4 € (1 € si tu es BIM).
 
 **Question.** Vrai ou faux : Avoir un dossier médical global (DMG) chez ton généraliste rend la consultation moins chère.  
 **Réponse :** Vrai
 
-**Explication.** Le DMG, c'est ton dossier tenu par un généraliste attitré. Chez lui (ou dans son cabinet de groupe), ta part tombe à 4 €, et à 1 € si tu es BIM, c'est-à-dire bénéficiaire de l'intervention majorée.
+**Explication.** Le DMG, c'est ton dossier tenu par un généraliste attitré. Chez lui (ou dans son cabinet de groupe), ta part tombe à 4 €, et à 1 € si tu es BIM, c'est-à-dire bénéficiaire de l'intervention majorée.
 
 **Combat** (provisoire). Budget, 70 PV, coût 1 € : Ticket Modérateur (1 €, 20 dégâts) ; Dossier Fidélité (2 €, 40 dégâts, +10 PV si une carte Sécurité sociale est en jeu).
 
@@ -72,7 +72,7 @@ Le comité est pluraliste : ses membres viennent d'horizons et de sensibilités 
 
 **En gros.** Un médecin « conventionné » applique les tarifs négociés entre médecins et mutuelles. Un non-conventionné peut te demander plus : des suppléments.
 
-**Le chiffre.** Pour 2026-2027 : 92 % des généralistes et 81 % des spécialistes sont conventionnés.
+**Le chiffre.** Pour 2026-2027 : 92 % des généralistes et 81 % des spécialistes sont conventionnés.
 
 **Question.** Comment savoir si ton médecin applique les tarifs officiels ?  
 A. Il porte une blouse blanche  
@@ -121,7 +121,7 @@ C. Catégorie C
 
 **Explication.** La catégorie A regroupe les médicaments vitaux, comme l'insuline : tu paies au maximum quelques euros. En B et en C, ta part augmente, avec un plafond par boîte ; en Cs et Cx, pas de plafond.
 
-**Combat** (provisoire). Solidarité, 80 PV, coût 2 € : Catégorie A (1 €, 30 dégâts) ; Générique (2 €, 40 dégâts, Le prochain coût de ta carte baisse de 1 €).
+**Combat** (provisoire). Solidarité, 80 PV, coût 2 € : Catégorie A (1 €, 30 dégâts) ; Générique (2 €, 40 dégâts, Le prochain coût de ta carte baisse de 1 €).
 
 **Sources**
 
@@ -160,7 +160,7 @@ C. Une taxe payée par l'hôpital
 
 **Explication.** Un médecin non conventionné peut facturer plus que le tarif officiel, et ta mutuelle ne rembourse pas ce supplément. Pour les uns, c'est la liberté du médecin et le prix de la qualité ; pour les autres, un frein à l'accès aux soins.
 
-**Effet Actu en combat.** Pendant la partie, les cartes de type Budget coûtent 1 € de plus.
+**Effet Actu en combat.** Pendant la partie, les cartes de type Budget coûtent 1 € de plus.
 
 **Combat** (provisoire). Budget, 60 PV, coût 2 € : Supplément (1 €, 30 dégâts) ; Loi-Cadre (3 €, 60 dégâts, Bloque une attaque de type Budget au tour suivant).
 
@@ -202,7 +202,7 @@ C. Une taxe payée par l'hôpital
 **Question.** Vrai ou faux : Le plafond du maximum à facturer est le même pour tous les ménages.  
 **Réponse :** Faux
 
-**Explication.** Le plafond dépend des revenus du ménage. En 2026, il commence à 270,60 € par an pour les revenus les plus bas et monte avec les revenus.
+**Explication.** Le plafond dépend des revenus du ménage. En 2026, il commence à 270,60 € par an pour les revenus les plus bas et monte avec les revenus.
 
 **Combat** (provisoire). Droits, 100 PV, coût 3 € : Compteur Annuel (1 €, 10 dégâts, +10 PV à toutes tes cartes Santé) ; Bouclier (2 €, 40 dégâts).
 
@@ -242,7 +242,7 @@ C. Une taxe payée par l'hôpital
 
 **Explication.** Le fédéral gère surtout l'assurance maladie et le financement des hôpitaux ; les Communautés et Régions s'occupent par exemple de la prévention et des maisons de repos. Les uns jugent ce partage trop compliqué, surtout depuis le Covid ; les autres y voient une santé plus proche des gens.
 
-**Combat** (provisoire). Institution, 90 PV, coût 2 € : Conférence Interministérielle (2 €, 30 dégâts, L'adversaire passe son prochain tour à 50 % de chance) ; Neuf Signatures (3 €, 60 dégâts).
+**Combat** (provisoire). Institution, 90 PV, coût 2 € : Conférence Interministérielle (2 €, 30 dégâts, L'adversaire passe son prochain tour à 50 % de chance) ; Neuf Signatures (3 €, 60 dégâts).
 
 **Liée à :** famille Institutions, Le Code Postal Magique (secu-05)
 

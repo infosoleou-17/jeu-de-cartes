@@ -14,7 +14,9 @@
     { "id": "pensions", "numero": 3, "nom": "Pensions", "couleur": "#D7FF3A", "nb_cartes": 6 },
     { "id": "institutions", "numero": 4, "nom": "Institutions", "couleur": "#2D3BFF", "nb_cartes": 6 },
     { "id": "democratie", "numero": 5, "nom": "Démocratie et vote", "couleur": "#FF4FA0", "nb_cartes": 6 },
-    { "id": "justice", "numero": 6, "nom": "Justice", "couleur": "#D7FF3A", "nb_cartes": 6 }
+    { "id": "justice", "numero": 6, "nom": "Justice", "couleur": "#D7FF3A", "nb_cartes": 6 },
+    { "id": "impots", "numero": 7, "nom": "Impôts et budget", "couleur": "#2D3BFF", "nb_cartes": 6 },
+    { "id": "education", "numero": 8, "nom": "Éducation", "couleur": "#FF4FA0", "nb_cartes": 6 }
   ],
   "cartes": [
     {
@@ -27,13 +29,13 @@
       "encadre": {
         "type": "chiffre",
         "titre": "Le chiffre",
-        "texte": "Sur 100 € brut : 13,07 € de toi, et environ 25 € de ton patron."
+        "texte": "Sur 100 € brut : 13,07 € de toi, et environ 25 € de ton patron."
       },
       "question": {
         "type": "vrai_faux",
         "texte": "Seul le travailleur paie des cotisations sociales.",
         "reponse": false,
-        "explication": "L'employeur paie aussi, et même davantage : environ 25 % du brut, contre 13,07 % pour le travailleur. L'État complète le financement."
+        "explication": "L'employeur paie aussi, et même davantage : environ 25 % du brut, contre 13,07 % pour le travailleur. L'État complète le financement."
       },
       "stats": {
         "type": "Solidarité",
@@ -110,7 +112,7 @@
         "pv": 70,
         "cout": 1,
         "attaques": [
-          { "nom": "Ticket N° 487", "cout": 1, "degats": 20, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
+          { "nom": "Ticket N° 487", "cout": 1, "degats": 20, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
           { "nom": "Remboursement", "cout": 2, "degats": 40 }
         ]
       },
@@ -237,13 +239,13 @@
       "encadre": {
         "type": "chiffre",
         "titre": "Le chiffre",
-        "texte": "Une consultation coûte environ 34 €. Avec un DMG, tu paies 4 € (1 € si tu es BIM)."
+        "texte": "Une consultation coûte environ 34 €. Avec un DMG, tu paies 4 € (1 € si tu es BIM)."
       },
       "question": {
         "type": "vrai_faux",
         "texte": "Avoir un dossier médical global (DMG) chez ton généraliste rend la consultation moins chère.",
         "reponse": true,
-        "explication": "Le DMG, c'est ton dossier tenu par un généraliste attitré. Chez lui (ou dans son cabinet de groupe), ta part tombe à 4 €, et à 1 € si tu es BIM, c'est-à-dire bénéficiaire de l'intervention majorée."
+        "explication": "Le DMG, c'est ton dossier tenu par un généraliste attitré. Chez lui (ou dans son cabinet de groupe), ta part tombe à 4 €, et à 1 € si tu es BIM, c'est-à-dire bénéficiaire de l'intervention majorée."
       },
       "stats": {
         "type": "Budget",
@@ -273,7 +275,7 @@
       "encadre": {
         "type": "chiffre",
         "titre": "Le chiffre",
-        "texte": "Pour 2026-2027 : 92 % des généralistes et 81 % des spécialistes sont conventionnés."
+        "texte": "Pour 2026-2027 : 92 % des généralistes et 81 % des spécialistes sont conventionnés."
       },
       "question": {
         "type": "choix",
@@ -325,7 +327,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Catégorie A", "cout": 1, "degats": 30 },
-          { "nom": "Générique", "cout": 2, "degats": 40, "effet": "Le prochain coût de ta carte baisse de 1 €" }
+          { "nom": "Générique", "cout": 2, "degats": 40, "effet": "Le prochain coût de ta carte baisse de 1 €" }
         ]
       },
       "sources": [
@@ -365,7 +367,7 @@
           { "nom": "Loi-Cadre", "cout": 3, "degats": 60, "effet": "Bloque une attaque de type Budget au tour suivant" }
         ]
       },
-      "effet_actu": "Pendant la partie, les cartes de type Budget coûtent 1 € de plus.",
+      "effet_actu": "Pendant la partie, les cartes de type Budget coûtent 1 € de plus.",
       "liens": ["sante-02"],
       "sources": [
         { "titre": "Le Spécialiste : la Chambre adopte la loi-cadre Vandenbroucke (2026)", "url": "https://www.lespecialiste.be/fr/actualites/loi-cadre-vandenbroucke-la-chambre-adopte-le-texte-majorite-contre-opposition.html" },
@@ -392,7 +394,7 @@
         "type": "vrai_faux",
         "texte": "Le plafond du maximum à facturer est le même pour tous les ménages.",
         "reponse": false,
-        "explication": "Le plafond dépend des revenus du ménage. En 2026, il commence à 270,60 € par an pour les revenus les plus bas et monte avec les revenus."
+        "explication": "Le plafond dépend des revenus du ménage. En 2026, il commence à 270,60 € par an pour les revenus les plus bas et monte avec les revenus."
       },
       "stats": {
         "type": "Droits",
@@ -436,7 +438,7 @@
         "pv": 90,
         "cout": 2,
         "attaques": [
-          { "nom": "Conférence Interministérielle", "cout": 2, "degats": 30, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
+          { "nom": "Conférence Interministérielle", "cout": 2, "degats": 30, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
           { "nom": "Neuf Signatures", "cout": 3, "degats": 60 }
         ]
       },
@@ -497,7 +499,7 @@
       "encadre": {
         "type": "chiffre",
         "titre": "Le chiffre",
-        "texte": "Épargne-pension 2026 : jusqu'à 1 050 € par an, et l'État t'en rend 30 % en impôts."
+        "texte": "Épargne-pension 2026 : jusqu'à 1 050 € par an, et l'État t'en rend 30 % en impôts."
       },
       "question": {
         "type": "choix",
@@ -512,7 +514,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Premier Pilier", "cout": 1, "degats": 20 },
-          { "nom": "Avantage Fiscal", "cout": 2, "degats": 40, "effet": "Récupère 1 € au tour suivant" }
+          { "nom": "Avantage Fiscal", "cout": 2, "degats": 40, "effet": "Récupère 1 € au tour suivant" }
         ]
       },
       "sources": [
@@ -548,7 +550,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Tic Tac Légal", "cout": 1, "degats": 20 },
-          { "nom": "Report d'Âge", "cout": 2, "degats": 40, "effet": "L'adversaire perd 1 € au tour suivant" }
+          { "nom": "Report d'Âge", "cout": 2, "degats": 40, "effet": "L'adversaire perd 1 € au tour suivant" }
         ]
       },
       "liens": ["pensions-04"],
@@ -588,7 +590,7 @@
           { "nom": "Bonus", "cout": 2, "degats": 40, "effet": "+20 PV à une carte alliée" }
         ]
       },
-      "effet_actu": "Pendant la partie, les cartes de type Solidarité coûtent 1 € de plus.",
+      "effet_actu": "Pendant la partie, les cartes de type Solidarité coûtent 1 € de plus.",
       "liens": ["pensions-03", "pensions-06"],
       "sources": [
         { "titre": "La DH : réforme des pensions, ce qui va changer (mai 2026)", "url": "https://www.dhnet.be/actu/belgique/2026/05/29/reforme-des-pensions-voici-ce-qui-va-vraiment-changer-pour-vous-EPAQA3SW55BM5GFBOWHHT6IF7Q/" },
@@ -609,7 +611,7 @@
       "encadre": {
         "type": "chiffre",
         "titre": "Le chiffre",
-        "texte": "Mars 2026 : 2 305,44 € brut par mois pour un ménage, après une carrière complète de salarié."
+        "texte": "Mars 2026 : 2 305,44 € brut par mois pour un ménage, après une carrière complète de salarié."
       },
       "question": {
         "type": "vrai_faux",
@@ -641,7 +643,7 @@
       "numero": 6,
       "nom": "Le Sablier Démographique",
       "rarete": "rare",
-      "en_gros": "On vit plus longtemps et il y a plus de pensionnés : les dépenses sociales grimpent. Selon les experts, elles passeront de 25,7 % à 27,2 % du PIB entre 2025 et 2050.",
+      "en_gros": "On vit plus longtemps et il y a plus de pensionnés : les dépenses sociales grimpent. Selon les experts, elles passeront de 25,7 % à 27,2 % du PIB entre 2025 et 2050.",
       "encadre": {
         "type": "a_table",
         "titre": "À table",
@@ -652,7 +654,7 @@
         "texte": "Le PIB, utilisé pour mesurer ces dépenses, c'est…",
         "choix": ["La richesse produite par le pays en un an", "Le budget de l'État", "L'argent des pensionnés"],
         "reponse": 0,
-        "explication": "Le PIB mesure tout ce que le pays produit en un an. Dire que les dépenses sociales passent de 25,7 % à 27,2 % du PIB, c'est dire qu'elles prendront une part un peu plus grande de cette richesse."
+        "explication": "Le PIB mesure tout ce que le pays produit en un an. Dire que les dépenses sociales passent de 25,7 % à 27,2 % du PIB, c'est dire qu'elles prendront une part un peu plus grande de cette richesse."
       },
       "stats": {
         "type": "Budget",
@@ -757,7 +759,7 @@
       "encadre": {
         "type": "chiffre",
         "titre": "Le chiffre",
-        "texte": "En 1977, les fusions font passer la Belgique de 2 359 à 596 communes. D'autres fusions ont suivi en 2019 et en 2025."
+        "texte": "En 1977, les fusions font passer la Belgique de 2 359 à 596 communes. D'autres fusions ont suivi en 2019 et en 2025."
       },
       "question": {
         "type": "vrai_faux",
@@ -807,7 +809,7 @@
         "pv": 60,
         "cout": 3,
         "attaques": [
-          { "nom": "Article 195", "cout": 2, "degats": 40, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
+          { "nom": "Article 195", "cout": 2, "degats": 40, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
           { "nom": "Deux Tiers", "cout": 3, "degats": 70 }
         ]
       },
@@ -1030,10 +1032,10 @@
         "cout": 2,
         "attaques": [
           { "nom": "Article 195", "cout": 1, "degats": 30 },
-          { "nom": "Dernière Séance", "cout": 3, "degats": 60, "effet": "Si cette carte est KO, l'adversaire gagne 1 €" }
+          { "nom": "Dernière Séance", "cout": 3, "degats": 60, "effet": "Si cette carte est KO, l'adversaire gagne 1 €" }
         ]
       },
-      "effet_actu": "Pendant la partie, les cartes de type Institution coûtent 1 € de plus.",
+      "effet_actu": "Pendant la partie, les cartes de type Institution coûtent 1 € de plus.",
       "liens": ["institutions-04"],
       "sources": [
         { "titre": "RTBF : la Chambre approuve la révision de l'article 195 (juillet 2026)", "url": "https://www.rtbf.be/article/reforme-du-senat-la-chambre-approuve-la-revision-de-l-article-195-de-la-constitution-11751850" },
@@ -1103,7 +1105,7 @@
         "pv": 100,
         "cout": 3,
         "attaques": [
-          { "nom": "Note du Formateur", "cout": 1, "degats": 10, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
+          { "nom": "Note du Formateur", "cout": 1, "degats": 10, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
           { "nom": "Coalition", "cout": 2, "degats": 50 }
         ]
       },
@@ -1183,7 +1185,7 @@
       "liens": ["institutions-03"],
       "sources": [
         { "titre": "Police.be : structure de la police locale", "url": "https://www.police.be/5284/propos/organisation-policiere/structure-de-la-police-locale" },
-        { "titre": "La DH : il manque plus de 1 300 agents de quartier (novembre 2026)", "url": "https://www.dhnet.be/dernieres-depeches/2026/11/23/il-manque-plus-de-1300-agents-de-quartier-XFEJOYISXBD4NCTBXQD7J7LZZQ/" }
+        { "titre": "La DH : il manque plus de 1 300 agents de quartier (novembre 2026)", "url": "https://www.dhnet.be/dernieres-depeches/2026/11/23/il-manque-plus-de-1300-agents-de-quartier-XFEJOYISXBD4NCTBXQD7J7LZZQ/" }
       ],
       "maj": "2026-12-18",
       "illustration": "justice-02.svg",
@@ -1233,7 +1235,7 @@
       "numero": 4,
       "nom": "Le Matelas au Sol",
       "rarete": "actu",
-      "en_gros": "Les prisons belges sont pleines à craquer. En juin 2026, 13 617 détenus pour 11 064 places, et 671 dormaient sur un matelas posé par terre.",
+      "en_gros": "Les prisons belges sont pleines à craquer. En juin 2026, 13 617 détenus pour 11 064 places, et 671 dormaient sur un matelas posé par terre.",
       "encadre": {
         "type": "cliche_vs_cliche",
         "titre": "Cliché vs cliché",
@@ -1241,10 +1243,10 @@
       },
       "question": {
         "type": "choix",
-        "texte": "En juin 2026, combien de détenus y avait-il pour environ 11 000 places ?",
-        "choix": ["Environ 9 000", "Environ 13 600", "Environ 20 000"],
+        "texte": "En juin 2026, combien de détenus y avait-il pour environ 11 000 places ?",
+        "choix": ["Environ 9 000", "Environ 13 600", "Environ 20 000"],
         "reponse": 1,
-        "explication": "Le gouvernement mise sur de nouvelles places, dont 1 300 annoncées en 2026. Des organisations de droits humains demandent plutôt de réduire le nombre de détenus, avec plus de peines alternatives."
+        "explication": "Le gouvernement mise sur de nouvelles places, dont 1 300 annoncées en 2026. Des organisations de droits humains demandent plutôt de réduire le nombre de détenus, avec plus de peines alternatives."
       },
       "stats": {
         "type": "Droits",
@@ -1259,7 +1261,7 @@
       "liens": ["justice-01"],
       "sources": [
         { "titre": "L'Avenir : surpopulation carcérale, les normes non respectées (décembre 2026)", "url": "https://www.lavenir.net/actu/belgique/2026/12/10/surpopulation-carcerale-les-normes-des-cellules-que-la-belgique-ne-respecte-pas-UWYS2IALLVA5PHCC7BQP3BJIHQ/" },
-        { "titre": "La Libre : 1 300 places supplémentaires en prison (août 2026)", "url": "https://www.lalibre.be/belgique/judiciaire/2026/08/02/le-gouvernement-veut-creer-1300-places-supplementaires-en-prison-pour-lutter-contre-la-surpopulation-carcerale-GO7G6EWXV5F6LGVUDLNFZGBPVE/" },
+        { "titre": "La Libre : 1 300 places supplémentaires en prison (août 2026)", "url": "https://www.lalibre.be/belgique/judiciaire/2026/08/02/le-gouvernement-veut-creer-1300-places-supplementaires-en-prison-pour-lutter-contre-la-surpopulation-carcerale-GO7G6EWXV5F6LGVUDLNFZGBPVE/" },
         { "titre": "Institut fédéral des droits humains : surpopulation carcérale", "url": "https://institutfederaldroitshumains.be/fr/publications/communication-au-conseil-de-leurope-sur-la-surpopulation-carcerale" }
       ],
       "maj": "2026-12-18",
@@ -1339,6 +1341,450 @@
       ],
       "maj": "2026-12-18",
       "illustration": "justice-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "impots-01",
+      "famille": "impots",
+      "numero": 1,
+      "nom": "L'Escalier Fiscal",
+      "rarete": "commune",
+      "en_gros": "L'impôt sur le revenu monte par marches, de 25 % à 50 %. Chaque taux ne touche que la partie de ton revenu qui se trouve sur sa marche.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "Si tu atteins la tranche à 50 %, tout ton salaire est taxé à 50 %. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Ton revenu dépasse le seuil de la tranche à 50 %. Qu'est-ce qui est taxé à 50 % ?",
+        "choix": ["Tout ton revenu", "Seulement la partie au-dessus du seuil", "Rien, c'est une légende"],
+        "reponse": 1,
+        "explication": "Le barème est progressif : la première partie de ton revenu n'est pas taxée du tout, puis chaque tranche a son taux. Ta commune ajoute ensuite sa propre taxe additionnelle."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Première Marche", "cout": 1, "degats": 20 },
+          { "nom": "Tranche à 50 %", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["impots-05"],
+      "sources": [
+        { "titre": "Wolters Kluwer : réforme de l'impôt des personnes physiques (août 2026)", "url": "https://www.wolterskluwer.com/fr-be/expert-insights/personal-income-tax-reform" },
+        { "titre": "SPF Finances : document préparatoire de la déclaration (PDF)", "url": "https://fin.belgium.be/sites/default/files/media/documents/part01fr.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "impots-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "impots-02",
+      "famille": "impots",
+      "numero": 2,
+      "nom": "Le Ticket de Caisse",
+      "rarete": "commune",
+      "en_gros": "Chaque fois que tu achètes quelque chose, tu paies un impôt sans le voir : la TVA. Le taux normal est de 21 %, avec des taux réduits de 12 % et 6 %.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Sur un jeu vidéo à 60 €, environ 10,41 € partent en TVA."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Quel est le taux normal de TVA en Belgique ?",
+        "choix": ["6 %", "12 %", "21 %"],
+        "reponse": 2,
+        "explication": "Le taux de 21 % s'applique par défaut : vêtements, électronique, meubles… Des taux réduits existent, par exemple 12 % pour les repas au restaurant (hors boissons) et 6 % pour certains travaux dans un logement ancien."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 70,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Code-Barres", "cout": 1, "degats": 20 },
+          { "nom": "21 %", "cout": 2, "degats": 40, "effet": "L'adversaire perd 1 € au tour suivant" }
+        ]
+      },
+      "sources": [
+        { "titre": "La Libre : pourquoi il est si délicat de toucher à la TVA", "url": "https://www.lalibre.be/belgique/politique-belge/pourquoi-il-est-si-delicat-de-toucher-a-la-tva-en-belgique-5BPHPYWXLBG2FA5Z2GLZC3IWPI/" },
+        { "titre": "BDO : changements de TVA en Belgique en 2026 (en anglais)", "url": "https://www.bdo.global/en-gb/insights/tax/indirect-tax/belgium-vat-and-excise-duty-changes-in-2026" }
+      ],
+      "liens": [],
+      "maj": "2026-12-18",
+      "illustration": "impots-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "impots-03",
+      "famille": "impots",
+      "numero": 3,
+      "nom": "La Montagne de Dettes",
+      "rarete": "commune",
+      "en_gros": "Chaque année, l'État dépense plus qu'il ne gagne : c'est le déficit. Il emprunte la différence, et ces emprunts s'empilent : c'est la dette.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Fin 2025 : une dette de 107,9 % du PIB et un déficit de 5,2 %, le plus gros de la zone euro."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Le « déficit » de l'État, c'est…",
+        "choix": ["Ce qu'il dépense en plus de ce qu'il gagne en un an", "Le total de tout ce qu'il doit", "Les impôts que personne n'a payés"],
+        "reponse": 0,
+        "explication": "Le déficit se mesure sur une année ; la dette, c'est l'addition de tous les déficits passés. Pour les uns, il faut réduire vite les dépenses ; pour les autres, couper trop fort freine l'économie et les services publics."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Intérêts", "cout": 1, "degats": 20, "effet": "+10 dégâts à chaque tour où la carte reste en jeu" },
+          { "nom": "Plan d'Économies", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["pensions-06"],
+      "sources": [
+        { "titre": "La DH : le plus gros déficit de la zone euro (avril 2026)", "url": "https://www.dhnet.be/actu/economie/2026/04/22/la-belgique-affichait-lannee-derniere-le-plus-gros-deficit-budgetaire-de-la-zone-euro-ZARSIRABUZE5RCIB5BGT2FX4ME/" },
+        { "titre": "La Libre : 14 milliards à trouver d'ici 2028, selon la Banque nationale (juin 2026)", "url": "https://www.lalibre.be/economie/conjoncture/2026/06/12/il-faut-trouver-14-milliards-dici-fin-2028-pour-arriver-a-un-deficit-tenable-estime-la-banque-nationale-UPX5DADVT5DCVCCEA2QFMJVSWI/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "impots-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "impots-04",
+      "famille": "impots",
+      "numero": 4,
+      "nom": "La Taxe des Plus-Values",
+      "rarete": "actu",
+      "en_gros": "Depuis le 1er janvier 2026, le bénéfice fait en revendant des actions ou des fonds est taxé à 10 %. Les 10 000 premiers euros de bénéfice par an et par personne sont exonérés.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Enfin les riches paient leur part ! » ou « On punit ceux qui épargnent et investissent ! » Et toi ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Depuis 2026, quand tu revends des actions avec un gros bénéfice, une partie de ce bénéfice peut être taxée.",
+        "reponse": true,
+        "explication": "La taxe, votée à la Chambre en avril 2026, prélève 10 % au-delà de l'exonération annuelle. Ses partisans y voient plus de justice entre revenus du travail et du capital ; ses opposants craignent qu'elle décourage l'investissement."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "10 %", "cout": 1, "degats": 30 },
+          { "nom": "Exonération", "cout": 2, "degats": 40, "effet": "Annule la prochaine attaque de type Budget" }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Budget gagnent 10 PV.",
+      "liens": ["impots-06"],
+      "sources": [
+        { "titre": "La DH : la Chambre adopte la taxe sur les plus-values (avril 2026)", "url": "https://www.dhnet.be/actu/monde/2026/04/03/cest-officiel-la-chambre-adopte-la-taxe-sur-les-plus-values-6X6L6RXRM5DSFNCF2MC566VTUE/" },
+        { "titre": "RTBF : près de 290 millions déjà récoltés", "url": "https://www.rtbf.be/article/taxe-sur-les-plus-values-pres-de-290-millions-d-euros-deja-recoltes-l-objectif-2026-depasse-11823919" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "impots-04.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "impots-05",
+      "famille": "impots",
+      "numero": 5,
+      "nom": "Le Code Postal Fiscal",
+      "rarete": "rare",
+      "en_gros": "Ta commune ajoute sa propre taxe à ton impôt sur le revenu : les « additionnels communaux ». Chaque conseil communal choisit son taux.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Deux voisins, même salaire, mais de part et d'autre d'une limite communale : même impôt ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Toutes les communes appliquent la même taxe additionnelle sur ton impôt.",
+        "reponse": false,
+        "explication": "Chaque commune vote son taux, souvent entre 6 et 9 % de l'impôt fédéral. En 2026, 24 communes wallonnes l'ont augmenté pour équilibrer leur budget."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Additionnel", "cout": 1, "degats": 20, "effet": "+10 dégâts si une carte Institution est en jeu" },
+          { "nom": "Conseil Communal", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["institutions-03", "impots-01"],
+      "sources": [
+        { "titre": "Union des Villes et Communes de Wallonie : taux additionnels à l'IPP", "url": "https://uvcw.be/finances/etudes/art-1871" },
+        { "titre": "L'Avenir : 24 communes wallonnes ont augmenté leur taxe (février 2026)", "url": "https://www.lavenir.net/actu/belgique/politique/2026/02/13/impot-sur-les-personnes-physiques-24-communes-de-wallonie-ont-augmente-leur-taxe-sur-le-travail-entre-2025-et-2026-carte-et-tableau-2CV5IETMBVEZZLZNQNPQGQUSQY/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "impots-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "impots-06",
+      "famille": "impots",
+      "numero": 6,
+      "nom": "Le Champion du Monde",
+      "rarete": "rare",
+      "en_gros": "Selon l'OCDE, aucun pays ne taxe autant le salaire d'un célibataire moyen que la Belgique. Impôts et cotisations du travailleur et du patron prennent 52,5 % de ce que le travail coûte.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Moins taxer le travail : bonne idée ? Mais alors, qui paie à la place ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Selon l'OCDE, quel pays taxe le plus le salaire d'un célibataire moyen ?",
+        "choix": ["La France", "La Belgique", "La Suède"],
+        "reponse": 1,
+        "explication": "En 2025, la Belgique arrive en tête des 38 pays de l'OCDE, avec 52,5 % contre 35,1 % en moyenne. Ces prélèvements financent la sécu et les services publics ; certains veulent les baisser, d'autres taxer davantage le capital ou la consommation pour compenser."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Coin Fiscal", "cout": 2, "degats": 40 },
+          { "nom": "Médaille d'Or", "cout": 3, "degats": 70, "effet": "Coûte 1 € de moins si une carte Travail est en jeu" }
+        ]
+      },
+      "combo": { "avec": "impots-04", "effet": "Les dégâts de « La Taxe des Plus-Values » sont doublés pendant un tour" },
+      "liens": ["secu-01", "impots-04"],
+      "sources": [
+        { "titre": "OCDE : Les impôts sur les salaires 2026, vue d'ensemble", "url": "https://www.oecd.org/fr/publications/2026/04/taxing-wages-2026_d1f39986/full-report/overview_d93131c3.html" },
+        { "titre": "RTBF : un travailleur belge isolé reste le plus taxé de l'OCDE", "url": "https://www.rtbf.be/article/un-travailleur-belge-isole-reste-le-plus-taxe-des-pays-membres-de-l-ocde-11713674" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "impots-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "education-01",
+      "famille": "education",
+      "numero": 1,
+      "nom": "L'Appel du Matin",
+      "rarete": "commune",
+      "en_gros": "En Belgique, l'obligation scolaire va de 5 à 18 ans. Elle commence à 5 ans depuis la rentrée 2020.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "De 5 à 18 ans : 13 années d'obligation scolaire."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "En Belgique, aller physiquement à l'école est obligatoire.",
+        "reponse": false,
+        "explication": "Ce qui est obligatoire, c'est d'apprendre, pas forcément à l'école : l'enseignement à domicile est permis, mais contrôlé. Dès 15 ou 16 ans, l'obligation peut aussi se faire à temps partiel, en alternance avec un travail."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Sonnerie", "cout": 1, "degats": 20 },
+          { "nom": "Bulletin", "cout": 2, "degats": 40 }
+        ]
+      },
+      "liens": ["education-03"],
+      "sources": [
+        { "titre": "L'Avenir : l'école obligatoire dès 5 ans (2020)", "url": "https://www.lavenir.net/cnt/dmf20200708_01489626" },
+        { "titre": "Bruxelles-J : qu'est-ce que l'obligation scolaire ?", "url": "https://www.bruxelles-j.be/etudier-se-former/enseignement-secondaire/quest-ce-que-lobligation-scolaire/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "education-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "education-02",
+      "famille": "education",
+      "numero": 2,
+      "nom": "Les Trois Réseaux",
+      "rarete": "commune",
+      "en_gros": "Les écoles francophones sont organisées en réseaux : celles de la Fédération (WBE), celles des communes et provinces, et le « libre », surtout catholique. Toutes sont financées par la Fédération Wallonie-Bruxelles.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Environ 1 élève sur 2 fréquente une école du réseau libre."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Une école catholique financée par la Fédération Wallonie-Bruxelles fait partie de quel réseau ?",
+        "choix": ["Le libre subventionné", "Wallonie-Bruxelles Enseignement", "L'officiel subventionné"],
+        "reponse": 0,
+        "explication": "Le réseau libre regroupe les écoles organisées par des associations, en grande majorité catholiques. Elles suivent les mêmes programmes de base et sont gratuites, comme les écoles publiques."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Pouvoir Organisateur", "cout": 1, "degats": 20 },
+          { "nom": "Pacte Scolaire", "cout": 2, "degats": 40, "effet": "+10 PV à une carte Institution alliée" }
+        ]
+      },
+      "liens": ["institutions-02"],
+      "sources": [
+        { "titre": "Wallonie.be : comment s'organise l'enseignement ?", "url": "https://wallonie.be/fr/vivre-en-wallonie/etudes-et-formations/systeme-educatif" },
+        { "titre": "Eurydice : organisation du secteur éducatif privé", "url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/organisation-du-secteur-educatif-prive" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "education-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "education-03",
+      "famille": "education",
+      "numero": 3,
+      "nom": "Le Tronc Commun",
+      "rarete": "commune",
+      "en_gros": "Côté francophone, tous les élèves suivent le même programme jusqu'en 3e secondaire : c'est le « tronc commun ». Le choix d'une filière arrive plus tard.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "Avec le tronc commun, on choisit le général ou le technique dès 12 ans. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Avec le tronc commun, jusqu'à quelle année tous les élèves suivent-ils le même programme ?",
+        "choix": ["La 6e primaire", "La 3e secondaire", "La 6e secondaire"],
+        "reponse": 1,
+        "explication": "Le tronc commun, prévu par le Pacte pour un enseignement d'excellence, se met en place année après année. L'idée : retarder le choix d'orientation pour éviter les filières « de relégation »."
+      },
+      "stats": {
+        "type": "Solidarité",
+        "pv": 80,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Même Programme", "cout": 1, "degats": 20, "effet": "+10 PV à toutes tes cartes Éducation" },
+          { "nom": "Orientation", "cout": 2, "degats": 40 }
+        ]
+      },
+      "liens": ["education-04"],
+      "sources": [
+        { "titre": "Pacte pour un enseignement d'excellence : le tronc commun", "url": "https://pactepourunenseignementdexcellence.cfwb.be/mesures/le-tronc-commun-un-nouveau-parcours/" },
+        { "titre": "Ligue de l'Enseignement : ce qui change dans le secondaire", "url": "https://ligue-enseignement.be/education-enseignement/articles/breves/reforme-du-tronc-commun-en-belgique-ce-qui-change-dans-le-secondaire" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "education-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "education-04",
+      "famille": "education",
+      "numero": 4,
+      "nom": "Le Secondaire en Chantier",
+      "rarete": "actu",
+      "en_gros": "En octobre 2026, le gouvernement francophone a approuvé une réforme du début du secondaire. Le CE1D serait remplacé par le CESI et le redoublement redeviendrait possible.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Les profs sont toujours en grève ! » ou « Le gouvernement casse l'école ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Quel certificat doit remplacer le CE1D à la fin du tronc commun ?",
+        "choix": ["Le CEB", "Le CESI", "Le CESS"],
+        "reponse": 1,
+        "explication": "Le CESI, « certificat d'enseignement secondaire inférieur », est prévu par le projet approuvé en octobre 2026. Le gouvernement parle d'une réforme qui finalise le tronc commun ; des syndicats d'enseignants, en grève à plusieurs reprises en 2026, dénoncent ses effets sur l'emploi et les conditions de travail."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Décret", "cout": 1, "degats": 30 },
+          { "nom": "Grève", "cout": 2, "degats": 40, "effet": "Les deux joueurs passent leur prochain tour" }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Institution perdent 10 PV.",
+      "liens": ["education-03"],
+      "sources": [
+        { "titre": "L'Avenir : le gouvernement approuve la réforme du secondaire inférieur (octobre 2026)", "url": "https://www.lavenir.net/actu/belgique/politique/2026/10/23/cela-finalise-le-deploiement-du-tronc-commun-le-gouvernement-de-la-federation-approuve-la-reforme-du-secondaire-inferieur-SBBGD4KIJVEBPA4JIQSJD6LNIE/" },
+        { "titre": "La DH : réforme du secondaire inférieur (octobre 2026)", "url": "https://www.dhnet.be/actu/belgique/2026/10/23/reforme-du-secondaire-inferieur-le-gouvernement-de-la-fwb-approuve-le-decret-et-adapte-le-tronc-commun-DOEHIPLAS5AFNAVJTAGP4KJ3LI/" },
+        { "titre": "L'Avenir : limiter l'impact de la réforme sur l'emploi des profs (décembre 2026)", "url": "https://www.lavenir.net/actu/belgique/2026/12/18/la-federation-wallonie-bruxelles-veut-limiter-limpact-de-la-reforme-du-secondaire-inferieur-sur-lemploi-des-profs-CYXFMEFDEVDWRMK2BLEX7GBB4U/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "education-04.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "education-05",
+      "famille": "education",
+      "numero": 5,
+      "nom": "Le Minerval à Étages",
+      "rarete": "rare",
+      "en_gros": "Depuis la rentrée 2026, les frais d'inscription dans le supérieur francophone dépendent des revenus de la famille. Ils vont de 0 € pour les boursiers à 1 194 € au tarif plein.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "2026-2027 : 0 €, 374 €, 835 € ou 1 194 €, selon ta situation."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Tous les étudiants du supérieur francophone paient le même minerval.",
+        "reponse": false,
+        "explication": "Le gouvernement explique la hausse du tarif plein par un rattrapage : le minerval n'était plus indexé depuis 2011. Des organisations étudiantes dénoncent un frein à l'accès aux études ; près de la moitié des étudiants ont demandé un tarif réduit ou gratuit."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Bourse d'Études", "cout": 1, "degats": 20, "effet": "+20 PV à une carte Droits alliée" },
+          { "nom": "Tarif Plein", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["impots-03"],
+      "sources": [
+        { "titre": "Allocations d'études (FWB) : le minerval", "url": "https://allocations-etudes.cfwb.be/conditions-et-montant/enseignement-superieur/minerval" },
+        { "titre": "RTBF : près de la moitié des étudiants ont demandé un minerval réduit (novembre 2026)", "url": "https://www.rtbf.be/article/pres-de-la-moitie-des-etudiants-de-l-enseignement-superieur-en-federation-wallonie-bruxelles-ont-sollicite-cette-annee-un-minerval-gratuit-ou-reduit-11813266" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "education-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "education-06",
+      "famille": "education",
+      "numero": 6,
+      "nom": "Les Vacances Décalées",
+      "rarete": "rare",
+      "en_gros": "Depuis 2022, les écoles francophones ont des congés plus longs à la Toussaint et au Carnaval, et des grandes vacances plus courtes. Les écoles flamandes ont gardé l'ancien calendrier.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Un élève à Liège et sa cousine à Gand : mêmes vacances ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Les élèves francophones et néerlandophones ont exactement le même calendrier de vacances.",
+        "reponse": false,
+        "explication": "L'enseignement dépend des Communautés : chacune fixe son calendrier. Le francophone alterne 6 à 8 semaines de cours et 2 semaines de congé, avec une rentrée fin août ; seules les vacances de Noël restent communes à coup sûr."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Rentrée Fin Août", "cout": 1, "degats": 20 },
+          { "nom": "Deux Semaines de Congé", "cout": 2, "degats": 50, "effet": "+10 PV à toutes tes cartes" }
+        ]
+      },
+      "combo": { "avec": "institutions-02", "effet": "« Les Jumeaux Pas Identiques » gagnent 20 PV" },
+      "liens": ["institutions-02"],
+      "sources": [
+        { "titre": "La DH : le nouveau calendrier scolaire adopté (2022)", "url": "https://www.dhnet.be/actu/societe/2022/03/30/le-nouveau-calendrier-scolaire-adopte-3N5RRESI5FBYBFQYRIZDG4GPKA/" },
+        { "titre": "La Libre : 4 semaines de congé communes entre francophones et néerlandophones (2024)", "url": "https://www.lalibre.be/belgique/enseignement/2024/08/21/durant-lannee-scolaire-2024-2025-les-eleves-francophones-et-neerlandophones-auront-4-semaines-de-conge-communes-5MZL4SRMBVHFVJK4XRIUDQ23RU/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "education-06.svg",
       "statut": "brouillon"
     }
   ]

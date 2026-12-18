@@ -109,7 +109,7 @@ C. La province
 
 **En gros.** La commune, c'est le pouvoir le plus proche de toi : carte d'identité, propreté, police locale, écoles communales. Tu votes pour elle dès 18 ans.
 
-**Le chiffre.** En 1977, les fusions font passer la Belgique de 2 359 à 596 communes. D'autres fusions ont suivi en 2019 et en 2025.
+**Le chiffre.** En 1977, les fusions font passer la Belgique de 2 359 à 596 communes. D'autres fusions ont suivi en 2019 et en 2025.
 
 **Question.** Vrai ou faux : C'est ta commune qui te délivre ta carte d'identité.  
 **Réponse :** Vrai
@@ -156,7 +156,7 @@ C. L'unanimité
 
 **Effet Actu en combat.** Pendant la partie, les cartes de type Institution perdent 10 PV.
 
-**Combat** (provisoire). Institution, 60 PV, coût 3 € : Article 195 (2 €, 40 dégâts, L'adversaire passe son prochain tour à 50 % de chance) ; Deux Tiers (3 €, 70 dégâts).
+**Combat** (provisoire). Institution, 60 PV, coût 3 € : Article 195 (2 €, 40 dégâts, L'adversaire passe son prochain tour à 50 % de chance) ; Deux Tiers (3 €, 70 dégâts).
 
 **Liée à :** Le Mille-Feuille (institutions-01), Le Compromis à la Belge (institutions-06)
 

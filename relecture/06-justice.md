@@ -87,7 +87,7 @@ C. Le tribunal de police
 **Sources**
 
 - [Police.be : structure de la police locale](https://www.police.be/5284/propos/organisation-policiere/structure-de-la-police-locale)
-- [La DH : il manque plus de 1 300 agents de quartier (novembre 2026)](https://www.dhnet.be/dernieres-depeches/2026/11/23/il-manque-plus-de-1300-agents-de-quartier-XFEJOYISXBD4NCTBXQD7J7LZZQ/)
+- [La DH : il manque plus de 1 300 agents de quartier (novembre 2026)](https://www.dhnet.be/dernieres-depeches/2026/11/23/il-manque-plus-de-1300-agents-de-quartier-XFEJOYISXBD4NCTBXQD7J7LZZQ/)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -150,16 +150,16 @@ C. Au commissariat
 
 `justice-04` · Actu · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** Les prisons belges sont pleines à craquer. En juin 2026, 13 617 détenus pour 11 064 places, et 671 dormaient sur un matelas posé par terre.
+**En gros.** Les prisons belges sont pleines à craquer. En juin 2026, 13 617 détenus pour 11 064 places, et 671 dormaient sur un matelas posé par terre.
 
 **Cliché vs cliché.** « Les prisons, c'est des hôtels cinq étoiles ! » ou « Il n'y a qu'à libérer tout le monde ! » Et toi ?
 
-**Question.** En juin 2026, combien de détenus y avait-il pour environ 11 000 places ?  
-A. Environ 9 000  
-B. Environ 13 600 ✅  
-C. Environ 20 000
+**Question.** En juin 2026, combien de détenus y avait-il pour environ 11 000 places ?  
+A. Environ 9 000  
+B. Environ 13 600 ✅  
+C. Environ 20 000
 
-**Explication.** Le gouvernement mise sur de nouvelles places, dont 1 300 annoncées en 2026. Des organisations de droits humains demandent plutôt de réduire le nombre de détenus, avec plus de peines alternatives.
+**Explication.** Le gouvernement mise sur de nouvelles places, dont 1 300 annoncées en 2026. Des organisations de droits humains demandent plutôt de réduire le nombre de détenus, avec plus de peines alternatives.
 
 **Effet Actu en combat.** Pendant la partie, les cartes de type Droits perdent 10 PV.
 
@@ -170,7 +170,7 @@ C. Environ 20 000
 **Sources**
 
 - [L'Avenir : surpopulation carcérale, les normes non respectées (décembre 2026)](https://www.lavenir.net/actu/belgique/2026/12/10/surpopulation-carcerale-les-normes-des-cellules-que-la-belgique-ne-respecte-pas-UWYS2IALLVA5PHCC7BQP3BJIHQ/)
-- [La Libre : 1 300 places supplémentaires en prison (août 2026)](https://www.lalibre.be/belgique/judiciaire/2026/08/02/le-gouvernement-veut-creer-1300-places-supplementaires-en-prison-pour-lutter-contre-la-surpopulation-carcerale-GO7G6EWXV5F6LGVUDLNFZGBPVE/)
+- [La Libre : 1 300 places supplémentaires en prison (août 2026)](https://www.lalibre.be/belgique/judiciaire/2026/08/02/le-gouvernement-veut-creer-1300-places-supplementaires-en-prison-pour-lutter-contre-la-surpopulation-carcerale-GO7G6EWXV5F6LGVUDLNFZGBPVE/)
 - [Institut fédéral des droits humains : surpopulation carcérale](https://institutfederaldroitshumains.be/fr/publications/communication-au-conseil-de-leurope-sur-la-surpopulation-carcerale)
 
 **À vérifier en priorité** (notes de la rédaction)
