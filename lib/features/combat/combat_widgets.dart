@@ -12,6 +12,13 @@ import 'package:jeu_de_cartes/widgets/carte/morceaux_carte.dart';
 import 'package:jeu_de_cartes/widgets/fanzine.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Taille du nom : plus petite si un mot est trop long pour la largeur,
+/// pour ne pas le couper au milieu (« Mousquetaires »).
+double tailleNom(String nom, double normale) =>
+    nom.split(RegExp(r'\s')).any((mot) => mot.length > 11)
+    ? normale - 2
+    : normale;
+
 /// Hauteur d'une carte sur le terrain.
 const double hauteurCombattante = 106;
 
@@ -156,10 +163,10 @@ class CarteCombattante extends StatelessWidget {
                           padding: const EdgeInsets.fromLTRB(6, 4, 6, 0),
                           child: Text(
                             carte.carte.nom,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: policeTitres,
                               fontWeight: FontWeight.w800,
-                              fontSize: 13.5,
+                              fontSize: tailleNom(carte.carte.nom, 13.5),
                               height: 1.05,
                             ),
                             maxLines: 2,
@@ -336,10 +343,10 @@ class CarteEnMain extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(6, 4, 6, 0),
                 child: Text(
                   carte.nom,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: policeTitres,
                     fontWeight: FontWeight.w800,
-                    fontSize: 13,
+                    fontSize: tailleNom(carte.nom, 13),
                     height: 1.05,
                   ),
                   maxLines: 2,
