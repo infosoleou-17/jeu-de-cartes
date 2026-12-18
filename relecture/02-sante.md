@@ -244,7 +244,7 @@ C. Une taxe payée par l'hôpital
 
 **Combat** (provisoire). Institution, 90 PV, coût 2 € : Conférence Interministérielle (2 €, 30 dégâts, L'adversaire passe son prochain tour à 50 % de chance) ; Neuf Signatures (3 €, 60 dégâts).
 
-**Liée à :** institutions, Le Code Postal Magique (secu-05)
+**Liée à :** famille Institutions, Le Code Postal Magique (secu-05)
 
 **Sources**
 

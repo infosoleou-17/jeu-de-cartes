@@ -10,7 +10,9 @@
   },
   "familles": [
     { "id": "secu", "numero": 1, "nom": "Sécurité sociale", "couleur": "#2D3BFF", "nb_cartes": 6 },
-    { "id": "sante", "numero": 2, "nom": "Santé", "couleur": "#FF4FA0", "nb_cartes": 6 }
+    { "id": "sante", "numero": 2, "nom": "Santé", "couleur": "#FF4FA0", "nb_cartes": 6 },
+    { "id": "pensions", "numero": 3, "nom": "Pensions", "couleur": "#D7FF3A", "nb_cartes": 6 },
+    { "id": "institutions", "numero": 4, "nom": "Institutions", "couleur": "#2D3BFF", "nb_cartes": 6 }
   ],
   "cartes": [
     {
@@ -444,6 +446,451 @@
       ],
       "maj": "2026-12-18",
       "illustration": "sante-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "pensions-01",
+      "famille": "pensions",
+      "numero": 1,
+      "nom": "La Chaîne des Générations",
+      "rarete": "commune",
+      "en_gros": "Ta pension n'est pas rangée dans un coffre à ton nom. Les travailleurs d'aujourd'hui paient les pensions d'aujourd'hui : c'est la « répartition ».",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "Tes cotisations sont mises de côté pour ta propre pension. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Qui paie la pension légale de ta grand-mère aujourd'hui ?",
+        "choix": ["Son épargne personnelle", "Les cotisations des travailleurs actuels, complétées par l'État", "Sa banque"],
+        "reponse": 1,
+        "explication": "La pension légale fonctionne par répartition : les cotisations prélevées sur les salaires d'aujourd'hui financent les pensions d'aujourd'hui. L'État complète avec les impôts."
+      },
+      "stats": {
+        "type": "Solidarité",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Passage de Relais", "cout": 1, "degats": 20, "effet": "+10 PV à une carte alliée" },
+          { "nom": "Pacte des Générations", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["secu-01"],
+      "sources": [
+        { "titre": "Wikifin (FSMA) : la pension légale", "url": "https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale" },
+        { "titre": "Test-Achats : pourquoi épargner pour sa pension", "url": "https://www.test-achats.be/invest/formation-financiere/pension/module-privatepensions/debutant/pourquoi-epargner-pour-sa-pension" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "pensions-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "pensions-02",
+      "famille": "pensions",
+      "numero": 2,
+      "nom": "Les Trois Étages",
+      "rarete": "commune",
+      "en_gros": "Ta pension a trois étages : la pension légale, celle de ton employeur, et ce que tu épargnes toi-même. Plus tu montes, moins c'est collectif.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Épargne-pension 2026 : jusqu'à 1 050 € par an, et l'État t'en rend 30 % en impôts."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "L'épargne-pension que tu ouvres toi-même à ta banque, c'est quel pilier ?",
+        "choix": ["Le 1er pilier", "Le 2e pilier", "Le 3e pilier"],
+        "reponse": 2,
+        "explication": "Le 1er pilier, c'est la pension légale ; le 2e, la pension complémentaire payée via ton employeur ; le 3e, ton épargne personnelle. On peut ouvrir une épargne-pension dès 18 ans."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 70,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Premier Pilier", "cout": 1, "degats": 20 },
+          { "nom": "Avantage Fiscal", "cout": 2, "degats": 40, "effet": "Récupère 1 € au tour suivant" }
+        ]
+      },
+      "sources": [
+        { "titre": "SPF Finances : épargne-pension", "url": "https://fin.belgium.be/fr/particuliers/avantages-fiscaux/epargne-pension" },
+        { "titre": "Test-Achats : plafonds fiscaux 2026", "url": "https://www.test-achats.be/invest/investir/fiscalite-et-droits/articles/2025/12/plafonds-fiscaux-2026-epargne-investissement-belgique" }
+      ],
+      "liens": [],
+      "maj": "2026-12-18",
+      "illustration": "pensions-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "pensions-03",
+      "famille": "pensions",
+      "numero": 3,
+      "nom": "Le Compteur à 67",
+      "rarete": "commune",
+      "en_gros": "L'âge légal de la pension est passé de 65 à 66 ans en 2025. Il montera à 67 ans en 2030.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Né à partir de 1964 ? Ta pension légale, ce sera à 67 ans."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "En 2030, l'âge légal de la pension passera à 67 ans.",
+        "reponse": true,
+        "explication": "La loi votée en 2015 fait passer l'âge légal à 66 ans en 2025, puis à 67 ans en 2030. Partir plus tôt reste possible sous conditions de carrière : c'est la pension anticipée."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 80,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Tic Tac Légal", "cout": 1, "degats": 20 },
+          { "nom": "Report d'Âge", "cout": 2, "degats": 40, "effet": "L'adversaire perd 1 € au tour suivant" }
+        ]
+      },
+      "liens": ["pensions-04"],
+      "sources": [
+        { "titre": "Service fédéral des Pensions : ce qui change en 2025 (PDF)", "url": "https://www.sfpd.fgov.be/media/files/3316/20241217_communiqu%C3%A9-changements2025.pdf" },
+        { "titre": "Wikifin : à quel âge pouvez-vous prendre votre pension ?", "url": "https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale/quand-demander-votre-pension/quel-age-pouvez" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "pensions-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "pensions-04",
+      "famille": "pensions",
+      "numero": 4,
+      "nom": "Le Bonus-Malus",
+      "rarete": "actu",
+      "en_gros": "Votée en mai 2026, la réforme des pensions crée un malus pour qui part avant l'âge légal sans assez d'années de travail. Et un bonus pour qui travaille plus longtemps.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Ils veulent qu'on bosse jusqu'à la tombe ! » ou « Ils veulent partir à 60 ans aux frais des jeunes ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Avec la réforme, qui risque un malus sur sa pension ?",
+        "choix": ["Celui qui part avant l'âge légal sans assez d'années de travail", "Tous ceux qui partent à l'âge légal", "Celui qui travaille après l'âge légal"],
+        "reponse": 0,
+        "explication": "Pour éviter le malus, il faut notamment 35 ans de carrière avec assez de jours réellement travaillés ; il est prévu à partir de 2027. Le gouvernement et les patrons parlent d'une réforme nécessaire pour payer les pensions ; syndicats et opposition dénoncent une perte pour les carrières hachées, souvent celles des femmes."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Malus", "cout": 1, "degats": 30 },
+          { "nom": "Bonus", "cout": 2, "degats": 40, "effet": "+20 PV à une carte alliée" }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Solidarité coûtent 1 € de plus.",
+      "liens": ["pensions-03", "pensions-06"],
+      "sources": [
+        { "titre": "La DH : réforme des pensions, ce qui va changer (mai 2026)", "url": "https://www.dhnet.be/actu/belgique/2026/05/29/reforme-des-pensions-voici-ce-qui-va-vraiment-changer-pour-vous-EPAQA3SW55BM5GFBOWHHT6IF7Q/" },
+        { "titre": "VRT : accord définitif sur la réforme des pensions (mars 2026)", "url": "https://www.vrt.be/vrtnws/fr/2026/03/06/accord-definitif-sur-la-reforme-des-pensions-trouve-au-sein-du-g/" },
+        { "titre": "RTBF : le bonus-malus reporté, 5 questions", "url": "https://www.rtbf.be/article/le-bonus-malus-pension-de-l-arizona-est-reporte-les-consequences-pour-les-futurs-pensionnes-en-5-questions-11635319" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "pensions-04.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "pensions-05",
+      "famille": "pensions",
+      "numero": 5,
+      "nom": "Le Plancher",
+      "rarete": "rare",
+      "en_gros": "Avec une carrière assez longue, ta pension ne peut pas descendre sous un minimum. C'est la « pension minimum garantie ».",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Mars 2026 : 2 305,44 € brut par mois pour un ménage, après une carrière complète de salarié."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Pour toucher la pension minimum garantie, il suffit d'avoir travaillé un an.",
+        "reponse": false,
+        "explication": "Il faut au moins deux tiers d'une carrière complète, avec un minimum de jours réellement travaillés. Si ta carrière est plus courte que 45 ans, le minimum est calculé au prorata."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Filet Plancher", "cout": 1, "degats": 10, "effet": "Une carte alliée ne peut pas descendre sous 20 PV ce tour" },
+          { "nom": "Minimum Garanti", "cout": 2, "degats": 40 }
+        ]
+      },
+      "liens": ["secu-06"],
+      "sources": [
+        { "titre": "Wikifin : la pension minimum des salariés", "url": "https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale/la-pension-minimum-pour-salaries" },
+        { "titre": "Wikifin : la pension minimum", "url": "https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale/la-pension-minimum" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "pensions-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "pensions-06",
+      "famille": "pensions",
+      "numero": 6,
+      "nom": "Le Sablier Démographique",
+      "rarete": "rare",
+      "en_gros": "On vit plus longtemps et il y a plus de pensionnés : les dépenses sociales grimpent. Selon les experts, elles passeront de 25,7 % à 27,2 % du PIB entre 2025 et 2050.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Pour payer les pensions de demain : travailler plus longtemps, cotiser plus, ou toucher moins ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Le PIB, utilisé pour mesurer ces dépenses, c'est…",
+        "choix": ["La richesse produite par le pays en un an", "Le budget de l'État", "L'argent des pensionnés"],
+        "reponse": 0,
+        "explication": "Le PIB mesure tout ce que le pays produit en un an. Dire que les dépenses sociales passent de 25,7 % à 27,2 % du PIB, c'est dire qu'elles prendront une part un peu plus grande de cette richesse."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Papy-Boom", "cout": 2, "degats": 40 },
+          { "nom": "Grain de Sable", "cout": 3, "degats": 60, "effet": "Bloque une attaque de type Solidarité" }
+        ]
+      },
+      "combo": { "avec": "pensions-04", "effet": "Les dégâts de « Le Bonus-Malus » sont doublés pendant un tour" },
+      "liens": ["pensions-04"],
+      "sources": [
+        { "titre": "Forum for the Future : vieillissement, les dépenses sociales jusqu'en 2070 (rapport du Comité d'étude sur le vieillissement)", "url": "https://blog.forumforthefuture.be/fr/article/vieillissement-en-belgique-a-lhorizon-2070-les-depenses-sociales-augmentent-jusquen-2050-puis-se-stabilisent-.../31873" },
+        { "titre": "Econostrum : la facture sociale belge va grimper d'ici 2050", "url": "https://econostrum.info/belgique/vieillissement-la-facture-va-grimper/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "pensions-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "institutions-01",
+      "famille": "institutions",
+      "numero": 1,
+      "nom": "Le Mille-Feuille",
+      "rarete": "commune",
+      "en_gros": "La Belgique est un État fédéral : un niveau national, 3 Régions et 3 Communautés. Chacun a ses ministres, son parlement et ses lois.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "1 État fédéral, 3 Régions, 3 Communautés… et 6 réformes de l'État depuis 1970."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Combien de Régions compte la Belgique ?",
+        "choix": ["2", "3", "4"],
+        "reponse": 1,
+        "explication": "La Région flamande, la Région wallonne et la Région de Bruxelles-Capitale. Il y a aussi 3 Communautés : flamande, française et germanophone."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Couche par Couche", "cout": 1, "degats": 20 },
+          { "nom": "Fédéralisme", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["institutions-02"],
+      "sources": [
+        { "titre": "Belgium.be : la structure de l'État fédéral", "url": "https://www.belgium.be/en/about_belgium/government/federale_staat/structure" },
+        { "titre": "Larousse : Belgique, institutions", "url": "https://www.larousse.fr/encyclopedie/pays/Belgique_institutions/108228" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "institutions-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "institutions-02",
+      "famille": "institutions",
+      "numero": 2,
+      "nom": "Les Jumeaux Pas Identiques",
+      "rarete": "commune",
+      "en_gros": "Les Régions s'occupent du territoire : emploi, logement, routes, environnement. Les Communautés s'occupent des personnes : école, culture, sport.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "À Bruxelles, qui s'occupe de l'école d'un élève francophone : la Région ou la Communauté ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Qui organise et finance ton école ?",
+        "choix": ["La Région", "La Communauté", "La province"],
+        "reponse": 1,
+        "explication": "L'enseignement est une compétence des Communautés, liées à la langue. À Bruxelles, une école francophone dépend de la Communauté française (Fédération Wallonie-Bruxelles), une école néerlandophone de la Communauté flamande."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Territoire", "cout": 1, "degats": 20 },
+          { "nom": "Langue", "cout": 2, "degats": 40, "effet": "Change le type de la carte adverse jusqu'au tour suivant" }
+        ]
+      },
+      "liens": ["institutions-01"],
+      "sources": [
+        { "titre": "Belgium.be : la structure de l'État fédéral", "url": "https://www.belgium.be/en/about_belgium/government/federale_staat/structure" },
+        { "titre": "Sénat : la structure de la Belgique (PDF)", "url": "https://www.senaat.be/doc/infofiches/structuurvanbelgie2docsfr.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "institutions-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "institutions-03",
+      "famille": "institutions",
+      "numero": 3,
+      "nom": "La Mairie du Coin",
+      "rarete": "commune",
+      "en_gros": "La commune, c'est le pouvoir le plus proche de toi : carte d'identité, propreté, police locale, écoles communales. Tu votes pour elle dès 18 ans.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "En 1977, les fusions font passer la Belgique de 2 359 à 596 communes. D'autres fusions ont suivi en 2019 et en 2025."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "C'est ta commune qui te délivre ta carte d'identité.",
+        "reponse": true,
+        "explication": "La carte d'identité se demande à l'administration communale. La commune tient aussi le registre de la population : c'est elle qui sait où tu habites."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 70,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Guichet Population", "cout": 1, "degats": 20 },
+          { "nom": "Conseil Communal", "cout": 2, "degats": 40 }
+        ]
+      },
+      "sources": [
+        { "titre": "Sénat français : les fusions de communes, étude de législation comparée", "url": "https://www.senat.fr/lc/lc363/lc363_mono.html" },
+        { "titre": "Union des Villes et Communes de Wallonie : fusions", "url": "https://www.uvcw.be/fusion/fonctionnement/art-7515" }
+      ],
+      "liens": [],
+      "maj": "2026-12-18",
+      "illustration": "institutions-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "institutions-04",
+      "famille": "institutions",
+      "numero": 4,
+      "nom": "La Septième Réforme ?",
+      "rarete": "actu",
+      "en_gros": "En septembre 2026, le Premier ministre Bart De Wever a relancé l'idée d'une 7e réforme de l'État. Les partis sont très divisés, et il faut une majorité des deux tiers.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Encore une réforme pour couper le pays en morceaux ! » ou « Ce pays est ingérable, il faut tout simplifier ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Pour modifier la Constitution, quelle majorité faut-il au Parlement ?",
+        "choix": ["La moitié plus un", "Les deux tiers", "L'unanimité"],
+        "reponse": 1,
+        "explication": "Changer la Constitution demande une majorité des deux tiers. Pour les partisans d'une réforme, il faut simplifier et rendre plus d'autonomie aux entités ; pour ses opposants, il faut d'abord renforcer ce qui unit le pays."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 60,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Article 195", "cout": 2, "degats": 40, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
+          { "nom": "Deux Tiers", "cout": 3, "degats": 70 }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Institution perdent 10 PV.",
+      "liens": ["institutions-01", "institutions-06"],
+      "sources": [
+        { "titre": "VRT : De Wever évoque une réforme institutionnelle (septembre 2026)", "url": "https://www.vrt.be/vrtnws/fr/2026/09/17/budget-federal-bart-de-wever-vise-un-accord-satisfaisant-pu/" },
+        { "titre": "La Libre : pourquoi De Wever agite une nouvelle réforme de l'État (septembre 2026)", "url": "https://www.lalibre.be/belgique/politique-belge/2026/09/20/pourquoi-bart-de-wever-agite-le-spectre-dune-nouvelle-reforme-de-letat-QGVKJ5XGEBDU5GRSVNLGK5TGSA/" },
+        { "titre": "CRISP : y aura-t-il une septième réforme de l'État ?", "url": "https://www.crisp.be/fr/index.php?controller=attachment&id_attachment=5080" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "institutions-04.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "institutions-05",
+      "famille": "institutions",
+      "numero": 5,
+      "nom": "Les Dix Provinces",
+      "rarete": "rare",
+      "en_gros": "La Belgique compte 10 provinces : 5 en Flandre, 5 en Wallonie. Et Bruxelles n'en fait partie d'aucune !",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Bruxelles, c'est dans quelle province ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "La Région de Bruxelles-Capitale fait partie de la province du Brabant.",
+        "reponse": false,
+        "explication": "Depuis la scission de la province de Brabant en 1995, Bruxelles n'appartient à aucune province. Il reste le Brabant flamand d'un côté et le Brabant wallon de l'autre."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Scission", "cout": 2, "degats": 40, "effet": "Coupe en deux les PV restants d'une carte Institution adverse" },
+          { "nom": "Gouverneur", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["institutions-01"],
+      "sources": [
+        { "titre": "Université Laval (CEFAN) : l'État belge", "url": "https://axl.cefan.ulaval.ca/europe/belgiqueetat.htm" },
+        { "titre": "Belgium.be : la structure de l'État fédéral", "url": "https://www.belgium.be/en/about_belgium/government/federale_staat/structure" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "institutions-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "institutions-06",
+      "famille": "institutions",
+      "numero": 6,
+      "nom": "Le Compromis à la Belge",
+      "rarete": "rare",
+      "en_gros": "Au gouvernement fédéral, il y a autant de ministres francophones que néerlandophones, Premier ministre mis à part. C'est écrit dans la Constitution.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Ces règles de parité : une protection indispensable, ou un frein qui bloque tout ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Au gouvernement fédéral, il y a autant de ministres francophones que néerlandophones (le Premier ministre mis à part).",
+        "reponse": true,
+        "explication": "L'article 99 de la Constitution impose cette parité, pour protéger la minorité francophone au niveau fédéral. En échange, les néerlandophones ont des garanties à Bruxelles, où ils sont minoritaires."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Parité", "cout": 1, "degats": 20, "effet": "Égalise les PV des deux cartes en jeu" },
+          { "nom": "Sonnette d'Alarme", "cout": 2, "degats": 40, "effet": "Annule la prochaine attaque adverse" }
+        ]
+      },
+      "combo": { "avec": "institutions-04", "effet": "« La Septième Réforme ? » ne peut pas attaquer pendant un tour" },
+      "liens": ["institutions-04", "sante-06"],
+      "sources": [
+        { "titre": "La Chambre : fiche sur la Constitution et l'État fédéral (PDF)", "url": "https://www.lachambre.be/kvvcr/pdf_sections/pri/fiche/fr_01_00.pdf" },
+        { "titre": "CRISP : positions et revendications francophones", "url": "https://www.crisp.be/en/70-francophone-positions-and-claims" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "institutions-06.svg",
       "statut": "brouillon"
     }
   ]
