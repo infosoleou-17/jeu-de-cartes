@@ -365,12 +365,430 @@
   "repasSuivant": "Sujet suivant",
   "repasChangerFamille": "Changer de famille",
   "carteBrouillon": "Brouillon · à relire",
-  "@carteBrouillon": {"description": "Étiquette d'une carte pas encore validée par le comité de relecture."},
+  "@carteBrouillon": {
+    "description": "Étiquette d'une carte pas encore validée par le comité de relecture."
+  },
   "carteBrouillonExplication": "Cette carte n'a pas encore été validée par le comité de relecture. Un chiffre peut changer : vérifie avec les sources ci-dessus.",
-  "@carteBrouillonExplication": {"description": "Texte au verso d'une carte brouillon."},
+  "@carteBrouillonExplication": {
+    "description": "Texte au verso d'une carte brouillon."
+  },
   "apercuTitre": "Aperçu",
   "apercuIntro": "Les cartes encore en brouillon, visibles sans les gagner. Touche une carte pour la voir en grand, puis retourne-la pour lire ses sources.",
   "apercuVide": "Aucune carte en brouillon pour l'instant : tout a été relu !",
   "accueilApercu": "{nombre, plural, =1{Aperçu : 1 carte à relire} other{Aperçu : {nombre} cartes à relire}}",
-  "@accueilApercu": {"placeholders": {"nombre": {"type": "int"}}}
+  "@accueilApercu": {
+    "placeholders": {
+      "nombre": {
+        "type": "int"
+      }
+    }
+  },
+  "accueilCombat": "Cliché Battle",
+  "@accueilCombat": {
+    "description": "Bouton de l'accueil vers le combat."
+  },
+  "combatTitre": "Cliché Battle",
+  "combatFermer": "Quitter la partie",
+  "combatRegles": "Règles",
+  "combatReglesTitre": "Comment on joue ?",
+  "combatRegleBudget": "Chaque tour, tu reçois un budget : {depart} € au premier tour, puis 1 € de plus à chaque tour ({max} € au maximum).",
+  "@combatRegleBudget": {
+    "placeholders": {
+      "depart": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "combatReglePoser": "Pose des cartes de ta main dans ton camp ({max} au maximum). Chaque carte coûte des euros.",
+  "@combatReglePoser": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "combatRegleAttaquer": "Touche une de tes cartes pour attaquer. Chaque carte attaque une fois par tour, et l'attaque coûte aussi des euros.",
+  "combatRegleTypes": "Les types, c'est pierre-feuille-ciseaux : dégâts ×1,5 contre le type que tu bats, ÷2 contre celui qui te bat.",
+  "combatRegleTypeBat": "{fort} bat {faible}",
+  "@combatRegleTypeBat": {
+    "placeholders": {
+      "fort": {
+        "type": "String"
+      },
+      "faible": {
+        "type": "String"
+      }
+    }
+  },
+  "combatRegleActu": "Une carte Actu impose sa règle à toute la partie. Une carte avec un combo frappe deux fois plus fort quand sa partenaire est dans ton camp.",
+  "combatRegleQuestion": "Parfois, une question rapide apparaît : bonne réponse = coup critique, dégâts ×2 !",
+  "combatRegleVictoire": "Mets {n} cartes de l'ordi KO pour gagner. Garde le doigt sur une carte pour la lire en entier.",
+  "@combatRegleVictoire": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "combatOk": "Compris !",
+  "combatToi": "Toi",
+  "combatOrdi": "L'ordi",
+  "combatKo": "{n}/{total} KO",
+  "@combatKo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "combatKoLong": "{qui} : {n} cartes adverses KO sur {total}",
+  "@combatKoLong": {
+    "placeholders": {
+      "qui": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "combatBudget": "{n} €",
+  "@combatBudget": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "combatBudgetLong": "{n, plural, =0{Budget : 0 euro} =1{Budget : 1 euro} other{Budget : {n} euros}}",
+  "@combatBudgetLong": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "combatPioche": "Pioche : {n}",
+  "@combatPioche": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "combatMainOrdi": "{n, plural, =0{Aucune carte en main} =1{1 carte en main} other{{n} cartes en main}}",
+  "@combatMainOrdi": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "combatTaMain": "Ta main",
+  "combatMainVide": "Plus de carte en main.",
+  "combatCampVide": "Aucune carte en jeu",
+  "combatFinTour": "Fin du tour",
+  "combatTourOrdi": "L'ordi joue…",
+  "combatAide": "Pose une carte, puis touche-la pour attaquer.",
+  "combatChoisisAttaque": "Choisis une attaque :",
+  "combatChoisisCible": "Touche la carte de l'ordi à attaquer.",
+  "combatAnnuler": "Annuler",
+  "combatDejaAttaque": "A déjà attaqué",
+  "combatAttaqueInfo": "{cout} € · {degats} dégâts",
+  "@combatAttaqueInfo": {
+    "placeholders": {
+      "cout": {
+        "type": "int"
+      },
+      "degats": {
+        "type": "int"
+      }
+    }
+  },
+  "combatPrevision": "−{n}",
+  "@combatPrevision": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "combatPrevisionLong": "{n} dégâts prévus",
+  "@combatPrevisionLong": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "combatSuperEfficace": "Super efficace !",
+  "combatPeuEfficace": "Peu efficace…",
+  "combatPv": "{pv}/{max} PV",
+  "@combatPv": {
+    "placeholders": {
+      "pv": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "combatPvLong": "{nom} : {pv} PV sur {max}, type {type}",
+  "@combatPvLong": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "pv": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "combatPoserCout": "{nom}, {cout, plural, =1{coûte 1 euro} other{coûte {cout} euros}}, {pv} PV, type {type}",
+  "@combatPoserCout": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "cout": {
+        "type": "int"
+      },
+      "pv": {
+        "type": "int"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "combatQuestionTitre": "Question rapide !",
+  "combatQuestionAide": "Bonne réponse : coup critique, dégâts ×2 !",
+  "combatCritiqueOui": "Bonne réponse : coup critique !",
+  "combatCritiqueNon": "Mauvaise réponse : attaque normale.",
+  "combatVictoire": "Victoire !",
+  "combatDefaite": "Défaite…",
+  "combatVictoireTexte": "Tu as mis {n} cartes de l'ordi KO. Bien joué !",
+  "@combatVictoireTexte": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "combatDefaiteTexte": "L'ordi a mis {n} de tes cartes KO. Prends ta revanche !",
+  "@combatDefaiteTexte": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "combatRejouer": "Rejouer",
+  "combatPretees": "{n, plural, =1{1 carte de ton deck est prêtée} other{{n} cartes de ton deck sont prêtées}} : ouvre des boosters pour jouer avec les tiennes !",
+  "@combatPretees": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "combatRegleActuCout": "Cartes {type} : +{n} € pour les poser",
+  "@combatRegleActuCout": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "combatRegleActuPv": "Cartes {type} : {signe}{n} PV",
+  "@combatRegleActuPv": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "signe": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "combatRegleActuTitre": "Règle Actu · {carte}",
+  "@combatRegleActuTitre": {
+    "placeholders": {
+      "carte": {
+        "type": "String"
+      }
+    }
+  },
+  "combatBam": "BAM !",
+  "combatCritiqueBulle": "CRITIQUE !",
+  "combatRateBulle": "RATÉ !",
+  "combatBloqueBulle": "BLOQUÉ !",
+  "combatKoBulle": "KO !",
+  "combatHopBulle": "HOP !",
+  "evPose": "{camp, select, joueur{Tu poses} other{L'ordi pose}} « {carte} ».",
+  "@evPose": {
+    "placeholders": {
+      "camp": {
+        "type": "String"
+      },
+      "carte": {
+        "type": "String"
+      }
+    }
+  },
+  "evAttaque": "« {attaquant} » lance {attaque} sur « {cible} » : −{degats} PV.",
+  "@evAttaque": {
+    "placeholders": {
+      "attaquant": {
+        "type": "String"
+      },
+      "attaque": {
+        "type": "String"
+      },
+      "cible": {
+        "type": "String"
+      },
+      "degats": {
+        "type": "int"
+      }
+    }
+  },
+  "evAttaqueRatee": "« {attaquant} » rate son attaque {attaque} !",
+  "@evAttaqueRatee": {
+    "placeholders": {
+      "attaquant": {
+        "type": "String"
+      },
+      "attaque": {
+        "type": "String"
+      }
+    }
+  },
+  "evAttaqueBloquee": "{attaque} de « {attaquant} » est bloquée !",
+  "@evAttaqueBloquee": {
+    "placeholders": {
+      "attaquant": {
+        "type": "String"
+      },
+      "attaque": {
+        "type": "String"
+      }
+    }
+  },
+  "evRenvoi": "« {cible} » repart dans la pioche !",
+  "@evRenvoi": {
+    "placeholders": {
+      "cible": {
+        "type": "String"
+      }
+    }
+  },
+  "evCombo": "Combo ! Dégâts doublés.",
+  "evKo": "« {carte} » est KO !",
+  "@evKo": {
+    "placeholders": {
+      "carte": {
+        "type": "String"
+      }
+    }
+  },
+  "evSoin": "« {carte} » récupère {n} PV.",
+  "@evSoin": {
+    "placeholders": {
+      "carte": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "evZone": "« {carte} » perd {n} PV.",
+  "@evZone": {
+    "placeholders": {
+      "carte": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "evBouclier": "{camp, select, joueur{Ton camp est protégé} other{Le camp de l'ordi est protégé}} : la prochaine attaque adverse sera bloquée.",
+  "@evBouclier": {
+    "placeholders": {
+      "camp": {
+        "type": "String"
+      }
+    }
+  },
+  "evEtourdi": "{camp, select, joueur{La prochaine attaque de l'ordi} other{Ta prochaine attaque}} a 1 chance sur 2 de rater.",
+  "@evEtourdi": {
+    "placeholders": {
+      "camp": {
+        "type": "String"
+      }
+    }
+  },
+  "evBudget": "Prochain tour : {toi} € pour toi, {ordi} € pour l'ordi.",
+  "@evBudget": {
+    "placeholders": {
+      "toi": {
+        "type": "String"
+      },
+      "ordi": {
+        "type": "String"
+      }
+    }
+  },
+  "evRappel": "« {carte} » revient en jeu !",
+  "@evRappel": {
+    "placeholders": {
+      "carte": {
+        "type": "String"
+      }
+    }
+  },
+  "evActu": "Règle Actu : « {carte} » !",
+  "@evActu": {
+    "placeholders": {
+      "carte": {
+        "type": "String"
+      }
+    }
+  },
+  "evActuAnnulee": "La règle Actu est annulée.",
+  "evNouveauTour": "{camp, select, joueur{À toi ! Budget : {budget} €.} other{Tour de l'ordi.}}",
+  "@evNouveauTour": {
+    "placeholders": {
+      "camp": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "int"
+      }
+    }
+  }
 }
