@@ -1,2 +1,50 @@
-# jeu-de-cartes
-jeu
+# Cartes sur table (titre provisoire)
+
+Jeu de cartes à collectionner qui explique la Belgique aux 15-25 ans.
+Voir [`cahier-des-charges.md`](cahier-des-charges.md).
+
+**Étape 1 — prototype web (PWA)** : accueil, ouverture de booster avec question,
+album par famille, détail d'une carte (recto et verso avec sources).
+
+## Où est quoi
+
+```
+assets/
+  data/cartes.json          ← TOUS les textes des cartes (à corriger ici, jamais dans le code)
+  illustrations/*.svg       ← une image par carte, à remplacer par celles de l'illustrateur
+  fonts/                    ← Bricolage Grotesque (titres) et Inter (textes)
+lib/
+  main.dart                 ← démarrage de l'appli
+  app.dart                  ← thème, langue, navigation
+  l10n/app_fr.arb           ← textes de l'interface (boutons, titres), prêts pour NL et DE
+  theme/                    ← couleurs et style fanzine (contours, ombre décalée)
+  data/                     ← lecture de cartes.json et modèle d'une carte
+  routing/                  ← adresses des écrans
+  widgets/                  ← éléments réutilisés : bouton, trame, carte (recto, verso, dos)
+  features/
+    accueil/                ← écran d'accueil
+    album/                  ← album par famille
+    carte/                  ← détail d'une carte
+    booster/                ← ouverture de booster (animation Flame) et questions
+    collection/             ← ta collection, sauvegardée sur le téléphone
+web/                        ← page web, icônes, installation sur téléphone, mode hors ligne
+test/                       ← vérifications automatiques
+```
+
+## Changer un texte de carte
+
+Modifie `assets/data/cartes.json`, puis recompile. Aucun texte de carte n'est écrit
+dans le code.
+
+## Compiler et publier (pour les développeurs)
+
+```bash
+flutter test
+flutter build web --release --no-web-resources-cdn --base-href /jeu-de-cartes/
+```
+
+Le contenu de `build/web` est publié sur la branche `gh-pages` (GitHub Pages).
+
+## Licences
+
+Polices sous licence SIL Open Font License (fichiers `assets/fonts/OFL-*.txt`).

@@ -1,0 +1,16 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - lib/l10n/app_localizations*.dart
+    - android/**
+    - ios/**
+    - web/**
+
+linter:
+  rules:
+    # Appli, pas bibliothèque publiée : la doc de chaque membre public n'est pas exigée.
+    public_member_api_docs: false
+    # On garde la syntaxe de constructeur classique, plus lisible pour l'équipe.
+    unnecessary_type_name_in_constructor: false

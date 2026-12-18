@@ -1,0 +1,294 @@
+{
+  "@@locale": "fr",
+  "nomDuJeu": "Cartes sur table",
+  "@nomDuJeu": {
+    "description": "Titre provisoire du jeu (nom à définir), affiché sur l'autocollant."
+  },
+  "accroche": "La Belgique en cartes. Ouvre, réponds, collectionne.",
+  "accueilBoostersTitre": "Boosters du jour",
+  "accueilBoostersRestants": "{n, plural, =0{Plus de booster aujourd'hui. Reviens demain !} =1{Encore 1 booster à ouvrir aujourd'hui.} other{Encore {n} boosters à ouvrir aujourd'hui.}}",
+  "@accueilBoostersRestants": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "accueilOuvrir": "Ouvrir un booster",
+  "accueilAlbum": "Mon album · {possedees}/{total}",
+  "@accueilAlbum": {
+    "placeholders": {
+      "possedees": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "accueilActuTitre": "Actu",
+  "accueilActuRien": "Les cartes Actu changent quand la loi change. Si une de tes cartes bouge, tu le verras ici.",
+  "accueilActuModifiee": "« {nom} » a changé le {date}. Va voir !",
+  "@accueilActuModifiee": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accueilRecharger": "Prototype : recharger les boosters",
+  "accueilRecharge": "Boosters rechargés.",
+  "paquetBooster": "Booster de 3 cartes",
+  "paquetBoosterUtilise": "Booster déjà ouvert",
+  "paquetTroisCartes": "3 cartes",
+  "erreurChargement": "Impossible de charger les cartes.",
+  "reessayer": "Réessayer",
+  "retourAccueil": "Accueil",
+  "albumTitre": "Album",
+  "albumProgression": "{possedees} sur {total} cartes",
+  "@albumProgression": {
+    "placeholders": {
+      "possedees": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "albumFamilleComplete": "Famille complète !",
+  "albumCarteManquante": "Carte n° {numero}, pas encore trouvée",
+  "@albumCarteManquante": {
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "albumCarteManquanteAide": "Pas encore trouvée. Ouvre des boosters !",
+  "albumExemplaires": "×{n}",
+  "@albumExemplaires": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "albumCartePossedee": "{nom}, carte n° {numero}, {rarete}{doubles}",
+  "@albumCartePossedee": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "numero": {
+        "type": "int"
+      },
+      "rarete": {
+        "type": "String"
+      },
+      "doubles": {
+        "type": "String"
+      }
+    }
+  },
+  "albumDoubles": "{n, plural, =1{} other{, {n} exemplaires}}",
+  "@albumDoubles": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "albumNouveau": "Nouveau",
+  "carteRetourner": "Retourner la carte",
+  "carteVoirRecto": "Voir le recto",
+  "carteVoirVerso": "Voir le verso : sources",
+  "carteIntrouvable": "Cette carte n'existe pas.",
+  "carteNonPossedee": "Tu n'as pas encore cette carte. Ouvre des boosters pour la gagner !",
+  "carteEnGros": "En gros",
+  "versoLeFait": "Le fait",
+  "versoEffetActu": "Effet Actu en combat",
+  "versoCombo": "Combo avec « {nom} »",
+  "@versoCombo": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "versoSources": "Sources",
+  "sourceOuvrir": "Ouvrir la source : {titre}",
+  "@sourceOuvrir": {
+    "placeholders": {
+      "titre": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceErreur": "Impossible d'ouvrir ce lien.",
+  "misAJourLe": "Mis à jour le {date}",
+  "@misAJourLe": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "rareteCommune": "Commune",
+  "rareteRare": "Rare",
+  "rareteActu": "Actu",
+  "bandeauActu": "ACTU · ACTU",
+  "bandeauLong": "{famille}, carte {numero} sur {total}, {rarete}",
+  "@bandeauLong": {
+    "placeholders": {
+      "famille": {
+        "type": "String"
+      },
+      "numero": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "rarete": {
+        "type": "String"
+      }
+    }
+  },
+  "statsPv": "{pv} PV",
+  "@statsPv": {
+    "placeholders": {
+      "pv": {
+        "type": "int"
+      }
+    }
+  },
+  "statsPvLong": "{pv} points de résistance",
+  "@statsPvLong": {
+    "placeholders": {
+      "pv": {
+        "type": "int"
+      }
+    }
+  },
+  "statsCout": "{cout} €",
+  "@statsCout": {
+    "placeholders": {
+      "cout": {
+        "type": "int"
+      }
+    }
+  },
+  "statsCoutLong": "Coût : {cout} euros",
+  "@statsCoutLong": {
+    "placeholders": {
+      "cout": {
+        "type": "int"
+      }
+    }
+  },
+  "attaqueLong": "Attaque {nom}, coût {cout} euros, {degats} dégâts",
+  "@attaqueLong": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      },
+      "cout": {
+        "type": "int"
+      },
+      "degats": {
+        "type": "int"
+      }
+    }
+  },
+  "dosDeCarte": "Carte face cachée",
+  "boosterTitre": "Booster",
+  "boosterToucher": "Touche le booster pour l'ouvrir !",
+  "boosterPaquetLabel": "Booster fermé. Touche pour l'ouvrir.",
+  "boosterAucun": "Plus de booster aujourd'hui. Reviens demain pour en ouvrir 2 nouveaux !",
+  "boosterRevelation": "Tes 3 cartes",
+  "boosterRevelationAide": "Pour garder une carte, réponds à sa question.",
+  "boosterCommencer": "Répondre aux questions",
+  "boosterQuestionNumero": "Question {numero} sur {total}",
+  "@boosterQuestionNumero": {
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "boosterVrai": "Vrai",
+  "boosterFaux": "Faux",
+  "boosterBravo": "Bien vu !",
+  "boosterGagnee": "La carte rejoint ton album.",
+  "boosterRate": "Raté !",
+  "boosterPerdue": "La carte repart dans la pioche. Tu la retrouveras peut-être dans un prochain booster.",
+  "boosterBonneReponse": "Bonne réponse : {reponse}",
+  "@boosterBonneReponse": {
+    "placeholders": {
+      "reponse": {
+        "type": "String"
+      }
+    }
+  },
+  "boosterSuivante": "Carte suivante",
+  "boosterTerminer": "Voir le résultat",
+  "boosterBilan": "{n, plural, =0{Aucune carte gagnée cette fois.} =1{1 carte gagnée !} other{{n} cartes gagnées !}}",
+  "@boosterBilan": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "boosterBilanAide": "Les cartes ratées repartent dans la pioche : retente ta chance !",
+  "boosterVoirAlbum": "Voir mon album",
+  "boosterEncore": "Ouvrir le booster suivant",
+  "boosterRareSurprise": "Rare !",
+  "boosterActuSurprise": "Actu !",
+  "pageIntrouvable": "Cette page n'existe pas (encore).",
+  "boosterSticker": "BOOSTER",
+  "boosterOnomatopee": "SCRATCH !",
+  "boosterFermer": "Fermer le booster",
+  "boosterCarteEnCours": "Carte {numero} sur {total}",
+  "@boosterCarteEnCours": {
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "boosterEmplacementGagne": "Carte {numero} : gagnée",
+  "@boosterEmplacementGagne": {
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "boosterEmplacementPerdu": "Carte {numero} : repartie dans la pioche",
+  "@boosterEmplacementPerdu": {
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  },
+  "boosterEmplacementAVenir": "Carte {numero} : à venir",
+  "@boosterEmplacementAVenir": {
+    "placeholders": {
+      "numero": {
+        "type": "int"
+      }
+    }
+  }
+}
