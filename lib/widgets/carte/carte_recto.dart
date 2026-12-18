@@ -35,6 +35,13 @@ class CarteRecto extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(carte.nom.toUpperCase(), style: textes.headlineSmall),
+                  if (carte.brouillon) ...[
+                    const SizedBox(height: 6),
+                    const Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: PastilleBrouillon(),
+                    ),
+                  ],
                   if (estActu) ...[
                     const SizedBox(height: 6),
                     Align(

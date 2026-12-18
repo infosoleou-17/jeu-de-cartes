@@ -218,6 +218,7 @@ final class Carte {
     this.effetActu,
     this.combo,
     this.aTable,
+    this.brouillon = false,
   });
 
   factory Carte.depuisJson(Map<String, dynamic> json) => Carte(
@@ -246,6 +247,7 @@ final class Carte {
         ? null
         : Combo.depuisJson(json['combo'] as Map<String, dynamic>),
     aTable: json['a_table'] as String?,
+    brouillon: json['statut'] == 'brouillon',
   );
 
   final String id;
@@ -278,6 +280,10 @@ final class Carte {
 
   /// Sujet de discussion dédié au mode Repas de famille (facultatif).
   final String? aTable;
+
+  /// Vrai tant que le comité de relecture n'a pas validé la carte
+  /// (`"statut": "brouillon"` dans `cartes.json`).
+  final bool brouillon;
 }
 
 /// Lien « fort contre / faible contre » d'un type de combat.

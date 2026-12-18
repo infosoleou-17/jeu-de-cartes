@@ -363,5 +363,9 @@
   },
   "repasPourAllerPlusLoin": "Pour aller plus loin",
   "repasSuivant": "Sujet suivant",
-  "repasChangerFamille": "Changer de famille"
+  "repasChangerFamille": "Changer de famille",
+  "carteBrouillon": "Brouillon · à relire",
+  "@carteBrouillon": {"description": "Étiquette d'une carte pas encore validée par le comité de relecture."},
+  "carteBrouillonExplication": "Cette carte n'a pas encore été validée par le comité de relecture. Un chiffre peut changer : vérifie avec les sources ci-dessus.",
+  "@carteBrouillonExplication": {"description": "Texte au verso d'une carte brouillon."}
 }
