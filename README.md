@@ -84,6 +84,28 @@ actions possibles sont : `soin`, `bouclier`, `etourdir`, `budget`, `bonus`,
 `infaillible` (voir `lib/data/modeles/effet_jeu.dart`). Une carte Actu a aussi
 une `regle_actu`, par exemple `{ "type": "Budget", "cout": 1 }`.
 
+## Le compte en ligne (Supabase)
+
+Le compte est facultatif : sans lui, tout le jeu marche hors ligne.
+
+- **Connexion** : par pseudo, sans e-mail ni nom (connexion « anonyme » de
+  Supabase). Un code de sauvegarde permet de retrouver son compte sur un autre
+  téléphone ; le serveur n'en garde que l'empreinte.
+- **Amis** : uniquement par code ami (ex. « BAKO-4821 »). Pas de recherche de
+  joueurs, pas de messagerie.
+- **Données gardées** : le pseudo, la collection et la liste d'amis, sur un
+  serveur en Europe. « Supprimer mon compte » efface tout.
+
+La base est décrite dans `supabase/migrations/`. Chaque joueur ne peut lire et
+modifier que ses propres données : les règles de sécurité de la base le
+garantissent, et `supabase/tests_scenario.py` le vérifie sur le vrai serveur
+avec des comptes de test (`python3 supabase/tests_scenario.py fichier_cle`,
+où le fichier contient la clé publique du projet).
+
+La clé écrite dans `lib/data/en_ligne/compte_supabase.dart` est la clé
+**publique** du projet, faite pour être livrée dans l'appli. Les clés secrètes
+ne doivent jamais être écrites dans le dépôt.
+
 ## Compiler et publier (pour les développeurs)
 
 ```bash

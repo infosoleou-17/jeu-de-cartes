@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 
 /// Nombre de boosters gratuits offerts chaque jour.
@@ -59,6 +61,17 @@ final class Collection {
     jourBoosters: jourBoosters ?? this.jourBoosters,
     boostersOuverts: boostersOuverts ?? this.boostersOuverts,
     actuVues: actuVues ?? this.actuVues,
+  );
+
+  /// Fusionne avec une collection venue d'un autre appareil ou du serveur :
+  /// on garde, pour chaque carte, le plus grand nombre d'exemplaires. Le
+  /// compteur de boosters reste celui de cet appareil.
+  Collection fusionnee(Collection autre) => copyWith(
+    exemplaires: {
+      for (final id in {...exemplaires.keys, ...autre.exemplaires.keys})
+        id: max(nombre(id), autre.nombre(id)),
+    },
+    actuVues: {...autre.actuVues, ...actuVues},
   );
 
   Map<String, dynamic> versJson() => {
