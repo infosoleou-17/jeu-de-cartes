@@ -6,6 +6,9 @@ Voir [`cahier-des-charges.md`](cahier-des-charges.md).
 **Étape 1 — prototype web (PWA)** : accueil, ouverture de booster avec question,
 album par famille, détail d'une carte (recto et verso avec sources).
 
+**Étape 2 — mode Repas de famille** : un téléphone sur la table, une famille,
+un sujet tiré au hasard, un minuteur réglable, un joker, puis on révèle le fait.
+
 ## Où est quoi
 
 ```
@@ -27,6 +30,7 @@ lib/
     carte/                  ← détail d'une carte
     booster/                ← ouverture de booster (animation Flame) et questions
     collection/             ← ta collection, sauvegardée sur le téléphone
+    repas/                  ← mode Repas de famille (sujet, minuteur, joker)
 web/                        ← page web, icônes, installation sur téléphone, mode hors ligne
 test/                       ← vérifications automatiques
 ```
@@ -35,6 +39,11 @@ test/                       ← vérifications automatiques
 
 Modifie `assets/data/cartes.json`, puis recompile. Aucun texte de carte n'est écrit
 dans le code.
+
+**Sujet « À table » dédié (facultatif)** : ajoute à une carte un champ
+`"a_table": "Ta question de débat"`. Le mode Repas de famille l'utilisera en priorité.
+Sans ce champ, il reprend l'encadré À table, Cliché vs cliché ou Question piège,
+et sinon la question de la carte.
 
 ## Compiler et publier (pour les développeurs)
 

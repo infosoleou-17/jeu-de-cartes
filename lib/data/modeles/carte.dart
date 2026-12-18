@@ -217,6 +217,7 @@ final class Carte {
     required this.illustration,
     this.effetActu,
     this.combo,
+    this.aTable,
   });
 
   factory Carte.depuisJson(Map<String, dynamic> json) => Carte(
@@ -244,6 +245,7 @@ final class Carte {
     combo: json['combo'] == null
         ? null
         : Combo.depuisJson(json['combo'] as Map<String, dynamic>),
+    aTable: json['a_table'] as String?,
   );
 
   final String id;
@@ -273,6 +275,9 @@ final class Carte {
   /// Règle spéciale d'une carte Actu pendant une partie.
   final String? effetActu;
   final Combo? combo;
+
+  /// Sujet de discussion dédié au mode Repas de famille (facultatif).
+  final String? aTable;
 }
 
 /// Lien « fort contre / faible contre » d'un type de combat.

@@ -75,7 +75,7 @@ class CarteVerso extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         for (final source in carte.sources)
-                          _LienSource(source: source),
+                          LienSource(source: source),
                       ],
                     ),
                   ),
@@ -130,8 +130,9 @@ class _Rubrique extends StatelessWidget {
   }
 }
 
-class _LienSource extends StatelessWidget {
-  const _LienSource({required this.source});
+/// Lien vers une source, qui s'ouvre dans le navigateur.
+class LienSource extends StatelessWidget {
+  const LienSource({required this.source, super.key});
 
   final Source source;
 

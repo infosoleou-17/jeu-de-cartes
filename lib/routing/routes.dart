@@ -4,6 +4,7 @@ abstract final class Routes {
   static const String accueil = '/';
   static const String booster = '/booster';
   static const String album = '/album';
+  static const String repas = '/repas';
   static const String carteModele = '/carte/:id';
 
   static String carte(String id) => '/carte/${Uri.encodeComponent(id)}';

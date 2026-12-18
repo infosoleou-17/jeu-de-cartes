@@ -4,6 +4,7 @@ import 'package:jeu_de_cartes/features/accueil/accueil_screen.dart';
 import 'package:jeu_de_cartes/features/album/album_screen.dart';
 import 'package:jeu_de_cartes/features/booster/booster_screen.dart';
 import 'package:jeu_de_cartes/features/carte/carte_screen.dart';
+import 'package:jeu_de_cartes/features/repas/repas_screen.dart';
 import 'package:jeu_de_cartes/l10n/l10n.dart';
 import 'package:jeu_de_cartes/routing/routes.dart';
 import 'package:jeu_de_cartes/widgets/etats.dart';
@@ -29,6 +30,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.booster,
         builder: (context, state) => const BoosterScreen(),
+      ),
+      GoRoute(
+        path: Routes.repas,
+        builder: (context, state) => const RepasScreen(),
       ),
       GoRoute(
         path: Routes.album,
