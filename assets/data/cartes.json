@@ -12,7 +12,9 @@
     { "id": "secu", "numero": 1, "nom": "Sécurité sociale", "couleur": "#2D3BFF", "nb_cartes": 6 },
     { "id": "sante", "numero": 2, "nom": "Santé", "couleur": "#FF4FA0", "nb_cartes": 6 },
     { "id": "pensions", "numero": 3, "nom": "Pensions", "couleur": "#D7FF3A", "nb_cartes": 6 },
-    { "id": "institutions", "numero": 4, "nom": "Institutions", "couleur": "#2D3BFF", "nb_cartes": 6 }
+    { "id": "institutions", "numero": 4, "nom": "Institutions", "couleur": "#2D3BFF", "nb_cartes": 6 },
+    { "id": "democratie", "numero": 5, "nom": "Démocratie et vote", "couleur": "#FF4FA0", "nb_cartes": 6 },
+    { "id": "justice", "numero": 6, "nom": "Justice", "couleur": "#D7FF3A", "nb_cartes": 6 }
   ],
   "cartes": [
     {
@@ -891,6 +893,452 @@
       ],
       "maj": "2026-12-18",
       "illustration": "institutions-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "democratie-01",
+      "famille": "democratie",
+      "numero": 1,
+      "nom": "L'Isoloir Obligatoire",
+      "rarete": "commune",
+      "en_gros": "En Belgique, aller voter est obligatoire aux élections fédérales, régionales et européennes. Depuis 2024, plus aux communales en Flandre.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "En 2024, les Flamands devaient encore aller voter aux communales. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Pour quelles élections le vote n'est-il plus obligatoire depuis 2024 ?",
+        "choix": ["Les européennes, partout", "Les communales et provinciales en Flandre", "Les fédérales à Bruxelles"],
+        "reponse": 1,
+        "explication": "La Flandre a supprimé l'obligation pour ses élections locales d'octobre 2024 ; ailleurs, et pour les autres élections, voter reste obligatoire. Pour les uns, l'obligation garantit que tout le monde pèse ; pour les autres, voter doit rester un choix libre."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Convocation", "cout": 1, "degats": 20 },
+          { "nom": "Urne Pleine", "cout": 2, "degats": 40, "effet": "+10 PV si une carte Institution est en jeu" }
+        ]
+      },
+      "liens": ["democratie-05"],
+      "sources": [
+        { "titre": "L'Avenir : la Flandre supprime l'obligation du vote (2024)", "url": "https://www.lavenir.net/actu/belgique/2024/09/06/elections-communales-2024-la-flandre-supprime-lobligation-du-vote-WPDXQEEOJBANLO2Q4ANBWWZONE/" },
+        { "titre": "VRT : suppression du vote obligatoire en Flandre (2024)", "url": "https://www.vrt.be/vrtnws/fr/2024/09/11/suppression-du-vote-obligatoire-en-flandre-faut-il-encore-alle/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "democratie-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "democratie-02",
+      "famille": "democratie",
+      "numero": 2,
+      "nom": "Les 150 Fauteuils",
+      "rarete": "commune",
+      "en_gros": "La Chambre compte 150 députés, élus pour 5 ans. Ce sont eux qui votent les lois fédérales et contrôlent le gouvernement.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "150 députés, 5 ans de mandat. Dernières élections : 9 juin 2024."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Les députés de la Chambre sont élus pour 5 ans.",
+        "reponse": true,
+        "explication": "Depuis 2014, les élections fédérales ont lieu tous les 5 ans, le même jour que les européennes et les régionales. Les dernières ont eu lieu le 9 juin 2024."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Séance Plénière", "cout": 1, "degats": 20 },
+          { "nom": "Motion de Méfiance", "cout": 3, "degats": 60, "effet": "Renvoie une carte Institution adverse dans la pioche" }
+        ]
+      },
+      "liens": ["democratie-03"],
+      "sources": [
+        { "titre": "La Chambre : magazine « Comment élabore-t-on une loi ? » (PDF)", "url": "https://www.dekamer.be/kvvcr/pdf_sections/pri/magazine/033_Magazine_FR_WEB.pdf" },
+        { "titre": "La Chambre : fiche info sur la Chambre (PDF)", "url": "https://www.dekamer.be/pdf_sections/pri/fiche/fr_11_04.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "democratie-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "democratie-03",
+      "famille": "democratie",
+      "numero": 3,
+      "nom": "La Fabrique à Lois",
+      "rarete": "commune",
+      "en_gros": "Une loi part d'un texte du gouvernement ou de députés, passe en commission puis au vote. Le Roi la signe et elle paraît au Moniteur belge.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Le Roi peut-il refuser de signer une loi votée par le Parlement ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Un texte de loi déposé par des députés s'appelle…",
+        "choix": ["Un projet de loi", "Une proposition de loi", "Un décret"],
+        "reponse": 1,
+        "explication": "Le gouvernement dépose des « projets de loi », les députés des « propositions de loi ». Un « décret », c'est une loi votée par un parlement de Région ou de Communauté."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Amendement", "cout": 1, "degats": 20, "effet": "Change l'effet de la prochaine attaque adverse" },
+          { "nom": "Moniteur Belge", "cout": 2, "degats": 40 }
+        ]
+      },
+      "liens": ["democratie-02", "institutions-01"],
+      "sources": [
+        { "titre": "La Chambre : magazine « Comment élabore-t-on une loi ? » (PDF)", "url": "https://www.dekamer.be/kvvcr/pdf_sections/pri/magazine/033_Magazine_FR_WEB.pdf" },
+        { "titre": "La Chambre : l'initiative législative (fiche PDF)", "url": "https://www.dekamer.be/pdf_sections/pri/fiche/fr_12_00.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "democratie-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "democratie-04",
+      "famille": "democratie",
+      "numero": 4,
+      "nom": "Le Sénat en Sursis",
+      "rarete": "actu",
+      "en_gros": "Le gouvernement veut supprimer le Sénat. En 2026, le Sénat puis la Chambre ont voté une première étape, mais d'autres votes doivent encore suivre.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Un club de planqués qui coûte une fortune ! » ou « On supprime un contre-pouvoir pour trois sous ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Fin 2026, où en est la suppression du Sénat ?",
+        "choix": ["Il est déjà supprimé", "Une première étape est votée, d'autres votes doivent suivre", "Le projet a été abandonné"],
+        "reponse": 1,
+        "explication": "En avril puis en juillet 2026, le Sénat et la Chambre ont voté la révision de l'article 195 de la Constitution, qui ouvre la voie. Pour les partisans, c'est une économie et une simplification ; pour les opposants, on perd un lieu de dialogue entre Communautés."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Article 195", "cout": 1, "degats": 30 },
+          { "nom": "Dernière Séance", "cout": 3, "degats": 60, "effet": "Si cette carte est KO, l'adversaire gagne 1 €" }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Institution coûtent 1 € de plus.",
+      "liens": ["institutions-04"],
+      "sources": [
+        { "titre": "RTBF : la Chambre approuve la révision de l'article 195 (juillet 2026)", "url": "https://www.rtbf.be/article/reforme-du-senat-la-chambre-approuve-la-revision-de-l-article-195-de-la-constitution-11751850" },
+        { "titre": "L'Avenir : le Sénat valide la première étape de sa disparition (avril 2026)", "url": "https://www.lavenir.net/actu/belgique/politique/2026/04/03/le-senat-valide-la-premiere-etape-de-sa-disparition-avec-laide-du-vlaams-belang-mais-sans-le-mr-nous-ne-voulions-pas-etre-captifs-des-extremistes-4IK4W5COJFA23EBI7SU2EZCWGE/" },
+        { "titre": "La Libre : suppression du Sénat, un vote incertain (avril 2026)", "url": "https://www.lalibre.be/belgique/politique-belge/2026/04/03/suppression-du-senat-un-vote-incertain-jusquau-bout-et-de-vives-tensions-6MPBNVDRPNB4VNJUXOICX62TAQ/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "democratie-04.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "democratie-05",
+      "famille": "democratie",
+      "numero": 5,
+      "nom": "Le Vote à 16 Ans",
+      "rarete": "rare",
+      "en_gros": "Aux élections européennes de 2024, les jeunes de 16 et 17 ans ont pu voter pour la première fois. Pour toutes les autres élections, il faut toujours 18 ans.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Voter à 16 ans : bonne idée, ou trop tôt ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "En 2024, des jeunes de 16 ans ont pu voter en Belgique.",
+        "reponse": true,
+        "explication": "C'était pour les élections européennes du 9 juin 2024. Une loi voulait limiter ce vote aux majeurs, mais la Cour constitutionnelle l'a suspendue en mars 2024."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Première Fois", "cout": 1, "degats": 20, "effet": "+10 PV à une carte Droits alliée" },
+          { "nom": "Génération Urne", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["democratie-01", "justice-06"],
+      "sources": [
+        { "titre": "Curia : Cour constitutionnelle, arrêt n° 35/2024 du 21 mars 2024", "url": "https://curia.europa.eu/site/jcms/p1_1000083328/fr/cour-constitutionnelle-belgique-arret-n-35/2024-du-21-mars-2024" },
+        { "titre": "La Libre : les élections du 9 juin 2024 en neuf questions", "url": "https://www.lalibre.be/belgique/politique-belge/2024/06/08/les-elections-du-9-juin-2024-en-neuf-questions-4TLOPQ45CRBLVF6MAZ5YBHSN7M/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "democratie-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "democratie-06",
+      "famille": "democratie",
+      "numero": 6,
+      "nom": "Le Record du Monde",
+      "rarete": "rare",
+      "en_gros": "Avec le vote proportionnel et des partis séparés par langue, aucun parti ne gouverne seul : il faut des coalitions. En 2010-2011, il a fallu 541 jours pour en former une !",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "541 jours sans nouveau gouvernement fédéral : record du monde en temps de paix."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "En Belgique, un seul parti gagne généralement assez de sièges pour gouverner seul.",
+        "reponse": false,
+        "explication": "Les sièges sont répartis à la proportionnelle et chaque parti ne se présente que d'un côté de la frontière linguistique. Il faut donc toujours une coalition de plusieurs partis, ce qui peut prendre très longtemps."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Note du Formateur", "cout": 1, "degats": 10, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
+          { "nom": "Coalition", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["institutions-06"],
+      "sources": [
+        { "titre": "La Libre : 541 jours en 19 dates clés", "url": "https://www.lalibre.be/belgique/politique-belge/541-jours-en-19-dates-cles-51b8dd94e4b0de6db9c3db3f" },
+        { "titre": "Guinness World Records : la plus longue période sans gouvernement", "url": "https://www.guinnessworldrecords.com/world-records/96893-longest-time-without-a-government-in-peacetime" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "democratie-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "justice-01",
+      "famille": "justice",
+      "numero": 1,
+      "nom": "La Pyramide des Tribunaux",
+      "rarete": "commune",
+      "en_gros": "Un petit litige va chez le juge de paix, une affaire plus grave au tribunal de première instance, puis éventuellement en appel. Tout en haut trône la Cour de cassation.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "La Cour de cassation rejuge toute l'affaire depuis le début. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Quelle juridiction est tout en haut de la pyramide judiciaire ?",
+        "choix": ["La justice de paix", "La Cour de cassation", "Le tribunal de police"],
+        "reponse": 1,
+        "explication": "La Cour de cassation ne rejuge pas les faits. Elle vérifie seulement que les juges ont bien appliqué la loi, et peut faire recommencer le procès ailleurs."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Appel", "cout": 1, "degats": 20, "effet": "Relance une attaque ratée" },
+          { "nom": "Cassation", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["justice-06"],
+      "sources": [
+        { "titre": "Cours et tribunaux de Belgique : le système judiciaire", "url": "https://rechtbanken-tribunaux.be/fr/le-systeme-judiciaire-belge/cour-dassises" },
+        { "titre": "Portail e-Justice européen : juridictions en Belgique", "url": "https://e-justice.europa.eu/topics/taking-legal-action/legal-systems-eu-and-national/national-specialised-courts/be_fr" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "justice-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "justice-02",
+      "famille": "justice",
+      "numero": 2,
+      "nom": "Le Duo Bleu",
+      "rarete": "commune",
+      "en_gros": "La police belge a deux étages : la police locale, organisée en zones, et la police fédérale. Ensemble, elles forment la « police intégrée ».",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Environ 175 zones de police locale en 2026. Le gouvernement veut en fusionner."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Chaque commune a forcément sa propre zone de police.",
+        "reponse": false,
+        "explication": "Beaucoup de zones regroupent plusieurs communes. Le gouvernement encourage les fusions ; certaines communes préfèrent garder une police proche de chez elles."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Agent de Quartier", "cout": 1, "degats": 20 },
+          { "nom": "Renfort Fédéral", "cout": 2, "degats": 40, "effet": "+10 PV à une carte Institution alliée" }
+        ]
+      },
+      "liens": ["institutions-03"],
+      "sources": [
+        { "titre": "Police.be : structure de la police locale", "url": "https://www.police.be/5284/propos/organisation-policiere/structure-de-la-police-locale" },
+        { "titre": "La DH : il manque plus de 1 300 agents de quartier (novembre 2026)", "url": "https://www.dhnet.be/dernieres-depeches/2026/11/23/il-manque-plus-de-1300-agents-de-quartier-XFEJOYISXBD4NCTBXQD7J7LZZQ/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "justice-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "justice-03",
+      "famille": "justice",
+      "numero": 3,
+      "nom": "L'Avocat pour Tous",
+      "rarete": "commune",
+      "en_gros": "Pas les moyens de payer un avocat ? L'aide juridique peut le prendre en charge, en tout ou en partie, selon tes revenus.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "Un premier conseil juridique est gratuit pour tout le monde. → Vrai !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Où demander un avocat « pro deo » ?",
+        "choix": ["Au bureau d'aide juridique (BAJ)", "À ta commune", "Au commissariat"],
+        "reponse": 0,
+        "explication": "Le bureau d'aide juridique vérifie tes revenus et te désigne un avocat. Depuis le 1er septembre 2026, la demande peut aussi se faire en ligne."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Premier Conseil", "cout": 1, "degats": 20 },
+          { "nom": "Pro Deo", "cout": 2, "degats": 40, "effet": "+20 PV à une carte Droits alliée" }
+        ]
+      },
+      "liens": ["secu-06"],
+      "sources": [
+        { "titre": "SPF Justice : aide juridique de deuxième ligne, nouvelles règles", "url": "https://www.justice.belgium.be/fr/nouvelles/autres_communiques/aide_juridique_de_deuxieme_ligne_nouvelles_regles" },
+        { "titre": "Portail e-Justice européen : aide juridique en Belgique", "url": "https://e-justice.europa.eu/topics/taking-legal-action/legal-aid/be_fr" },
+        { "titre": "Police.be : l'aide juridique gratuite appelée « pro deo »", "url": "https://www.police.be/5337/actualites/laide-juridique-gratuite-appelee-pro-deo" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "justice-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "justice-04",
+      "famille": "justice",
+      "numero": 4,
+      "nom": "Le Matelas au Sol",
+      "rarete": "actu",
+      "en_gros": "Les prisons belges sont pleines à craquer. En juin 2026, 13 617 détenus pour 11 064 places, et 671 dormaient sur un matelas posé par terre.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Les prisons, c'est des hôtels cinq étoiles ! » ou « Il n'y a qu'à libérer tout le monde ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "En juin 2026, combien de détenus y avait-il pour environ 11 000 places ?",
+        "choix": ["Environ 9 000", "Environ 13 600", "Environ 20 000"],
+        "reponse": 1,
+        "explication": "Le gouvernement mise sur de nouvelles places, dont 1 300 annoncées en 2026. Des organisations de droits humains demandent plutôt de réduire le nombre de détenus, avec plus de peines alternatives."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Cellule Pleine", "cout": 1, "degats": 30 },
+          { "nom": "Peine Alternative", "cout": 2, "degats": 40, "effet": "Renvoie une carte adverse dans la pioche au lieu de la mettre KO" }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Droits perdent 10 PV.",
+      "liens": ["justice-01"],
+      "sources": [
+        { "titre": "L'Avenir : surpopulation carcérale, les normes non respectées (décembre 2026)", "url": "https://www.lavenir.net/actu/belgique/2026/12/10/surpopulation-carcerale-les-normes-des-cellules-que-la-belgique-ne-respecte-pas-UWYS2IALLVA5PHCC7BQP3BJIHQ/" },
+        { "titre": "La Libre : 1 300 places supplémentaires en prison (août 2026)", "url": "https://www.lalibre.be/belgique/judiciaire/2026/08/02/le-gouvernement-veut-creer-1300-places-supplementaires-en-prison-pour-lutter-contre-la-surpopulation-carcerale-GO7G6EWXV5F6LGVUDLNFZGBPVE/" },
+        { "titre": "Institut fédéral des droits humains : surpopulation carcérale", "url": "https://institutfederaldroitshumains.be/fr/publications/communication-au-conseil-de-leurope-sur-la-surpopulation-carcerale" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "justice-04.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "justice-05",
+      "famille": "justice",
+      "numero": 5,
+      "nom": "Le Jury du Peuple",
+      "rarete": "rare",
+      "en_gros": "Pour les crimes les plus graves, ce sont des citoyens tirés au sort qui décident : 12 jurés à la cour d'assises. Toi aussi, tu pourrais être appelé un jour.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Faire juger les crimes par des citoyens tirés au sort : vraie justice du peuple, ou trop risqué ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "À la cour d'assises, ce sont des citoyens tirés au sort qui décident si l'accusé est coupable.",
+        "reponse": true,
+        "explication": "Les 12 jurés sont tirés au sort parmi les électeurs. Pour les uns, c'est la justice rendue au nom du peuple ; pour les autres, une procédure trop lourde qu'il faudrait confier à des juges professionnels."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Tirage au Sort", "cout": 1, "degats": 20, "effet": "Effet au hasard : +20 dégâts ou rien" },
+          { "nom": "Verdict", "cout": 3, "degats": 70 }
+        ]
+      },
+      "liens": ["democratie-02"],
+      "sources": [
+        { "titre": "Cours et tribunaux de Belgique : la cour d'assises", "url": "https://rechtbanken-tribunaux.be/fr/le-systeme-judiciaire-belge/cour-dassises" },
+        { "titre": "Police.be : être désigné juré de cour d'assises", "url": "https://www.police.be/5337/node/19728" },
+        { "titre": "La Libre : faut-il tuer ou sauver la cour d'assises ? (2015)", "url": "https://www.lalibre.be/belgique/2015/10/07/faut-il-tuer-ou-sauver-la-cour-dassises-MXD3SWRDIFA45KT6IMBAU2VS6A/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "justice-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "justice-06",
+      "famille": "justice",
+      "numero": 6,
+      "nom": "Les Gardiens de la Constitution",
+      "rarete": "rare",
+      "en_gros": "La Cour constitutionnelle peut annuler une loi qui viole la Constitution. Elle compte 12 juges : 6 francophones et 6 néerlandophones.",
+      "encadre": {
+        "type": "combo",
+        "titre": "Combo",
+        "texte": "Avec « Le Compte à Rebours » : c'est elle qui a validé l'essentiel de la réforme du chômage."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Que peut faire la Cour constitutionnelle ?",
+        "choix": ["Annuler une loi contraire à la Constitution", "Envoyer quelqu'un en prison", "Dissoudre le Parlement"],
+        "reponse": 0,
+        "explication": "Un citoyen, une association ou un juge peut lui demander de vérifier une loi. Si la loi viole la Constitution, la Cour peut l'annuler, même si le Parlement l'a votée."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Recours en Annulation", "cout": 2, "degats": 40, "effet": "Annule l'effet Actu en cours" },
+          { "nom": "Arrêt", "cout": 3, "degats": 60 }
+        ]
+      },
+      "combo": { "avec": "secu-04", "effet": "« Le Compte à Rebours » perd son effet Actu pendant un tour" },
+      "liens": ["secu-04", "democratie-05"],
+      "sources": [
+        { "titre": "Portail e-Justice européen : juridictions spécialisées en Belgique", "url": "https://e-justice.europa.eu/topics/taking-legal-action/legal-systems-eu-and-national/national-specialised-courts/be_fr" },
+        { "titre": "La Chambre : la Cour constitutionnelle (PDF)", "url": "https://www.lachambre.be/kvvcr/pdf_sections/jurid/cour_constitutionnelle.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "justice-06.svg",
       "statut": "brouillon"
     }
   ]
