@@ -33,9 +33,6 @@ class IllustrationCarte extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: Color.lerp(teinte, Couleurs.papier, 0.82),
-          border: const Border(
-            bottom: BorderSide(color: Couleurs.encre, width: Fanzine.contour),
-          ),
         ),
         child: Stack(
           fit: StackFit.expand,
@@ -50,6 +47,14 @@ class IllustrationCarte extends StatelessWidget {
                   errorBuilder: (_, _, _) => const _IllustrationManquante(),
                 ),
               ),
+            ),
+            // Contour du bas, dessiné par-dessus la trame.
+            const PositionedDirectional(
+              start: 0,
+              end: 0,
+              bottom: 0,
+              height: Fanzine.contour,
+              child: ColoredBox(color: Couleurs.encre),
             ),
             if (avecEtiquettes) ...[
               PositionedDirectional(

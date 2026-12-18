@@ -135,16 +135,19 @@ class _BrillanceState extends State<Brillance>
             child: AnimatedBuilder(
               animation: _controleur,
               builder: (context, _) {
-                final t =
-                    _controleur.value * 3 - 1; // de -1 à 2 : pause hors carte
+                // t va de -0,5 à 2 : le reflet traverse, puis une pause.
+                final t = _controleur.value * 2.5 - 0.5;
+                if (t < -0.15 || t > 1.15) return const SizedBox.expand();
+                double borne(double v) => v.clamp(0, 1).toDouble();
                 return DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
-                      begin: Alignment(-1 + t * 2 - 0.6, -1),
-                      end: Alignment(-1 + t * 2 + 0.6, 1),
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      stops: [borne(t - 0.12), borne(t), borne(t + 0.12)],
                       colors: const [
                         Color(0x00FFFFFF),
-                        Color(0x80FFFFFF),
+                        Color(0x70FFFFFF),
                         Color(0x00FFFFFF),
                       ],
                     ),

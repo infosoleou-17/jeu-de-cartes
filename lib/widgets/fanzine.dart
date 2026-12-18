@@ -116,15 +116,17 @@ class Trame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: CustomPaint(
-      painter: _TramePainter(
-        couleur: couleur.withValues(alpha: opacite),
-        rose: decalageRose
-            ? Couleurs.rose.withValues(alpha: opacite * 1.6)
-            : null,
-        pas: pas,
+    child: ClipRect(
+      child: CustomPaint(
+        painter: _TramePainter(
+          couleur: couleur.withValues(alpha: opacite),
+          rose: decalageRose
+              ? Couleurs.rose.withValues(alpha: opacite * 1.6)
+              : null,
+          pas: pas,
+        ),
+        size: Size.infinite,
       ),
-      size: Size.infinite,
     ),
   );
 }

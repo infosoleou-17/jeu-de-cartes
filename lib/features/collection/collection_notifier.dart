@@ -30,7 +30,7 @@ class CollectionNotifier extends Notifier<Collection> {
     } on FormatException {
       return const Collection();
       // Les conversions de type du JSON lèvent TypeError si le format change.
-    // ignore: avoid_catching_errors
+      // ignore: avoid_catching_errors
     } on TypeError {
       return const Collection();
     }
