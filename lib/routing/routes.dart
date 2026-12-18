@@ -1,0 +1,10 @@
+/// Adresses des écrans. L'identité d'une carte est dans l'adresse, pour qu'un
+/// lien vers une carte fonctionne même après un rechargement de la page.
+abstract final class Routes {
+  static const String accueil = '/';
+  static const String booster = '/booster';
+  static const String album = '/album';
+  static const String carteModele = '/carte/:id';
+
+  static String carte(String id) => '/carte/${Uri.encodeComponent(id)}';
+}
