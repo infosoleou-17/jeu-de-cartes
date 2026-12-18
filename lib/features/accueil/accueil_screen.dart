@@ -103,6 +103,13 @@ class _Contenu extends ConsumerWidget {
               fond: Couleurs.rose,
               onPressed: () => context.push(Routes.album),
             ),
+            const SizedBox(height: 18),
+            BoutonFanzine(
+              libelle: l10n.accueilRepas,
+              icone: Icons.restaurant,
+              fond: Couleurs.bleu,
+              onPressed: () => context.push(Routes.repas),
+            ),
             const SizedBox(height: 32),
             _Titre(texte: l10n.accueilActuTitre, fond: Couleurs.rouge),
             const SizedBox(height: 12),

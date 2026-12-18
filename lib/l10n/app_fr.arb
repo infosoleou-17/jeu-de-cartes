@@ -290,5 +290,78 @@
         "type": "int"
       }
     }
-  }
+  },
+  "accueilRepas": "Repas de famille",
+  "repasTitre": "Repas de famille",
+  "repasIntro": "Un seul téléphone posé sur la table. On tire un sujet, chacun donne son avis, puis on révèle le fait. Pas de score.",
+  "repasMinuteur": "Minuteur",
+  "repasSansMinuteur": "Sans",
+  "repasDureeSecondes": "{n} s",
+  "@repasDureeSecondes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "repasDureeMinutes": "{n} min",
+  "@repasDureeMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "repasChoisirFamille": "Choisis une famille pour commencer",
+  "repasFamilleBouton": "{numero} · {nom}",
+  "@repasFamilleBouton": {
+    "placeholders": {
+      "numero": {
+        "type": "String"
+      },
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "repasFormeDebat": "À table",
+  "repasFormeCliches": "Cliché vs cliché",
+  "repasFormePiege": "Question piège",
+  "repasFormeVraiFaux": "Vrai ou faux ?",
+  "repasFormeChoix": "À vous de choisir",
+  "repasConsigne": "Chacun donne son avis, puis on révèle.",
+  "repasCarteTiree": "Carte tirée : {nom}",
+  "@repasCarteTiree": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "repasReveler": "Révéler le fait",
+  "repasJoker": "Joker : on change de sujet",
+  "repasTempsEcoule": "Temps écoulé ! On révèle ?",
+  "repasMinuteurPause": "Mettre le minuteur en pause",
+  "repasMinuteurReprendre": "Relancer le minuteur",
+  "repasMinuteurRestant": "{temps} restantes",
+  "@repasMinuteurRestant": {
+    "placeholders": {
+      "temps": {
+        "type": "String"
+      }
+    }
+  },
+  "repasMinuteurEnPause": "En pause",
+  "repasLeFait": "Le fait",
+  "repasReponse": "Réponse : {reponse}",
+  "@repasReponse": {
+    "placeholders": {
+      "reponse": {
+        "type": "String"
+      }
+    }
+  },
+  "repasPourAllerPlusLoin": "Pour aller plus loin",
+  "repasSuivant": "Sujet suivant",
+  "repasChangerFamille": "Changer de famille"
 }
