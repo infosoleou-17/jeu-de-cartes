@@ -82,7 +82,7 @@
         "pv": 90,
         "cout": 2,
         "attaques": [
-          { "nom": "Un pour Tous", "cout": 1, "degats": 20, "effet": "+10 PV à une carte alliée" },
+          { "nom": "Un pour Tous", "cout": 1, "degats": 20, "effet": "+10 PV à une carte alliée", "jeu": { "action": "soin", "valeur": 10, "cible": "une" } },
           { "nom": "Tous pour Un", "cout": 3, "degats": 60 }
         ]
       },
@@ -116,7 +116,7 @@
         "pv": 70,
         "cout": 1,
         "attaques": [
-          { "nom": "Ticket N° 487", "cout": 1, "degats": 20, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
+          { "nom": "Ticket N° 487", "cout": 1, "degats": 20, "effet": "La prochaine attaque adverse a 1 chance sur 2 de rater", "jeu": { "action": "etourdir" } },
           { "nom": "Remboursement", "cout": 2, "degats": 40 }
         ]
       },
@@ -151,7 +151,7 @@
         "pv": 60,
         "cout": 2,
         "attaques": [
-          { "nom": "Tic Tac", "cout": 1, "degats": 20, "effet": "+10 dégâts à chaque tour où la carte reste en jeu" },
+          { "nom": "Tic Tac", "cout": 1, "degats": 20, "effet": "+10 dégâts par tour passé en jeu", "jeu": { "action": "cumul", "valeur": 10 } },
           { "nom": "Fin de Droit", "cout": 3, "degats": 70 }
         ]
       },
@@ -162,7 +162,8 @@
         { "titre": "ONEM : arrêt de la Cour constitutionnelle du 10 septembre 2026", "url": "https://www.onem.be/index.php/actualites/2026/09/11/consequences-de-larret-de-la-cour-constitutionnelle-du-10-septembre-2026" }
       ],
       "maj": "2026-12-18",
-      "illustration": "secu-04.svg"
+      "illustration": "secu-04.svg",
+      "regle_actu": { "type": "Solidarité", "pv": -10 }
     },
     {
       "id": "secu-05",
@@ -187,7 +188,7 @@
         "pv": 90,
         "cout": 2,
         "attaques": [
-          { "nom": "Frontière Régionale", "cout": 2, "degats": 40, "effet": "Bloque une attaque de type Budget" },
+          { "nom": "Frontière Régionale", "cout": 2, "degats": 40, "effet": "Bloque la prochaine attaque adverse de type Budget", "jeu": { "action": "bouclier", "type": "Budget" } },
           { "nom": "Sixième Réforme", "cout": 3, "degats": 60 }
         ]
       },
@@ -221,11 +222,11 @@
         "pv": 100,
         "cout": 3,
         "attaques": [
-          { "nom": "Dernier Recours", "cout": 1, "degats": 10, "effet": "Une carte alliée KO revient avec 30 PV" },
+          { "nom": "Dernier Recours", "cout": 1, "degats": 10, "effet": "Ta dernière carte KO revient en jeu avec 30 PV", "jeu": { "action": "rappel", "valeur": 30 } },
           { "nom": "Filet Tendu", "cout": 2, "degats": 40 }
         ]
       },
-      "combo": { "avec": "secu-04", "effet": "Dégâts doublés au tour suivant" },
+      "combo": { "avec": "secu-04", "effet": "Dégâts doublés quand « Le Compte à Rebours » est aussi dans ton camp" },
       "liens": ["secu-04"],
       "sources": [
         { "titre": "La Libre : chute des chômeurs indemnisés à Bruxelles (août 2026)", "url": "https://www.lalibre.be/dernieres-depeches/2026/08/05/le-nombre-de-chomeurs-indemnises-a-bruxelles-a-chute-de-40-en-juillet-P2GBTX7UBBF7RMPE4ZSYMXRF3Y/" }
@@ -257,7 +258,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Ticket Modérateur", "cout": 1, "degats": 20 },
-          { "nom": "Dossier Fidélité", "cout": 2, "degats": 40, "effet": "+10 PV si une carte Sécurité sociale est en jeu" }
+          { "nom": "Dossier Fidélité", "cout": 2, "degats": 40, "effet": "+10 PV à cette carte si une carte Sécurité sociale est aussi dans ton camp", "jeu": { "action": "soin", "valeur": 10, "cible": "soi", "si_famille": "secu" } }
         ]
       },
       "liens": ["secu-03"],
@@ -294,7 +295,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Tarif Officiel", "cout": 1, "degats": 20 },
-          { "nom": "Accord Signé", "cout": 2, "degats": 40, "effet": "Annule l'effet d'une carte Actu pendant un tour" }
+          { "nom": "Accord Signé", "cout": 2, "degats": 40, "effet": "Annule la règle Actu en cours", "jeu": { "action": "annule_actu" } }
         ]
       },
       "liens": ["sante-04"],
@@ -331,7 +332,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Catégorie A", "cout": 1, "degats": 30 },
-          { "nom": "Générique", "cout": 2, "degats": 40, "effet": "Le prochain coût de ta carte baisse de 1 €" }
+          { "nom": "Générique", "cout": 2, "degats": 40, "effet": "Tu récupères 1 € au tour suivant", "jeu": { "action": "budget", "soi": 1 } }
         ]
       },
       "sources": [
@@ -368,7 +369,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Supplément", "cout": 1, "degats": 30 },
-          { "nom": "Loi-Cadre", "cout": 3, "degats": 60, "effet": "Bloque une attaque de type Budget au tour suivant" }
+          { "nom": "Loi-Cadre", "cout": 3, "degats": 60, "effet": "Bloque la prochaine attaque adverse de type Budget", "jeu": { "action": "bouclier", "type": "Budget" } }
         ]
       },
       "effet_actu": "Pendant la partie, les cartes de type Budget coûtent 1 € de plus.",
@@ -380,7 +381,8 @@
       ],
       "maj": "2026-12-18",
       "illustration": "sante-04.svg",
-      "statut": "brouillon"
+      "statut": "brouillon",
+      "regle_actu": { "type": "Budget", "cout": 1 }
     },
     {
       "id": "sante-05",
@@ -405,11 +407,11 @@
         "pv": 100,
         "cout": 3,
         "attaques": [
-          { "nom": "Compteur Annuel", "cout": 1, "degats": 10, "effet": "+10 PV à toutes tes cartes Santé" },
+          { "nom": "Compteur Annuel", "cout": 1, "degats": 10, "effet": "+10 PV à toutes tes cartes Santé", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes", "famille": "sante" } },
           { "nom": "Bouclier", "cout": 2, "degats": 40 }
         ]
       },
-      "combo": { "avec": "sante-01", "effet": "Les attaques de « Le Prix du Rhume » ne coûtent plus rien pendant un tour" },
+      "combo": { "avec": "sante-01", "effet": "Dégâts doublés quand « Le Prix du Rhume » est aussi dans ton camp" },
       "liens": ["sante-01", "secu-03"],
       "sources": [
         { "titre": "CAAMI : le maximum à facturer", "url": "https://www.caami-hziv.fgov.be/fr/membres/remboursement-des-frais-medicaux/avantages/le-maximum-facturer" },
@@ -442,7 +444,7 @@
         "pv": 90,
         "cout": 2,
         "attaques": [
-          { "nom": "Conférence Interministérielle", "cout": 2, "degats": 30, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
+          { "nom": "Conférence Interministérielle", "cout": 2, "degats": 30, "effet": "La prochaine attaque adverse a 1 chance sur 2 de rater", "jeu": { "action": "etourdir" } },
           { "nom": "Neuf Signatures", "cout": 3, "degats": 60 }
         ]
       },
@@ -480,7 +482,7 @@
         "pv": 80,
         "cout": 1,
         "attaques": [
-          { "nom": "Passage de Relais", "cout": 1, "degats": 20, "effet": "+10 PV à une carte alliée" },
+          { "nom": "Passage de Relais", "cout": 1, "degats": 20, "effet": "+10 PV à une carte alliée", "jeu": { "action": "soin", "valeur": 10, "cible": "une" } },
           { "nom": "Pacte des Générations", "cout": 2, "degats": 50 }
         ]
       },
@@ -518,7 +520,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Premier Pilier", "cout": 1, "degats": 20 },
-          { "nom": "Avantage Fiscal", "cout": 2, "degats": 40, "effet": "Récupère 1 € au tour suivant" }
+          { "nom": "Avantage Fiscal", "cout": 2, "degats": 40, "effet": "Tu récupères 1 € au tour suivant", "jeu": { "action": "budget", "soi": 1 } }
         ]
       },
       "sources": [
@@ -554,7 +556,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Tic Tac Légal", "cout": 1, "degats": 20 },
-          { "nom": "Report d'Âge", "cout": 2, "degats": 40, "effet": "L'adversaire perd 1 € au tour suivant" }
+          { "nom": "Report d'Âge", "cout": 2, "degats": 40, "effet": "L'adversaire perd 1 € au tour suivant", "jeu": { "action": "budget", "adversaire": -1 } }
         ]
       },
       "liens": ["pensions-04"],
@@ -591,7 +593,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Malus", "cout": 1, "degats": 30 },
-          { "nom": "Bonus", "cout": 2, "degats": 40, "effet": "+20 PV à une carte alliée" }
+          { "nom": "Bonus", "cout": 2, "degats": 40, "effet": "+20 PV à une carte alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une" } }
         ]
       },
       "effet_actu": "Pendant la partie, les cartes de type Solidarité coûtent 1 € de plus.",
@@ -603,7 +605,8 @@
       ],
       "maj": "2026-12-18",
       "illustration": "pensions-04.svg",
-      "statut": "brouillon"
+      "statut": "brouillon",
+      "regle_actu": { "type": "Solidarité", "cout": 1 }
     },
     {
       "id": "pensions-05",
@@ -628,7 +631,7 @@
         "pv": 100,
         "cout": 3,
         "attaques": [
-          { "nom": "Filet Plancher", "cout": 1, "degats": 10, "effet": "Une carte alliée ne peut pas descendre sous 20 PV ce tour" },
+          { "nom": "Filet Plancher", "cout": 1, "degats": 10, "effet": "Annule la prochaine attaque adverse", "jeu": { "action": "bouclier" } },
           { "nom": "Minimum Garanti", "cout": 2, "degats": 40 }
         ]
       },
@@ -666,10 +669,10 @@
         "cout": 2,
         "attaques": [
           { "nom": "Papy-Boom", "cout": 2, "degats": 40 },
-          { "nom": "Grain de Sable", "cout": 3, "degats": 60, "effet": "Bloque une attaque de type Solidarité" }
+          { "nom": "Grain de Sable", "cout": 3, "degats": 60, "effet": "Bloque la prochaine attaque adverse de type Solidarité", "jeu": { "action": "bouclier", "type": "Solidarité" } }
         ]
       },
-      "combo": { "avec": "pensions-04", "effet": "Les dégâts de « Le Bonus-Malus » sont doublés pendant un tour" },
+      "combo": { "avec": "pensions-04", "effet": "Dégâts doublés quand « Le Bonus-Malus » est aussi dans ton camp" },
       "liens": ["pensions-04"],
       "sources": [
         { "titre": "Forum for the Future : vieillissement, les dépenses sociales jusqu'en 2070 (rapport du Comité d'étude sur le vieillissement)", "url": "https://blog.forumforthefuture.be/fr/article/vieillissement-en-belgique-a-lhorizon-2070-les-depenses-sociales-augmentent-jusquen-2050-puis-se-stabilisent-.../31873" },
@@ -741,7 +744,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Territoire", "cout": 1, "degats": 20 },
-          { "nom": "Langue", "cout": 2, "degats": 40, "effet": "Change le type de la carte adverse jusqu'au tour suivant" }
+          { "nom": "Langue", "cout": 2, "degats": 40, "effet": "La prochaine attaque adverse a 1 chance sur 2 de rater", "jeu": { "action": "etourdir" } }
         ]
       },
       "liens": ["institutions-01"],
@@ -813,7 +816,7 @@
         "pv": 60,
         "cout": 3,
         "attaques": [
-          { "nom": "Article 195", "cout": 2, "degats": 40, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
+          { "nom": "Article 195", "cout": 2, "degats": 40, "effet": "La prochaine attaque adverse a 1 chance sur 2 de rater", "jeu": { "action": "etourdir" } },
           { "nom": "Deux Tiers", "cout": 3, "degats": 70 }
         ]
       },
@@ -826,7 +829,8 @@
       ],
       "maj": "2026-12-18",
       "illustration": "institutions-04.svg",
-      "statut": "brouillon"
+      "statut": "brouillon",
+      "regle_actu": { "type": "Institution", "pv": -10 }
     },
     {
       "id": "institutions-05",
@@ -851,7 +855,7 @@
         "pv": 90,
         "cout": 2,
         "attaques": [
-          { "nom": "Scission", "cout": 2, "degats": 40, "effet": "Coupe en deux les PV restants d'une carte Institution adverse" },
+          { "nom": "Scission", "cout": 2, "degats": 40, "effet": "Dégâts doublés contre une carte Institution", "jeu": { "action": "double", "type": "Institution" } },
           { "nom": "Gouverneur", "cout": 3, "degats": 60 }
         ]
       },
@@ -887,11 +891,11 @@
         "pv": 100,
         "cout": 3,
         "attaques": [
-          { "nom": "Parité", "cout": 1, "degats": 20, "effet": "Égalise les PV des deux cartes en jeu" },
-          { "nom": "Sonnette d'Alarme", "cout": 2, "degats": 40, "effet": "Annule la prochaine attaque adverse" }
+          { "nom": "Parité", "cout": 1, "degats": 20, "effet": "+20 PV à une carte alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une" } },
+          { "nom": "Sonnette d'Alarme", "cout": 2, "degats": 40, "effet": "Annule la prochaine attaque adverse", "jeu": { "action": "bouclier" } }
         ]
       },
-      "combo": { "avec": "institutions-04", "effet": "« La Septième Réforme ? » ne peut pas attaquer pendant un tour" },
+      "combo": { "avec": "institutions-04", "effet": "Dégâts doublés quand « La Septième Réforme ? » est aussi dans ton camp" },
       "liens": ["institutions-04", "sante-06"],
       "sources": [
         { "titre": "La Chambre : fiche sur la Constitution et l'État fédéral (PDF)", "url": "https://www.lachambre.be/kvvcr/pdf_sections/pri/fiche/fr_01_00.pdf" },
@@ -926,7 +930,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Convocation", "cout": 1, "degats": 20 },
-          { "nom": "Urne Pleine", "cout": 2, "degats": 40, "effet": "+10 PV si une carte Institution est en jeu" }
+          { "nom": "Urne Pleine", "cout": 2, "degats": 40, "effet": "+10 PV à cette carte si une carte Institution est aussi dans ton camp", "jeu": { "action": "soin", "valeur": 10, "cible": "soi", "si_type": "Institution" } }
         ]
       },
       "liens": ["democratie-05"],
@@ -962,7 +966,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Séance Plénière", "cout": 1, "degats": 20 },
-          { "nom": "Motion de Méfiance", "cout": 3, "degats": 60, "effet": "Renvoie une carte Institution adverse dans la pioche" }
+          { "nom": "Motion de Méfiance", "cout": 3, "degats": 60, "effet": "Si la cible est une carte Institution, elle repart dans la pioche", "jeu": { "action": "renvoi", "type": "Institution" } }
         ]
       },
       "liens": ["democratie-03"],
@@ -998,7 +1002,7 @@
         "pv": 80,
         "cout": 1,
         "attaques": [
-          { "nom": "Amendement", "cout": 1, "degats": 20, "effet": "Change l'effet de la prochaine attaque adverse" },
+          { "nom": "Amendement", "cout": 1, "degats": 20, "effet": "Annule la prochaine attaque adverse", "jeu": { "action": "bouclier" } },
           { "nom": "Moniteur Belge", "cout": 2, "degats": 40 }
         ]
       },
@@ -1036,7 +1040,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Article 195", "cout": 1, "degats": 30 },
-          { "nom": "Dernière Séance", "cout": 3, "degats": 60, "effet": "Si cette carte est KO, l'adversaire gagne 1 €" }
+          { "nom": "Dernière Séance", "cout": 3, "degats": 60, "effet": "Tu récupères 1 € au tour suivant", "jeu": { "action": "budget", "soi": 1 } }
         ]
       },
       "effet_actu": "Pendant la partie, les cartes de type Institution coûtent 1 € de plus.",
@@ -1048,7 +1052,8 @@
       ],
       "maj": "2026-12-18",
       "illustration": "democratie-04.svg",
-      "statut": "brouillon"
+      "statut": "brouillon",
+      "regle_actu": { "type": "Institution", "cout": 1 }
     },
     {
       "id": "democratie-05",
@@ -1073,7 +1078,7 @@
         "pv": 90,
         "cout": 2,
         "attaques": [
-          { "nom": "Première Fois", "cout": 1, "degats": 20, "effet": "+10 PV à une carte Droits alliée" },
+          { "nom": "Première Fois", "cout": 1, "degats": 20, "effet": "+10 PV à une carte Droits alliée", "jeu": { "action": "soin", "valeur": 10, "cible": "une", "type": "Droits" } },
           { "nom": "Génération Urne", "cout": 2, "degats": 50 }
         ]
       },
@@ -1109,7 +1114,7 @@
         "pv": 100,
         "cout": 3,
         "attaques": [
-          { "nom": "Note du Formateur", "cout": 1, "degats": 10, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
+          { "nom": "Note du Formateur", "cout": 1, "degats": 10, "effet": "La prochaine attaque adverse a 1 chance sur 2 de rater", "jeu": { "action": "etourdir" } },
           { "nom": "Coalition", "cout": 2, "degats": 50 }
         ]
       },
@@ -1146,7 +1151,7 @@
         "pv": 90,
         "cout": 2,
         "attaques": [
-          { "nom": "Appel", "cout": 1, "degats": 20, "effet": "Relance une attaque ratée" },
+          { "nom": "Appel", "cout": 1, "degats": 20, "effet": "Cette attaque ne peut pas rater", "jeu": { "action": "infaillible" } },
           { "nom": "Cassation", "cout": 3, "degats": 60 }
         ]
       },
@@ -1183,7 +1188,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Agent de Quartier", "cout": 1, "degats": 20 },
-          { "nom": "Renfort Fédéral", "cout": 2, "degats": 40, "effet": "+10 PV à une carte Institution alliée" }
+          { "nom": "Renfort Fédéral", "cout": 2, "degats": 40, "effet": "+10 PV à une carte Institution alliée", "jeu": { "action": "soin", "valeur": 10, "cible": "une", "type": "Institution" } }
         ]
       },
       "liens": ["institutions-03"],
@@ -1220,7 +1225,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Premier Conseil", "cout": 1, "degats": 20 },
-          { "nom": "Pro Deo", "cout": 2, "degats": 40, "effet": "+20 PV à une carte Droits alliée" }
+          { "nom": "Pro Deo", "cout": 2, "degats": 40, "effet": "+20 PV à une carte Droits alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une", "type": "Droits" } }
         ]
       },
       "liens": ["secu-06"],
@@ -1258,7 +1263,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Cellule Pleine", "cout": 1, "degats": 30 },
-          { "nom": "Peine Alternative", "cout": 2, "degats": 40, "effet": "Renvoie une carte adverse dans la pioche au lieu de la mettre KO" }
+          { "nom": "Peine Alternative", "cout": 2, "degats": 40, "effet": "La cible repart dans la pioche au lieu de subir des dégâts", "jeu": { "action": "renvoi" } }
         ]
       },
       "effet_actu": "Pendant la partie, les cartes de type Droits perdent 10 PV.",
@@ -1270,7 +1275,8 @@
       ],
       "maj": "2026-12-18",
       "illustration": "justice-04.svg",
-      "statut": "brouillon"
+      "statut": "brouillon",
+      "regle_actu": { "type": "Droits", "pv": -10 }
     },
     {
       "id": "justice-05",
@@ -1295,7 +1301,7 @@
         "pv": 100,
         "cout": 3,
         "attaques": [
-          { "nom": "Tirage au Sort", "cout": 1, "degats": 20, "effet": "Effet au hasard : +20 dégâts ou rien" },
+          { "nom": "Tirage au Sort", "cout": 1, "degats": 20, "effet": "Au hasard : +20 dégâts ou rien", "jeu": { "action": "hasard", "valeur": 20 } },
           { "nom": "Verdict", "cout": 3, "degats": 70 }
         ]
       },
@@ -1333,11 +1339,11 @@
         "pv": 100,
         "cout": 3,
         "attaques": [
-          { "nom": "Recours en Annulation", "cout": 2, "degats": 40, "effet": "Annule l'effet Actu en cours" },
+          { "nom": "Recours en Annulation", "cout": 2, "degats": 40, "effet": "Annule la règle Actu en cours", "jeu": { "action": "annule_actu" } },
           { "nom": "Arrêt", "cout": 3, "degats": 60 }
         ]
       },
-      "combo": { "avec": "secu-04", "effet": "« Le Compte à Rebours » perd son effet Actu pendant un tour" },
+      "combo": { "avec": "secu-04", "effet": "Dégâts doublés quand « Le Compte à Rebours » est aussi dans ton camp" },
       "liens": ["secu-04", "democratie-05"],
       "sources": [
         { "titre": "Portail e-Justice européen : juridictions spécialisées en Belgique", "url": "https://e-justice.europa.eu/topics/taking-legal-action/legal-systems-eu-and-national/national-specialised-courts/be_fr" },
@@ -1409,7 +1415,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Code-Barres", "cout": 1, "degats": 20 },
-          { "nom": "21 %", "cout": 2, "degats": 40, "effet": "L'adversaire perd 1 € au tour suivant" }
+          { "nom": "21 %", "cout": 2, "degats": 40, "effet": "L'adversaire perd 1 € au tour suivant", "jeu": { "action": "budget", "adversaire": -1 } }
         ]
       },
       "sources": [
@@ -1445,7 +1451,7 @@
         "pv": 90,
         "cout": 2,
         "attaques": [
-          { "nom": "Intérêts", "cout": 1, "degats": 20, "effet": "+10 dégâts à chaque tour où la carte reste en jeu" },
+          { "nom": "Intérêts", "cout": 1, "degats": 20, "effet": "+10 dégâts par tour passé en jeu", "jeu": { "action": "cumul", "valeur": 10 } },
           { "nom": "Plan d'Économies", "cout": 3, "degats": 60 }
         ]
       },
@@ -1482,7 +1488,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "10 %", "cout": 1, "degats": 30 },
-          { "nom": "Exonération", "cout": 2, "degats": 40, "effet": "Annule la prochaine attaque de type Budget" }
+          { "nom": "Exonération", "cout": 2, "degats": 40, "effet": "Bloque la prochaine attaque adverse de type Budget", "jeu": { "action": "bouclier", "type": "Budget" } }
         ]
       },
       "effet_actu": "Pendant la partie, les cartes de type Budget gagnent 10 PV.",
@@ -1493,7 +1499,8 @@
       ],
       "maj": "2026-12-18",
       "illustration": "impots-04.svg",
-      "statut": "brouillon"
+      "statut": "brouillon",
+      "regle_actu": { "type": "Budget", "pv": 10 }
     },
     {
       "id": "impots-05",
@@ -1518,7 +1525,7 @@
         "pv": 90,
         "cout": 2,
         "attaques": [
-          { "nom": "Additionnel", "cout": 1, "degats": 20, "effet": "+10 dégâts si une carte Institution est en jeu" },
+          { "nom": "Additionnel", "cout": 1, "degats": 20, "effet": "+10 dégâts si une carte Institution est aussi dans ton camp", "jeu": { "action": "bonus", "valeur": 10, "si_type": "Institution" } },
           { "nom": "Conseil Communal", "cout": 2, "degats": 50 }
         ]
       },
@@ -1556,10 +1563,10 @@
         "cout": 3,
         "attaques": [
           { "nom": "Coin Fiscal", "cout": 2, "degats": 40 },
-          { "nom": "Médaille d'Or", "cout": 3, "degats": 70, "effet": "Coûte 1 € de moins si une carte Travail est en jeu" }
+          { "nom": "Médaille d'Or", "cout": 3, "degats": 70, "effet": "+10 dégâts si une carte Travail est aussi dans ton camp", "jeu": { "action": "bonus", "valeur": 10, "si_famille": "travail" } }
         ]
       },
-      "combo": { "avec": "impots-04", "effet": "Les dégâts de « La Taxe des Plus-Values » sont doublés pendant un tour" },
+      "combo": { "avec": "impots-04", "effet": "Dégâts doublés quand « La Taxe des Plus-Values » est aussi dans ton camp" },
       "liens": ["secu-01", "impots-04"],
       "sources": [
         { "titre": "OCDE : Les impôts sur les salaires 2026, vue d'ensemble", "url": "https://www.oecd.org/fr/publications/2026/04/taxing-wages-2026_d1f39986/full-report/overview_d93131c3.html" },
@@ -1630,7 +1637,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Pouvoir Organisateur", "cout": 1, "degats": 20 },
-          { "nom": "Pacte Scolaire", "cout": 2, "degats": 40, "effet": "+10 PV à une carte Institution alliée" }
+          { "nom": "Pacte Scolaire", "cout": 2, "degats": 40, "effet": "+10 PV à une carte Institution alliée", "jeu": { "action": "soin", "valeur": 10, "cible": "une", "type": "Institution" } }
         ]
       },
       "liens": ["institutions-02"],
@@ -1666,7 +1673,7 @@
         "pv": 80,
         "cout": 2,
         "attaques": [
-          { "nom": "Même Programme", "cout": 1, "degats": 20, "effet": "+10 PV à toutes tes cartes Éducation" },
+          { "nom": "Même Programme", "cout": 1, "degats": 20, "effet": "+10 PV à toutes tes cartes Éducation", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes", "famille": "education" } },
           { "nom": "Orientation", "cout": 2, "degats": 40 }
         ]
       },
@@ -1704,7 +1711,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Décret", "cout": 1, "degats": 30 },
-          { "nom": "Grève", "cout": 2, "degats": 40, "effet": "Les deux joueurs passent leur prochain tour" }
+          { "nom": "Grève", "cout": 2, "degats": 40, "effet": "Les deux joueurs perdent 1 € au tour suivant", "jeu": { "action": "budget", "soi": -1, "adversaire": -1 } }
         ]
       },
       "effet_actu": "Pendant la partie, les cartes de type Institution perdent 10 PV.",
@@ -1716,7 +1723,8 @@
       ],
       "maj": "2026-12-18",
       "illustration": "education-04.svg",
-      "statut": "brouillon"
+      "statut": "brouillon",
+      "regle_actu": { "type": "Institution", "pv": -10 }
     },
     {
       "id": "education-05",
@@ -1741,7 +1749,7 @@
         "pv": 90,
         "cout": 2,
         "attaques": [
-          { "nom": "Bourse d'Études", "cout": 1, "degats": 20, "effet": "+20 PV à une carte Droits alliée" },
+          { "nom": "Bourse d'Études", "cout": 1, "degats": 20, "effet": "+20 PV à une carte Droits alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une", "type": "Droits" } },
           { "nom": "Tarif Plein", "cout": 3, "degats": 60 }
         ]
       },
@@ -1778,10 +1786,10 @@
         "cout": 2,
         "attaques": [
           { "nom": "Rentrée Fin Août", "cout": 1, "degats": 20 },
-          { "nom": "Deux Semaines de Congé", "cout": 2, "degats": 50, "effet": "+10 PV à toutes tes cartes" }
+          { "nom": "Deux Semaines de Congé", "cout": 2, "degats": 50, "effet": "+10 PV à toutes tes cartes", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes" } }
         ]
       },
-      "combo": { "avec": "institutions-02", "effet": "« Les Jumeaux Pas Identiques » gagnent 20 PV" },
+      "combo": { "avec": "institutions-02", "effet": "Dégâts doublés quand « Les Jumeaux Pas Identiques » est aussi dans ton camp" },
       "liens": ["institutions-02"],
       "sources": [
         { "titre": "La DH : le nouveau calendrier scolaire adopté (2022)", "url": "https://www.dhnet.be/actu/societe/2022/03/30/le-nouveau-calendrier-scolaire-adopte-3N5RRESI5FBYBFQYRIZDG4GPKA/" },
@@ -1851,7 +1859,7 @@
         "pv": 90,
         "cout": 2,
         "attaques": [
-          { "nom": "Article 5", "cout": 2, "degats": 40, "effet": "+20 PV à toutes tes cartes Défense" },
+          { "nom": "Article 5", "cout": 2, "degats": 40, "effet": "+20 PV à toutes tes cartes Défense", "jeu": { "action": "soin", "valeur": 20, "cible": "toutes", "famille": "defense" } },
           { "nom": "Quartier Général", "cout": 3, "degats": 60 }
         ]
       },
@@ -1887,7 +1895,7 @@
         "pv": 90,
         "cout": 2,
         "attaques": [
-          { "nom": "Sacs de Sable", "cout": 1, "degats": 20, "effet": "+20 PV à une carte alliée" },
+          { "nom": "Sacs de Sable", "cout": 1, "degats": 20, "effet": "+20 PV à une carte alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une" } },
           { "nom": "Renfort Lourd", "cout": 2, "degats": 50 }
         ]
       },
@@ -1925,7 +1933,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Lettre à tes 18 Ans", "cout": 1, "degats": 20 },
-          { "nom": "Classe 2026", "cout": 2, "degats": 50, "effet": "+10 PV si une carte Défense alliée est en jeu" }
+          { "nom": "Classe 2026", "cout": 2, "degats": 50, "effet": "+10 PV à cette carte si une carte Défense est aussi dans ton camp", "jeu": { "action": "soin", "valeur": 10, "cible": "soi", "si_famille": "defense" } }
         ]
       },
       "effet_actu": "Pendant la partie, les cartes de type Institution gagnent 10 PV.",
@@ -1937,7 +1945,8 @@
       ],
       "maj": "2026-12-18",
       "illustration": "defense-04.svg",
-      "statut": "brouillon"
+      "statut": "brouillon",
+      "regle_actu": { "type": "Institution", "pv": 10 }
     },
     {
       "id": "defense-05",
@@ -1964,7 +1973,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Lien Piégé", "cout": 1, "degats": 30 },
-          { "nom": "Signalement", "cout": 2, "degats": 40, "effet": "Annule la prochaine attaque adverse" }
+          { "nom": "Signalement", "cout": 2, "degats": 40, "effet": "Annule la prochaine attaque adverse", "jeu": { "action": "bouclier" } }
         ]
       },
       "sources": [
@@ -2000,10 +2009,10 @@
         "cout": 3,
         "attaques": [
           { "nom": "Feuille de Route", "cout": 2, "degats": 40 },
-          { "nom": "Effort de Guerre", "cout": 3, "degats": 70, "effet": "Les cartes Solidarité adverses perdent 10 PV" }
+          { "nom": "Effort de Guerre", "cout": 3, "degats": 70, "effet": "Les cartes Solidarité adverses perdent 10 PV", "jeu": { "action": "zone", "valeur": 10, "type": "Solidarité" } }
         ]
       },
-      "combo": { "avec": "defense-01", "effet": "« Le Retour des 2 % » gagne 30 PV" },
+      "combo": { "avec": "defense-01", "effet": "Dégâts doublés quand « Le Retour des 2 % » est aussi dans ton camp" },
       "liens": ["defense-01", "impots-03"],
       "sources": [
         { "titre": "VRT : la Belgique reste à 2 % jusqu'en 2029 (juillet 2026, en anglais)", "url": "https://www.vrt.be/vrtnws/en/2026/07/08/belgium-to-keep-defence-spending-at-2-of-gdp-till-2029-commitm/" },
@@ -2073,7 +2082,7 @@
         "pv": 90,
         "cout": 2,
         "attaques": [
-          { "nom": "Minimum Garanti", "cout": 1, "degats": 20, "effet": "+10 PV à une carte Droits alliée" },
+          { "nom": "Minimum Garanti", "cout": 1, "degats": 20, "effet": "+10 PV à une carte Droits alliée", "jeu": { "action": "soin", "valeur": 10, "cible": "une", "type": "Droits" } },
           { "nom": "Barème Sectoriel", "cout": 2, "degats": 50 }
         ]
       },
@@ -2111,7 +2120,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Front Commun", "cout": 1, "degats": 30 },
-          { "nom": "Délégué Syndical", "cout": 2, "degats": 40, "effet": "+10 PV à toutes tes cartes Travail" }
+          { "nom": "Délégué Syndical", "cout": 2, "degats": 40, "effet": "+10 PV à toutes tes cartes Travail", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes", "famille": "travail" } }
         ]
       },
       "liens": ["secu-04"],
@@ -2148,7 +2157,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Plafond à 4 000 €", "cout": 1, "degats": 30 },
-          { "nom": "Manif Nationale", "cout": 2, "degats": 40, "effet": "Les deux joueurs perdent 1 €" }
+          { "nom": "Manif Nationale", "cout": 2, "degats": 40, "effet": "Les deux joueurs perdent 1 € au tour suivant", "jeu": { "action": "budget", "soi": -1, "adversaire": -1 } }
         ]
       },
       "effet_actu": "Pendant la partie, les cartes de type Solidarité perdent 10 PV.",
@@ -2160,7 +2169,8 @@
       ],
       "maj": "2026-12-18",
       "illustration": "travail-04.svg",
-      "statut": "brouillon"
+      "statut": "brouillon",
+      "regle_actu": { "type": "Solidarité", "pv": -10 }
     },
     {
       "id": "travail-05",
@@ -2185,11 +2195,11 @@
         "pv": 100,
         "cout": 3,
         "attaques": [
-          { "nom": "Indice Santé", "cout": 1, "degats": 20, "effet": "+10 PV à toutes tes cartes" },
+          { "nom": "Indice Santé", "cout": 1, "degats": 20, "effet": "+10 PV à toutes tes cartes", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes" } },
           { "nom": "Pouvoir d'Achat", "cout": 3, "degats": 60 }
         ]
       },
-      "combo": { "avec": "travail-04", "effet": "Annule l'effet Actu de « L'Index en Centimes » pendant un tour" },
+      "combo": { "avec": "travail-04", "effet": "Dégâts doublés quand « L'Index en Centimes » est aussi dans ton camp" },
       "liens": ["travail-04"],
       "sources": [
         { "titre": "CSC : l'index et ton salaire", "url": "https://www.lacsc.be/vos-droits/travailler-dans-le-secteur-prive/salaire/index-salaire" },
@@ -2223,7 +2233,7 @@
         "pv": 100,
         "cout": 3,
         "attaques": [
-          { "nom": "Accord Interprofessionnel", "cout": 2, "degats": 40, "effet": "+10 PV à toutes tes cartes Travail" },
+          { "nom": "Accord Interprofessionnel", "cout": 2, "degats": 40, "effet": "+10 PV à toutes tes cartes Travail", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes", "famille": "travail" } },
           { "nom": "CCT", "cout": 3, "degats": 60 }
         ]
       },
@@ -2298,7 +2308,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Proposition de Directive", "cout": 1, "degats": 20 },
-          { "nom": "Trilogue", "cout": 2, "degats": 40, "effet": "L'adversaire passe son prochain tour à 50 % de chance" }
+          { "nom": "Trilogue", "cout": 2, "degats": 40, "effet": "La prochaine attaque adverse a 1 chance sur 2 de rater", "jeu": { "action": "etourdir" } }
         ]
       },
       "liens": ["europe-03", "democratie-03"],
@@ -2370,7 +2380,7 @@
         "pv": 60,
         "cout": 3,
         "attaques": [
-          { "nom": "Coffre-Fort", "cout": 1, "degats": 20, "effet": "Bloque une attaque de type Budget" },
+          { "nom": "Coffre-Fort", "cout": 1, "degats": 20, "effet": "Bloque la prochaine attaque adverse de type Budget", "jeu": { "action": "bouclier", "type": "Budget" } },
           { "nom": "Prêt de Réparation", "cout": 3, "degats": 70 }
         ]
       },
@@ -2383,7 +2393,8 @@
       ],
       "maj": "2026-12-18",
       "illustration": "europe-04.svg",
-      "statut": "brouillon"
+      "statut": "brouillon",
+      "regle_actu": { "type": "Budget", "cout": 1 }
     },
     {
       "id": "europe-05",
@@ -2410,7 +2421,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Pièce Nationale", "cout": 1, "degats": 20 },
-          { "nom": "Zone Euro", "cout": 2, "degats": 50, "effet": "+10 PV à toutes tes cartes Budget" }
+          { "nom": "Zone Euro", "cout": 2, "degats": 50, "effet": "+10 PV à toutes tes cartes de type Budget", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes", "type": "Budget" } }
         ]
       },
       "liens": ["impots-02"],
@@ -2446,10 +2457,10 @@
         "cout": 3,
         "attaques": [
           { "nom": "Quartier Européen", "cout": 2, "degats": 40 },
-          { "nom": "Sommet", "cout": 3, "degats": 60, "effet": "+20 PV à une carte Institution alliée" }
+          { "nom": "Sommet", "cout": 3, "degats": 60, "effet": "+20 PV à une carte Institution alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une", "type": "Institution" } }
         ]
       },
-      "combo": { "avec": "defense-02", "effet": "« Un pour Tous, Version OTAN » gagne 20 PV" },
+      "combo": { "avec": "defense-02", "effet": "Dégâts doublés quand « Un pour Tous, Version OTAN » est aussi dans ton camp" },
       "liens": ["defense-02", "europe-02"],
       "sources": [
         { "titre": "Parlement européen : bureau de liaison en Belgique", "url": "https://brussels.europarl.europa.eu/" },
@@ -2484,7 +2495,7 @@
         "cout": 2,
         "attaques": [
           { "nom": "Article Premier", "cout": 1, "degats": 20 },
-          { "nom": "Libertés Fondamentales", "cout": 2, "degats": 50, "effet": "+10 PV à toutes tes cartes Droits" }
+          { "nom": "Libertés Fondamentales", "cout": 2, "degats": 50, "effet": "+10 PV à toutes tes cartes de type Droits", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes", "type": "Droits" } }
         ]
       },
       "liens": ["justice-06", "institutions-01"],
@@ -2521,7 +2532,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Liberté d'Opinion", "cout": 1, "degats": 20 },
-          { "nom": "Ligne Rouge", "cout": 2, "degats": 40, "effet": "Annule la prochaine attaque adverse" }
+          { "nom": "Ligne Rouge", "cout": 2, "degats": 40, "effet": "Annule la prochaine attaque adverse", "jeu": { "action": "bouclier" } }
         ]
       },
       "liens": ["droits-01", "droits-06"],
@@ -2557,7 +2568,7 @@
         "cout": 1,
         "attaques": [
           { "nom": "Droit d'Accès", "cout": 1, "degats": 20 },
-          { "nom": "Droit à l'Oubli", "cout": 2, "degats": 40, "effet": "Renvoie une carte adverse dans la pioche" }
+          { "nom": "Droit à l'Oubli", "cout": 2, "degats": 40, "effet": "La cible repart dans la pioche au lieu de subir des dégâts", "jeu": { "action": "renvoi" } }
         ]
       },
       "liens": ["defense-05"],
@@ -2606,7 +2617,8 @@
       ],
       "maj": "2026-12-18",
       "illustration": "droits-04.svg",
-      "statut": "brouillon"
+      "statut": "brouillon",
+      "regle_actu": { "type": "Droits", "pv": 10 }
     },
     {
       "id": "droits-05",
@@ -2631,7 +2643,7 @@
         "pv": 100,
         "cout": 3,
         "attaques": [
-          { "nom": "Alliance", "cout": 1, "degats": 20, "effet": "+20 PV à une carte alliée" },
+          { "nom": "Alliance", "cout": 1, "degats": 20, "effet": "+20 PV à une carte alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une" } },
           { "nom": "Égalité", "cout": 3, "degats": 60 }
         ]
       },
@@ -2669,10 +2681,10 @@
         "cout": 3,
         "attaques": [
           { "nom": "Signalement", "cout": 1, "degats": 20 },
-          { "nom": "Action en Justice", "cout": 3, "degats": 60, "effet": "Double les dégâts contre une carte de type Budget" }
+          { "nom": "Action en Justice", "cout": 3, "degats": 60, "effet": "Dégâts doublés contre une carte Budget", "jeu": { "action": "double", "type": "Budget" } }
         ]
       },
-      "combo": { "avec": "droits-02", "effet": "« Dis-le, mais pas n'importe comment » gagne 20 PV" },
+      "combo": { "avec": "droits-02", "effet": "Dégâts doublés quand « Dis-le, mais pas n'importe comment » est aussi dans ton camp" },
       "liens": ["droits-02"],
       "sources": [
         { "titre": "Wallonie.be : signaler une discrimination", "url": "https://www.wallonie.be/fr/demarches/signaler-une-discrimination" },
