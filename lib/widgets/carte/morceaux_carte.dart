@@ -163,3 +163,27 @@ class PastilleMaj extends StatelessWidget {
     ),
   );
 }
+
+/// Étiquette des cartes pas encore validées par le comité de relecture.
+class PastilleBrouillon extends StatelessWidget {
+  const PastilleBrouillon({super.key});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+    decoration: BoxDecoration(
+      color: Couleurs.rose,
+      border: Border.all(width: 2),
+      borderRadius: BorderRadius.circular(Fanzine.rayon),
+    ),
+    child: Text(
+      context.l10n.carteBrouillon.toUpperCase(),
+      style: const TextStyle(
+        color: Couleurs.encre,
+        fontWeight: FontWeight.w800,
+        fontSize: 13,
+        letterSpacing: 0.5,
+      ),
+    ),
+  );
+}

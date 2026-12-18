@@ -7,5 +7,11 @@ abstract final class Routes {
   static const String repas = '/repas';
   static const String carteModele = '/carte/:id';
 
+  /// Cartes en brouillon, visibles sans les avoir gagnées (relecture).
+  static const String apercu = '/apercu';
+  static const String apercuCarteModele = '/apercu/:id';
+
   static String carte(String id) => '/carte/${Uri.encodeComponent(id)}';
+
+  static String apercuCarte(String id) => '/apercu/${Uri.encodeComponent(id)}';
 }

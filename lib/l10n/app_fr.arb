@@ -363,5 +363,14 @@
   },
   "repasPourAllerPlusLoin": "Pour aller plus loin",
   "repasSuivant": "Sujet suivant",
-  "repasChangerFamille": "Changer de famille"
+  "repasChangerFamille": "Changer de famille",
+  "carteBrouillon": "Brouillon · à relire",
+  "@carteBrouillon": {"description": "Étiquette d'une carte pas encore validée par le comité de relecture."},
+  "carteBrouillonExplication": "Cette carte n'a pas encore été validée par le comité de relecture. Un chiffre peut changer : vérifie avec les sources ci-dessus.",
+  "@carteBrouillonExplication": {"description": "Texte au verso d'une carte brouillon."},
+  "apercuTitre": "Aperçu",
+  "apercuIntro": "Les cartes encore en brouillon, visibles sans les gagner. Touche une carte pour la voir en grand, puis retourne-la pour lire ses sources.",
+  "apercuVide": "Aucune carte en brouillon pour l'instant : tout a été relu !",
+  "accueilApercu": "{nombre, plural, =1{Aperçu : 1 carte à relire} other{Aperçu : {nombre} cartes à relire}}",
+  "@accueilApercu": {"placeholders": {"nombre": {"type": "int"}}}
 }

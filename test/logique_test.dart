@@ -21,16 +21,76 @@ void main() {
   group('cartes.json', () {
     final catalogue = lireCatalogue();
 
-    test('se lit entièrement et contient les 6 cartes Sécurité sociale', () {
-      expect(catalogue.familles.single.id, 'secu');
-      expect(catalogue.cartesDe('secu').map((c) => c.numero), [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-      ]);
+    test('se lit entièrement, Sécurité sociale en première famille', () {
+      expect(catalogue.familles.first.id, 'secu');
+      expect(catalogue.cartesDe('secu'), hasLength(6));
+    });
+
+    test('chaque famille a toutes ses cartes, numérotées de 1 à n', () {
+      for (final famille in catalogue.familles) {
+        expect(catalogue.cartesDe(famille.id).map((c) => c.numero), [
+          for (var n = 1; n <= famille.nbCartes; n++) n,
+        ], reason: famille.id);
+      }
+      for (final carte in catalogue.cartes) {
+        expect(catalogue.famille(carte.famille), isNotNull, reason: carte.id);
+        expect(carte.id, startsWith('${carte.famille}-'), reason: carte.id);
+      }
+    });
+
+    test('identifiants uniques et liens vers une carte ou une famille', () {
+      final ids = catalogue.cartes.map((c) => c.id).toList();
+      expect(ids.toSet(), hasLength(ids.length));
+      // Une famille pas encore rédigée peut être visée : on vérifie la forme.
+      final familles = {
+        ...catalogue.familles.map((f) => f.id),
+        'pensions',
+        'institutions',
+        'democratie',
+        'justice',
+        'impots',
+        'education',
+        'defense',
+        'travail',
+        'europe',
+        'droits',
+      };
+      for (final carte in catalogue.cartes) {
+        for (final lien in carte.liens) {
+          expect(
+            catalogue.carte(lien) != null || familles.contains(lien),
+            isTrue,
+            reason: '${carte.id} → $lien',
+          );
+        }
+      }
+    });
+
+    test('les montants ne se coupent pas en fin de ligne', () {
+      // Espace insécable entre les milliers, devant € % ! ? : ; » et après «.
+      final coupe = RegExp(r'\d (\d{3}(?!\d)|[€%])| [!?:;»]|« ');
+      for (final carte in catalogue.cartes) {
+        final textes = [
+          carte.enGros,
+          carte.encadre.texte,
+          carte.question.texte,
+          carte.question.explication,
+        ];
+        for (final texte in textes) {
+          expect(
+            coupe.hasMatch(texte),
+            isFalse,
+            reason: '${carte.id} : $texte',
+          );
+        }
+      }
+    });
+
+    test('« En gros » tient en deux phrases', () {
+      for (final carte in catalogue.cartes) {
+        final phrases = RegExp(r'[.!?…](\s|$)').allMatches(carte.enGros);
+        expect(phrases.length, lessThanOrEqualTo(2), reason: carte.id);
+      }
     });
 
     test('chaque carte a une illustration présente et au moins une source', () {

@@ -42,6 +42,23 @@ dans le code.
 
 **Sujet « À table » dédié (facultatif)** : ajoute à une carte un champ
 `"a_table": "Ta question de débat"`. Le mode Repas de famille l'utilisera en priorité.
+
+### Brouillons et relecture du comité
+
+Une nouvelle carte porte `"statut": "brouillon"` : elle est jouable, mais
+affiche l'étiquette « Brouillon · à relire ». Quand le comité l'a validée, on
+retire simplement cette ligne.
+
+Le dossier `relecture/` contient un document par famille, avec chaque carte,
+ses sources, les points à vérifier et une grille de relecture. Après une
+correction dans `cartes.json`, on le régénère :
+
+```bash
+python3 tool/relecture.py
+```
+
+Les points à vérifier se notent dans `relecture/notes.json`. Pour remettre
+`cartes.json` en forme après une modification : `python3 tool/formater_cartes.py`.
 Sans ce champ, il reprend l'encadré À table, Cliché vs cliché ou Question piège,
 et sinon la question de la carte.
 

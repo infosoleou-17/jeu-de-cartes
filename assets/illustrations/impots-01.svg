@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <path d="M40 180 L40 140 L100 140 L100 100 L160 100 L160 60 L220 60 L220 20 L280 20 L280 180 Z" fill="#D7FF3A" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="70" y="170" font-family="sans-serif" font-weight="900" font-size="24" text-anchor="middle" fill="#111111">25</text>
+  <text x="250" y="55" font-family="sans-serif" font-weight="900" font-size="24" text-anchor="middle" fill="#111111">50</text>
+</svg>

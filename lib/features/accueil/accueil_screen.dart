@@ -49,6 +49,7 @@ class _Contenu extends ConsumerWidget {
         .where((c) => collection.possede(c.id))
         .length;
     final actus = actusModifiees(catalogue, collection);
+    final brouillons = catalogue.cartes.where((c) => c.brouillon).length;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 32),
@@ -118,6 +119,24 @@ class _Contenu extends ConsumerWidget {
             else
               for (final carte in actus) _NotificationActu(carte: carte),
             const SizedBox(height: 36),
+            if (brouillons > 0)
+              Center(
+                child: TextButton.icon(
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(Fanzine.cibleMin, Fanzine.cibleMin),
+                    foregroundColor: Couleurs.encre,
+                  ),
+                  icon: const Icon(Icons.visibility),
+                  onPressed: () => context.push(Routes.apercu),
+                  label: Text(
+                    l10n.accueilApercu(brouillons),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                ),
+              ),
             Center(
               child: TextButton(
                 style: TextButton.styleFrom(

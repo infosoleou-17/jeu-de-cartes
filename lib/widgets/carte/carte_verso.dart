@@ -83,6 +83,17 @@ class CarteVerso extends StatelessWidget {
                     alignment: AlignmentDirectional.centerStart,
                     child: PastilleMaj(date: carte.maj),
                   ),
+                  if (carte.brouillon)
+                    _Rubrique(
+                      titre: l10n.carteBrouillon,
+                      fond: Couleurs.rose,
+                      child: Text(
+                        l10n.carteBrouillonExplication,
+                        style: textes.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                 ],
               ),
             ),

@@ -16,9 +16,13 @@ import 'package:material_ui/material_ui.dart';
 
 /// Détail d'une carte : recto, et verso (sources, date) en un tap.
 class CarteScreen extends ConsumerWidget {
-  const CarteScreen({required this.carteId, super.key});
+  const CarteScreen({required this.carteId, this.apercu = false, super.key});
 
   final String carteId;
+
+  /// Mode relecture : une carte en brouillon s'affiche même si le joueur ne
+  /// l'a pas gagnée.
+  final bool apercu;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -39,10 +43,14 @@ class CarteScreen extends ConsumerWidget {
       body: SafeArea(
         top: false,
         child: switch (catalogue) {
-          AsyncData(:final value) => switch ((value.carte(carteId), possedee)) {
-            (null, _) => message(l10n.carteIntrouvable),
-            (_, false) => message(l10n.carteNonPossedee),
-            (final carte?, true) => _Detail(carte: carte, catalogue: value),
+          AsyncData(:final value) => switch (value.carte(carteId)) {
+            null => message(l10n.carteIntrouvable),
+            final carte when possedee || (apercu && carte.brouillon) => _Detail(
+              carte: carte,
+              catalogue: value,
+              apercu: !possedee,
+            ),
+            _ => message(l10n.carteNonPossedee),
           },
           AsyncError() => EcranErreur(
             onReessayer: () => ref.invalidate(catalogueProvider),
@@ -55,10 +63,18 @@ class CarteScreen extends ConsumerWidget {
 }
 
 class _Detail extends ConsumerStatefulWidget {
-  const _Detail({required this.carte, required this.catalogue});
+  const _Detail({
+    required this.carte,
+    required this.catalogue,
+    required this.apercu,
+  });
 
   final Carte carte;
   final Catalogue catalogue;
+
+  /// Carte vue en aperçu sans être possédée : pas de notification Actu à
+  /// effacer.
+  final bool apercu;
 
   @override
   ConsumerState<_Detail> createState() => _DetailState();
@@ -71,7 +87,7 @@ class _DetailState extends ConsumerState<_Detail> {
   void initState() {
     super.initState();
     final carte = widget.carte;
-    if (carte.rarete == Rarete.actu) {
+    if (carte.rarete == Rarete.actu && !widget.apercu) {
       // Voir une carte Actu efface sa notification « a changé ».
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
