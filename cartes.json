@@ -1,0 +1,226 @@
+{
+  "version": "0.1",
+  "maj": "2026-12-18",
+  "note": "Les stats de combat sont provisoires et seront équilibrées pendant les tests.",
+  "types": {
+    "Solidarité": { "fort_contre": "Budget", "faible_contre": "Droits" },
+    "Budget": { "fort_contre": "Institution", "faible_contre": "Solidarité" },
+    "Institution": { "fort_contre": "Droits", "faible_contre": "Budget" },
+    "Droits": { "fort_contre": "Solidarité", "faible_contre": "Institution" }
+  },
+  "familles": [
+    { "id": "secu", "numero": 1, "nom": "Sécurité sociale", "couleur": "#2D3BFF", "nb_cartes": 6 }
+  ],
+  "cartes": [
+    {
+      "id": "secu-01",
+      "famille": "secu",
+      "numero": 1,
+      "nom": "La Cagnotte Géante",
+      "rarete": "commune",
+      "en_gros": "Tout le monde met dans un pot commun, et on y pioche quand ça va mal.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Sur 100 € brut : 13,07 € de toi, et environ 25 € de ton patron."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Seul le travailleur paie des cotisations sociales.",
+        "reponse": false,
+        "explication": "L'employeur paie aussi, et même davantage : environ 25 % du brut, contre 13,07 % pour le travailleur. L'État complète le financement."
+      },
+      "stats": {
+        "type": "Solidarité",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Effet Solidarité", "cout": 1, "degats": 30 },
+          { "nom": "Coup de Cotisation", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["secu-02"],
+      "sources": [
+        { "titre": "ONSS : quelles cotisations ?", "url": "https://www.socialsecurity.be/site_fr/employer/infos/employers_nsso/which-contributions.htm" },
+        { "titre": "INAMI : financement", "url": "https://www.inami.fgov.be/fr/themes/financement/Pages/default.aspx" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "secu-01.svg"
+    },
+    {
+      "id": "secu-02",
+      "famille": "secu",
+      "numero": 2,
+      "nom": "Les Trois Mousquetaires",
+      "rarete": "commune",
+      "en_gros": "Un pour tous : ceux qui bossent paient pour ceux qui ne peuvent pas, les bien-portants pour les malades.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Tu cotises pour toi ou pour les autres ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Qui gère la sécurité sociale en Belgique ?",
+        "choix": ["L'État seul", "Les syndicats seuls", "Syndicats, employeurs et État ensemble"],
+        "reponse": 2,
+        "explication": "La sécu est gérée à trois : les organisations syndicales, les organisations patronales et l'État."
+      },
+      "stats": {
+        "type": "Solidarité",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Un pour Tous", "cout": 1, "degats": 20, "effet": "+10 PV à une carte alliée" },
+          { "nom": "Tous pour Un", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["secu-01"],
+      "sources": [
+        { "titre": "INAMI : financement", "url": "https://www.inami.fgov.be/fr/themes/financement/Pages/default.aspx" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "secu-02.svg"
+    },
+    {
+      "id": "secu-03",
+      "famille": "secu",
+      "numero": 3,
+      "nom": "Le Guichet Remboursement",
+      "rarete": "commune",
+      "en_gros": "Tu avances chez le médecin, ta mutuelle te rend une partie. Avoir une mutuelle est obligatoire.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "Certaines mutuelles remboursent mieux la consultation. → Faux !"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Certaines mutuelles remboursent mieux la consultation chez le médecin.",
+        "reponse": false,
+        "explication": "Le remboursement de base est le même partout, car il vient de l'assurance obligatoire gérée par l'INAMI. Seuls les avantages en plus changent d'une mutuelle à l'autre."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 70,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Ticket N° 487", "cout": 1, "degats": 20, "effet": "L'adversaire passe son prochain tour à 50 % de chance" },
+          { "nom": "Remboursement", "cout": 2, "degats": 40 }
+        ]
+      },
+      "liens": [],
+      "sources": [
+        { "titre": "INAMI", "url": "https://www.inami.fgov.be/fr/themes/financement/Pages/default.aspx" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "secu-03.svg"
+    },
+    {
+      "id": "secu-04",
+      "famille": "secu",
+      "numero": 4,
+      "nom": "Le Compte à Rebours",
+      "rarete": "actu",
+      "en_gros": "Depuis mars 2026, le chômage dure 2 ans maximum. La Cour constitutionnelle a validé l'essentiel.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Tous des profiteurs ! » ou « On les jette à la rue ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Depuis la réforme, combien de temps maximum touche-t-on des allocations de chômage ?",
+        "choix": ["6 mois", "2 ans", "Sans limite"],
+        "reponse": 1,
+        "explication": "La loi du 18 juillet 2025, entrée en vigueur le 1er mars 2026, limite les allocations de chômage à 2 ans maximum (1 an pour les allocations d'insertion), avec des exceptions. Le 10 septembre 2026, la Cour constitutionnelle a confirmé l'essentiel de la réforme mais a annulé une partie du régime transitoire."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Tic Tac", "cout": 1, "degats": 20, "effet": "+10 dégâts à chaque tour où la carte reste en jeu" },
+          { "nom": "Fin de Droit", "cout": 3, "degats": 70 }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Solidarité perdent 10 PV.",
+      "liens": ["secu-06"],
+      "sources": [
+        { "titre": "ONEM : réforme de l'assurance chômage", "url": "https://www.onem.be/page/reforme-de-lassurance-chomage" },
+        { "titre": "ONEM : arrêt de la Cour constitutionnelle du 10 septembre 2026", "url": "https://www.onem.be/index.php/actualites/2026/09/11/consequences-de-larret-de-la-cour-constitutionnelle-du-10-septembre-2026" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "secu-04.svg"
+    },
+    {
+      "id": "secu-05",
+      "famille": "secu",
+      "numero": 5,
+      "nom": "Le Code Postal Magique",
+      "rarete": "rare",
+      "en_gros": "Tes allocations familiales dépendent de ta Région : Flandre, Wallonie, Bruxelles ou germanophones.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Des jumeaux, l'un à Liège, l'autre à Gand : même montant ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Les allocations familiales sont les mêmes partout en Belgique.",
+        "reponse": false,
+        "explication": "Depuis la Sixième Réforme de l'État, les allocations familiales sont gérées par les entités fédérées. Chacune a ses propres règles et montants."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Frontière Régionale", "cout": 2, "degats": 40, "effet": "Bloque une attaque de type Budget" },
+          { "nom": "Sixième Réforme", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["institutions"],
+      "sources": [
+        { "titre": "SPF Sécurité sociale : réforme du financement (2017)", "url": "https://socialsecurity.belgium.be/sites/default/files/content/docs/fr/news/documents/at-budget-controle_2017-26-04-nf.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "secu-05.svg"
+    },
+    {
+      "id": "secu-06",
+      "famille": "secu",
+      "numero": 6,
+      "nom": "Le Filet de Sécurité",
+      "rarete": "rare",
+      "en_gros": "Plus droit à rien ? Le CPAS de ta commune prend le relais, payé par les impôts.",
+      "encadre": {
+        "type": "combo",
+        "titre": "Combo",
+        "texte": "Avec « Le Compte à Rebours » : qui paie après le chômage ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Quand on perd son droit au chômage, on peut demander un revenu d'intégration au CPAS.",
+        "reponse": true,
+        "explication": "Le CPAS de la commune verse le revenu d'intégration à ceux qui n'ont pas assez de ressources. Depuis la limitation du chômage, une partie des personnes exclues passe du chômage au revenu d'intégration."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Dernier Recours", "cout": 1, "degats": 10, "effet": "Une carte alliée KO revient avec 30 PV" },
+          { "nom": "Filet Tendu", "cout": 2, "degats": 40 }
+        ]
+      },
+      "combo": { "avec": "secu-04", "effet": "Dégâts doublés au tour suivant" },
+      "liens": ["secu-04"],
+      "sources": [
+        { "titre": "La Libre : chute des chômeurs indemnisés à Bruxelles (août 2026)", "url": "https://www.lalibre.be/dernieres-depeches/2026/08/05/le-nombre-de-chomeurs-indemnises-a-bruxelles-a-chute-de-40-en-juillet-P2GBTX7UBBF7RMPE4ZSYMXRF3Y/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "secu-06.svg"
+    }
+  ]
+}
