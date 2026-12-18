@@ -14,6 +14,7 @@ class BoutonFanzine extends StatefulWidget {
     this.fond = Couleurs.jaune,
     this.icone,
     this.compact = false,
+    this.majuscules = true,
     super.key,
   });
 
@@ -26,6 +27,9 @@ class BoutonFanzine extends StatefulWidget {
 
   /// Bouton secondaire, moins haut (toujours au moins 56 px).
   final bool compact;
+
+  /// Titre en capitales (police des titres) ; sinon phrase en police de texte.
+  final bool majuscules;
 
   @override
   State<BoutonFanzine> createState() => _BoutonFanzineState();
@@ -80,14 +84,18 @@ class _BoutonFanzineState extends State<BoutonFanzine> {
               ],
               Flexible(
                 child: Text(
-                  widget.libelle.toUpperCase(),
+                  widget.majuscules
+                      ? widget.libelle.toUpperCase()
+                      : widget.libelle,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontFamily: policeTitres,
+                    fontFamily: widget.majuscules ? policeTitres : policeTextes,
                     fontWeight: FontWeight.w800,
-                    fontSize: widget.compact ? 18 : 22,
+                    fontSize: widget.majuscules
+                        ? (widget.compact ? 18 : 22)
+                        : 17,
                     color: encre,
-                    height: 1.1,
+                    height: widget.majuscules ? 1.1 : 1.25,
                   ),
                 ),
               ),

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jeu_de_cartes/features/accueil/accueil_screen.dart';
 import 'package:jeu_de_cartes/features/album/album_screen.dart';
+import 'package:jeu_de_cartes/features/booster/booster_screen.dart';
 import 'package:jeu_de_cartes/features/carte/carte_screen.dart';
 import 'package:jeu_de_cartes/l10n/l10n.dart';
 import 'package:jeu_de_cartes/routing/routes.dart';
@@ -24,6 +25,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.accueil,
         builder: (context, state) => const AccueilScreen(),
+      ),
+      GoRoute(
+        path: Routes.booster,
+        builder: (context, state) => const BoosterScreen(),
       ),
       GoRoute(
         path: Routes.album,
