@@ -62,6 +62,28 @@ Les points à vérifier se notent dans `relecture/notes.json`. Pour remettre
 Sans ce champ, il reprend l'encadré À table, Cliché vs cliché ou Question piège,
 et sinon la question de la carte.
 
+## Le combat « Cliché Battle »
+
+Le moteur du combat est dans `lib/features/combat/moteur/` : il ne dépend pas
+de l'écran et il est testé seul (`test/combat_test.dart`), y compris sur des
+centaines de parties jouées par l'ordinateur contre lui-même.
+
+Les réglages (taille du deck, budget, nombre de KO pour gagner, bonus du
+second joueur…) sont regroupés dans `ReglesCombat`, dans
+`lib/features/combat/moteur/etat_combat.dart`.
+
+Dans `cartes.json`, chaque attaque avec un effet a deux champs :
+
+- `effet` : le texte affiché au joueur ;
+- `jeu` : ce que le moteur applique, par exemple
+  `{ "action": "soin", "valeur": 20, "cible": "une" }`.
+
+Si tu changes le texte d'un effet, vérifie que `jeu` dit la même chose. Les
+actions possibles sont : `soin`, `bouclier`, `etourdir`, `budget`, `bonus`,
+`cumul`, `double`, `hasard`, `renvoi`, `zone`, `annule_actu`, `rappel`,
+`infaillible` (voir `lib/data/modeles/effet_jeu.dart`). Une carte Actu a aussi
+une `regle_actu`, par exemple `{ "type": "Budget", "cout": 1 }`.
+
 ## Compiler et publier (pour les développeurs)
 
 ```bash

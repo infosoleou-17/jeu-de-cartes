@@ -5,6 +5,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
+import 'package:jeu_de_cartes/data/modeles/effet_jeu.dart';
 
 /// Rareté d'une carte, qui fixe sa fréquence dans les boosters et son bandeau.
 enum Rarete {
@@ -129,6 +130,7 @@ final class Attaque {
     required this.cout,
     required this.degats,
     this.effet,
+    this.jeu,
   });
 
   factory Attaque.depuisJson(Map<String, dynamic> json) => Attaque(
@@ -136,6 +138,9 @@ final class Attaque {
     cout: json['cout'] as int,
     degats: json['degats'] as int,
     effet: json['effet'] as String?,
+    jeu: json['jeu'] == null
+        ? null
+        : EffetJeu.depuisJson(json['jeu'] as Map<String, dynamic>),
   );
 
   final String nom;
@@ -143,7 +148,12 @@ final class Attaque {
   /// Coût en euros fictifs.
   final int cout;
   final int degats;
+
+  /// Texte de l'effet, affiché au joueur.
   final String? effet;
+
+  /// Ce que le moteur de combat fait de cet effet.
+  final EffetJeu? jeu;
 }
 
 @immutable
@@ -219,6 +229,7 @@ final class Carte {
     this.combo,
     this.aTable,
     this.brouillon = false,
+    this.regleActu,
   });
 
   factory Carte.depuisJson(Map<String, dynamic> json) => Carte(
@@ -248,6 +259,9 @@ final class Carte {
         : Combo.depuisJson(json['combo'] as Map<String, dynamic>),
     aTable: json['a_table'] as String?,
     brouillon: json['statut'] == 'brouillon',
+    regleActu: json['regle_actu'] == null
+        ? null
+        : RegleActu.depuisJson(json['regle_actu'] as Map<String, dynamic>),
   );
 
   final String id;
@@ -284,6 +298,9 @@ final class Carte {
   /// Vrai tant que le comité de relecture n'a pas validé la carte
   /// (`"statut": "brouillon"` dans `cartes.json`).
   final bool brouillon;
+
+  /// Règle imposée à la partie quand cette carte Actu est posée en combat.
+  final RegleActu? regleActu;
 }
 
 /// Lien « fort contre / faible contre » d'un type de combat.

@@ -5,6 +5,7 @@ abstract final class Routes {
   static const String booster = '/booster';
   static const String album = '/album';
   static const String repas = '/repas';
+  static const String combat = '/combat';
   static const String carteModele = '/carte/:id';
 
   /// Cartes en brouillon, visibles sans les avoir gagnées (relecture).

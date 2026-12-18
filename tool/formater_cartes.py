@@ -30,9 +30,10 @@ def simple(valeur):
 def formater(valeur, retrait=0, cle=None, dans_liste=False):
     espaces = " " * retrait
     tete = espaces + (f"{json.dumps(cle, ensure_ascii=False)}: " if cle is not None else "")
-    sur_une_ligne = not isinstance(valeur, (dict, list)) or (
+    attaque = dans_liste and isinstance(valeur, dict) and "degats" in valeur
+    sur_une_ligne = attaque or not isinstance(valeur, (dict, list)) or (
         simple(valeur)
-        and (isinstance(valeur, list) or dans_liste or cle == "combo" or retrait == 4 and cle in TYPES)
+        and (isinstance(valeur, list) or dans_liste or cle in ("combo", "jeu", "regle_actu") or retrait == 4 and cle in TYPES)
     )
     if sur_une_ligne:
         return tete + en_ligne(valeur)

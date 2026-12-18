@@ -106,6 +106,13 @@ class _Contenu extends ConsumerWidget {
             ),
             const SizedBox(height: 18),
             BoutonFanzine(
+              libelle: l10n.accueilCombat,
+              icone: Icons.flash_on,
+              fond: Couleurs.rouge,
+              onPressed: () => context.push(Routes.combat),
+            ),
+            const SizedBox(height: 18),
+            BoutonFanzine(
               libelle: l10n.accueilRepas,
               icone: Icons.restaurant,
               fond: Couleurs.bleu,
