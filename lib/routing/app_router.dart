@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jeu_de_cartes/features/accueil/accueil_screen.dart';
 import 'package:jeu_de_cartes/features/album/album_screen.dart';
+import 'package:jeu_de_cartes/features/apercu/apercu_screen.dart';
 import 'package:jeu_de_cartes/features/booster/booster_screen.dart';
 import 'package:jeu_de_cartes/features/carte/carte_screen.dart';
 import 'package:jeu_de_cartes/features/repas/repas_screen.dart';
@@ -43,6 +44,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.carteModele,
         builder: (context, state) =>
             CarteScreen(carteId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: Routes.apercu,
+        builder: (context, state) => const ApercuScreen(),
+      ),
+      GoRoute(
+        path: Routes.apercuCarteModele,
+        builder: (context, state) =>
+            CarteScreen(carteId: state.pathParameters['id']!, apercu: true),
       ),
     ],
   );
