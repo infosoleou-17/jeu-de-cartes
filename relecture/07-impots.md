@@ -33,14 +33,14 @@ Le comité est pluraliste : ses membres viennent d'horizons et de sensibilités 
 
 **En gros.** L'impôt sur le revenu monte par marches, de 25 % à 50 %. Chaque taux ne touche que la partie de ton revenu qui se trouve sur sa marche.
 
-**Vrai ou faux ?.** Si tu atteins la tranche à 50 %, tout ton salaire est taxé à 50 %. → Faux !
+**Vrai ou faux ?.** Si tu atteins la tranche à 50 %, tout ton salaire est taxé à 50 %. → Faux !
 
-**Question.** Ton revenu dépasse le seuil de la tranche à 50 %. Qu'est-ce qui est taxé à 50 % ?  
+**Question.** Ton revenu dépasse le seuil de la tranche à 50 %. Qu'est-ce qui est taxé à 50 % ?  
 A. Tout ton revenu  
 B. Seulement la partie au-dessus du seuil ✅  
 C. Rien, c'est une légende
 
-**Explication.** Le barème est progressif : la première partie de ton revenu n'est pas taxée du tout, puis chaque tranche a son taux. Ta commune ajoute ensuite sa propre taxe additionnelle.
+**Explication.** Le barème est progressif : la première partie de ton revenu n'est pas taxée du tout, puis chaque tranche a son taux. Ta commune ajoute ensuite sa propre taxe additionnelle.
 
 **Combat** (provisoire). Budget, 80 PV, coût 1 € : Première Marche (1 €, 20 dégâts) ; Tranche à 50 % (2 €, 50 dégâts).
 
@@ -48,8 +48,8 @@ C. Rien, c'est une légende
 
 **Sources**
 
-- [Wolters Kluwer : réforme de l'impôt des personnes physiques (août 2026)](https://www.wolterskluwer.com/fr-be/expert-insights/personal-income-tax-reform)
-- [SPF Finances : document préparatoire de la déclaration (PDF)](https://fin.belgium.be/sites/default/files/media/documents/part01fr.pdf)
+- [Wolters Kluwer : réforme de l'impôt des personnes physiques (août 2026)](https://www.wolterskluwer.com/fr-be/expert-insights/personal-income-tax-reform)
+- [SPF Finances : document préparatoire de la déclaration (PDF)](https://fin.belgium.be/sites/default/files/media/documents/part01fr.pdf)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -71,23 +71,23 @@ C. Rien, c'est une légende
 
 `impots-02` · Commune · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** Chaque fois que tu achètes quelque chose, tu paies un impôt sans le voir : la TVA. Le taux normal est de 21 %, avec des taux réduits de 12 % et 6 %.
+**En gros.** Chaque fois que tu achètes quelque chose, tu paies un impôt sans le voir : la TVA. Le taux normal est de 21 %, avec des taux réduits de 12 % et 6 %.
 
 **Le chiffre.** Sur un jeu vidéo à 60 €, environ 10,41 € partent en TVA.
 
-**Question.** Quel est le taux normal de TVA en Belgique ?  
+**Question.** Quel est le taux normal de TVA en Belgique ?  
 A. 6 %  
 B. 12 %  
 C. 21 % ✅
 
-**Explication.** Le taux de 21 % s'applique par défaut : vêtements, électronique, meubles… Des taux réduits existent, par exemple 12 % pour les repas au restaurant (hors boissons) et 6 % pour certains travaux dans un logement ancien.
+**Explication.** Le taux de 21 % s'applique par défaut : vêtements, électronique, meubles… Des taux réduits existent, par exemple 12 % pour les repas au restaurant (hors boissons) et 6 % pour certains travaux dans un logement ancien.
 
 **Combat** (provisoire). Budget, 70 PV, coût 1 € : Code-Barres (1 €, 20 dégâts) ; 21 % (2 €, 40 dégâts, L'adversaire perd 1 € au tour suivant).
 
 **Sources**
 
-- [La Libre : pourquoi il est si délicat de toucher à la TVA](https://www.lalibre.be/belgique/politique-belge/pourquoi-il-est-si-delicat-de-toucher-a-la-tva-en-belgique-5BPHPYWXLBG2FA5Z2GLZC3IWPI/)
-- [BDO : changements de TVA en Belgique en 2026 (en anglais)](https://www.bdo.global/en-gb/insights/tax/indirect-tax/belgium-vat-and-excise-duty-changes-in-2026)
+- [La Libre : pourquoi il est si délicat de toucher à la TVA](https://www.lalibre.be/belgique/politique-belge/pourquoi-il-est-si-delicat-de-toucher-a-la-tva-en-belgique-5BPHPYWXLBG2FA5Z2GLZC3IWPI/)
+- [BDO : changements de TVA en Belgique en 2026 (en anglais)](https://www.bdo.global/en-gb/insights/tax/indirect-tax/belgium-vat-and-excise-duty-changes-in-2026)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -109,16 +109,16 @@ C. 21 % ✅
 
 `impots-03` · Commune · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** Chaque année, l'État dépense plus qu'il ne gagne : c'est le déficit. Il emprunte la différence, et ces emprunts s'empilent : c'est la dette.
+**En gros.** Chaque année, l'État dépense plus qu'il ne gagne : c'est le déficit. Il emprunte la différence, et ces emprunts s'empilent : c'est la dette.
 
-**Le chiffre.** Fin 2025 : une dette de 107,9 % du PIB et un déficit de 5,2 %, le plus gros de la zone euro.
+**Le chiffre.** Fin 2025 : une dette de 107,9 % du PIB et un déficit de 5,2 %, le plus gros de la zone euro.
 
-**Question.** Le « déficit » de l'État, c'est…  
+**Question.** Le « déficit » de l'État, c'est…  
 A. Ce qu'il dépense en plus de ce qu'il gagne en un an ✅  
 B. Le total de tout ce qu'il doit  
 C. Les impôts que personne n'a payés
 
-**Explication.** Le déficit se mesure sur une année ; la dette, c'est l'addition de tous les déficits passés. Pour les uns, il faut réduire vite les dépenses ; pour les autres, couper trop fort freine l'économie et les services publics.
+**Explication.** Le déficit se mesure sur une année ; la dette, c'est l'addition de tous les déficits passés. Pour les uns, il faut réduire vite les dépenses ; pour les autres, couper trop fort freine l'économie et les services publics.
 
 **Combat** (provisoire). Budget, 90 PV, coût 2 € : Intérêts (1 €, 20 dégâts, +10 dégâts à chaque tour où la carte reste en jeu) ; Plan d'Économies (3 €, 60 dégâts).
 
@@ -126,8 +126,8 @@ C. Les impôts que personne n'a payés
 
 **Sources**
 
-- [La DH : le plus gros déficit de la zone euro (avril 2026)](https://www.dhnet.be/actu/economie/2026/04/22/la-belgique-affichait-lannee-derniere-le-plus-gros-deficit-budgetaire-de-la-zone-euro-ZARSIRABUZE5RCIB5BGT2FX4ME/)
-- [La Libre : 14 milliards à trouver d'ici 2028, selon la Banque nationale (juin 2026)](https://www.lalibre.be/economie/conjoncture/2026/06/12/il-faut-trouver-14-milliards-dici-fin-2028-pour-arriver-a-un-deficit-tenable-estime-la-banque-nationale-UPX5DADVT5DCVCCEA2QFMJVSWI/)
+- [La DH : le plus gros déficit de la zone euro (avril 2026)](https://www.dhnet.be/actu/economie/2026/04/22/la-belgique-affichait-lannee-derniere-le-plus-gros-deficit-budgetaire-de-la-zone-euro-ZARSIRABUZE5RCIB5BGT2FX4ME/)
+- [La Libre : 14 milliards à trouver d'ici 2028, selon la Banque nationale (juin 2026)](https://www.lalibre.be/economie/conjoncture/2026/06/12/il-faut-trouver-14-milliards-dici-fin-2028-pour-arriver-a-un-deficit-tenable-estime-la-banque-nationale-UPX5DADVT5DCVCCEA2QFMJVSWI/)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -151,12 +151,12 @@ C. Les impôts que personne n'a payés
 
 **En gros.** Depuis le 1er janvier 2026, le bénéfice fait en revendant des actions ou des fonds est taxé à 10 %. Les 10 000 premiers euros de bénéfice par an et par personne sont exonérés.
 
-**Cliché vs cliché.** « Enfin les riches paient leur part ! » ou « On punit ceux qui épargnent et investissent ! » Et toi ?
+**Cliché vs cliché.** « Enfin les riches paient leur part ! » ou « On punit ceux qui épargnent et investissent ! » Et toi ?
 
 **Question.** Vrai ou faux : Depuis 2026, quand tu revends des actions avec un gros bénéfice, une partie de ce bénéfice peut être taxée.  
 **Réponse :** Vrai
 
-**Explication.** La taxe, votée à la Chambre en avril 2026, prélève 10 % au-delà de l'exonération annuelle. Ses partisans y voient plus de justice entre revenus du travail et du capital ; ses opposants craignent qu'elle décourage l'investissement.
+**Explication.** La taxe, votée à la Chambre en avril 2026, prélève 10 % au-delà de l'exonération annuelle. Ses partisans y voient plus de justice entre revenus du travail et du capital ; ses opposants craignent qu'elle décourage l'investissement.
 
 **Effet Actu en combat.** Pendant la partie, les cartes de type Budget gagnent 10 PV.
 
@@ -166,8 +166,8 @@ C. Les impôts que personne n'a payés
 
 **Sources**
 
-- [La DH : la Chambre adopte la taxe sur les plus-values (avril 2026)](https://www.dhnet.be/actu/monde/2026/04/03/cest-officiel-la-chambre-adopte-la-taxe-sur-les-plus-values-6X6L6RXRM5DSFNCF2MC566VTUE/)
-- [RTBF : près de 290 millions déjà récoltés](https://www.rtbf.be/article/taxe-sur-les-plus-values-pres-de-290-millions-d-euros-deja-recoltes-l-objectif-2026-depasse-11823919)
+- [La DH : la Chambre adopte la taxe sur les plus-values (avril 2026)](https://www.dhnet.be/actu/monde/2026/04/03/cest-officiel-la-chambre-adopte-la-taxe-sur-les-plus-values-6X6L6RXRM5DSFNCF2MC566VTUE/)
+- [RTBF : près de 290 millions déjà récoltés](https://www.rtbf.be/article/taxe-sur-les-plus-values-pres-de-290-millions-d-euros-deja-recoltes-l-objectif-2026-depasse-11823919)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -190,9 +190,9 @@ C. Les impôts que personne n'a payés
 
 `impots-05` · Rare · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** Ta commune ajoute sa propre taxe à ton impôt sur le revenu : les « additionnels communaux ». Chaque conseil communal choisit son taux.
+**En gros.** Ta commune ajoute sa propre taxe à ton impôt sur le revenu : les « additionnels communaux ». Chaque conseil communal choisit son taux.
 
-**Question piège.** Deux voisins, même salaire, mais de part et d'autre d'une limite communale : même impôt ?
+**Question piège.** Deux voisins, même salaire, mais de part et d'autre d'une limite communale : même impôt ?
 
 **Question.** Vrai ou faux : Toutes les communes appliquent la même taxe additionnelle sur ton impôt.  
 **Réponse :** Faux
@@ -205,8 +205,8 @@ C. Les impôts que personne n'a payés
 
 **Sources**
 
-- [Union des Villes et Communes de Wallonie : taux additionnels à l'IPP](https://uvcw.be/finances/etudes/art-1871)
-- [L'Avenir : 24 communes wallonnes ont augmenté leur taxe (février 2026)](https://www.lavenir.net/actu/belgique/politique/2026/02/13/impot-sur-les-personnes-physiques-24-communes-de-wallonie-ont-augmente-leur-taxe-sur-le-travail-entre-2025-et-2026-carte-et-tableau-2CV5IETMBVEZZLZNQNPQGQUSQY/)
+- [Union des Villes et Communes de Wallonie : taux additionnels à l'IPP](https://uvcw.be/finances/etudes/art-1871)
+- [L'Avenir : 24 communes wallonnes ont augmenté leur taxe (février 2026)](https://www.lavenir.net/actu/belgique/politique/2026/02/13/impot-sur-les-personnes-physiques-24-communes-de-wallonie-ont-augmente-leur-taxe-sur-le-travail-entre-2025-et-2026-carte-et-tableau-2CV5IETMBVEZZLZNQNPQGQUSQY/)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -230,14 +230,14 @@ C. Les impôts que personne n'a payés
 
 **En gros.** Selon l'OCDE, aucun pays ne taxe autant le salaire d'un célibataire moyen que la Belgique. Impôts et cotisations du travailleur et du patron prennent 52,5 % de ce que le travail coûte.
 
-**À table.** Moins taxer le travail : bonne idée ? Mais alors, qui paie à la place ?
+**À table.** Moins taxer le travail : bonne idée ? Mais alors, qui paie à la place ?
 
-**Question.** Selon l'OCDE, quel pays taxe le plus le salaire d'un célibataire moyen ?  
+**Question.** Selon l'OCDE, quel pays taxe le plus le salaire d'un célibataire moyen ?  
 A. La France  
 B. La Belgique ✅  
 C. La Suède
 
-**Explication.** En 2025, la Belgique arrive en tête des 38 pays de l'OCDE, avec 52,5 % contre 35,1 % en moyenne. Ces prélèvements financent la sécu et les services publics ; certains veulent les baisser, d'autres taxer davantage le capital ou la consommation pour compenser.
+**Explication.** En 2025, la Belgique arrive en tête des 38 pays de l'OCDE, avec 52,5 % contre 35,1 % en moyenne. Ces prélèvements financent la sécu et les services publics ; certains veulent les baisser, d'autres taxer davantage le capital ou la consommation pour compenser.
 
 **Combat** (provisoire). Budget, 100 PV, coût 3 € : Coin Fiscal (2 €, 40 dégâts) ; Médaille d'Or (3 €, 70 dégâts, Coûte 1 € de moins si une carte Travail est en jeu).
 
@@ -245,8 +245,8 @@ C. La Suède
 
 **Sources**
 
-- [OCDE : Les impôts sur les salaires 2026, vue d'ensemble](https://www.oecd.org/fr/publications/2026/04/taxing-wages-2026_d1f39986/full-report/overview_d93131c3.html)
-- [RTBF : un travailleur belge isolé reste le plus taxé de l'OCDE](https://www.rtbf.be/article/un-travailleur-belge-isole-reste-le-plus-taxe-des-pays-membres-de-l-ocde-11713674)
+- [OCDE : Les impôts sur les salaires 2026, vue d'ensemble](https://www.oecd.org/fr/publications/2026/04/taxing-wages-2026_d1f39986/full-report/overview_d93131c3.html)
+- [RTBF : un travailleur belge isolé reste le plus taxé de l'OCDE](https://www.rtbf.be/article/un-travailleur-belge-isole-reste-le-plus-taxe-des-pays-membres-de-l-ocde-11713674)
 
 **À vérifier en priorité** (notes de la rédaction)
 

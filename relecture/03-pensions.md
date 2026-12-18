@@ -31,16 +31,16 @@ Le comité est pluraliste : ses membres viennent d'horizons et de sensibilités 
 
 `pensions-01` · Commune · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** Ta pension n'est pas rangée dans un coffre à ton nom. Les travailleurs d'aujourd'hui paient les pensions d'aujourd'hui : c'est la « répartition ».
+**En gros.** Ta pension n'est pas rangée dans un coffre à ton nom. Les travailleurs d'aujourd'hui paient les pensions d'aujourd'hui : c'est la « répartition ».
 
-**Vrai ou faux ?.** Tes cotisations sont mises de côté pour ta propre pension. → Faux !
+**Vrai ou faux ?.** Tes cotisations sont mises de côté pour ta propre pension. → Faux !
 
-**Question.** Qui paie la pension légale de ta grand-mère aujourd'hui ?  
+**Question.** Qui paie la pension légale de ta grand-mère aujourd'hui ?  
 A. Son épargne personnelle  
 B. Les cotisations des travailleurs actuels, complétées par l'État ✅  
 C. Sa banque
 
-**Explication.** La pension légale fonctionne par répartition : les cotisations prélevées sur les salaires d'aujourd'hui financent les pensions d'aujourd'hui. L'État complète avec les impôts.
+**Explication.** La pension légale fonctionne par répartition : les cotisations prélevées sur les salaires d'aujourd'hui financent les pensions d'aujourd'hui. L'État complète avec les impôts.
 
 **Combat** (provisoire). Solidarité, 80 PV, coût 1 € : Passage de Relais (1 €, 20 dégâts, +10 PV à une carte alliée) ; Pacte des Générations (2 €, 50 dégâts).
 
@@ -48,8 +48,8 @@ C. Sa banque
 
 **Sources**
 
-- [Wikifin (FSMA) : la pension légale](https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale)
-- [Test-Achats : pourquoi épargner pour sa pension](https://www.test-achats.be/invest/formation-financiere/pension/module-privatepensions/debutant/pourquoi-epargner-pour-sa-pension)
+- [Wikifin (FSMA) : la pension légale](https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale)
+- [Test-Achats : pourquoi épargner pour sa pension](https://www.test-achats.be/invest/formation-financiere/pension/module-privatepensions/debutant/pourquoi-epargner-pour-sa-pension)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -71,23 +71,23 @@ C. Sa banque
 
 `pensions-02` · Commune · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** Ta pension a trois étages : la pension légale, celle de ton employeur, et ce que tu épargnes toi-même. Plus tu montes, moins c'est collectif.
+**En gros.** Ta pension a trois étages : la pension légale, celle de ton employeur, et ce que tu épargnes toi-même. Plus tu montes, moins c'est collectif.
 
-**Le chiffre.** Épargne-pension 2026 : jusqu'à 1 050 € par an, et l'État t'en rend 30 % en impôts.
+**Le chiffre.** Épargne-pension 2026 : jusqu'à 1 050 € par an, et l'État t'en rend 30 % en impôts.
 
-**Question.** L'épargne-pension que tu ouvres toi-même à ta banque, c'est quel pilier ?  
+**Question.** L'épargne-pension que tu ouvres toi-même à ta banque, c'est quel pilier ?  
 A. Le 1er pilier  
 B. Le 2e pilier  
 C. Le 3e pilier ✅
 
-**Explication.** Le 1er pilier, c'est la pension légale ; le 2e, la pension complémentaire payée via ton employeur ; le 3e, ton épargne personnelle. On peut ouvrir une épargne-pension dès 18 ans.
+**Explication.** Le 1er pilier, c'est la pension légale ; le 2e, la pension complémentaire payée via ton employeur ; le 3e, ton épargne personnelle. On peut ouvrir une épargne-pension dès 18 ans.
 
 **Combat** (provisoire). Budget, 70 PV, coût 1 € : Premier Pilier (1 €, 20 dégâts) ; Avantage Fiscal (2 €, 40 dégâts, Récupère 1 € au tour suivant).
 
 **Sources**
 
-- [SPF Finances : épargne-pension](https://fin.belgium.be/fr/particuliers/avantages-fiscaux/epargne-pension)
-- [Test-Achats : plafonds fiscaux 2026](https://www.test-achats.be/invest/investir/fiscalite-et-droits/articles/2025/12/plafonds-fiscaux-2026-epargne-investissement-belgique)
+- [SPF Finances : épargne-pension](https://fin.belgium.be/fr/particuliers/avantages-fiscaux/epargne-pension)
+- [Test-Achats : plafonds fiscaux 2026](https://www.test-achats.be/invest/investir/fiscalite-et-droits/articles/2025/12/plafonds-fiscaux-2026-epargne-investissement-belgique)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -111,12 +111,12 @@ C. Le 3e pilier ✅
 
 **En gros.** L'âge légal de la pension est passé de 65 à 66 ans en 2025. Il montera à 67 ans en 2030.
 
-**Le chiffre.** Né à partir de 1964 ? Ta pension légale, ce sera à 67 ans.
+**Le chiffre.** Né à partir de 1964 ? Ta pension légale, ce sera à 67 ans.
 
 **Question.** Vrai ou faux : En 2030, l'âge légal de la pension passera à 67 ans.  
 **Réponse :** Vrai
 
-**Explication.** La loi votée en 2015 fait passer l'âge légal à 66 ans en 2025, puis à 67 ans en 2030. Partir plus tôt reste possible sous conditions de carrière : c'est la pension anticipée.
+**Explication.** La loi votée en 2015 fait passer l'âge légal à 66 ans en 2025, puis à 67 ans en 2030. Partir plus tôt reste possible sous conditions de carrière : c'est la pension anticipée.
 
 **Combat** (provisoire). Institution, 80 PV, coût 2 € : Tic Tac Légal (1 €, 20 dégâts) ; Report d'Âge (2 €, 40 dégâts, L'adversaire perd 1 € au tour suivant).
 
@@ -124,8 +124,8 @@ C. Le 3e pilier ✅
 
 **Sources**
 
-- [Service fédéral des Pensions : ce qui change en 2025 (PDF)](https://www.sfpd.fgov.be/media/files/3316/20241217_communiqu%C3%A9-changements2025.pdf)
-- [Wikifin : à quel âge pouvez-vous prendre votre pension ?](https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale/quand-demander-votre-pension/quel-age-pouvez)
+- [Service fédéral des Pensions : ce qui change en 2025 (PDF)](https://www.sfpd.fgov.be/media/files/3316/20241217_communiqu%C3%A9-changements2025.pdf)
+- [Wikifin : à quel âge pouvez-vous prendre votre pension ?](https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale/quand-demander-votre-pension/quel-age-pouvez)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -149,14 +149,14 @@ C. Le 3e pilier ✅
 
 **En gros.** Votée en mai 2026, la réforme des pensions crée un malus pour qui part avant l'âge légal sans assez d'années de travail. Et un bonus pour qui travaille plus longtemps.
 
-**Cliché vs cliché.** « Ils veulent qu'on bosse jusqu'à la tombe ! » ou « Ils veulent partir à 60 ans aux frais des jeunes ! » Et toi ?
+**Cliché vs cliché.** « Ils veulent qu'on bosse jusqu'à la tombe ! » ou « Ils veulent partir à 60 ans aux frais des jeunes ! » Et toi ?
 
-**Question.** Avec la réforme, qui risque un malus sur sa pension ?  
+**Question.** Avec la réforme, qui risque un malus sur sa pension ?  
 A. Celui qui part avant l'âge légal sans assez d'années de travail ✅  
 B. Tous ceux qui partent à l'âge légal  
 C. Celui qui travaille après l'âge légal
 
-**Explication.** Pour éviter le malus, il faut notamment 35 ans de carrière avec assez de jours réellement travaillés ; il est prévu à partir de 2027. Le gouvernement et les patrons parlent d'une réforme nécessaire pour payer les pensions ; syndicats et opposition dénoncent une perte pour les carrières hachées, souvent celles des femmes.
+**Explication.** Pour éviter le malus, il faut notamment 35 ans de carrière avec assez de jours réellement travaillés ; il est prévu à partir de 2027. Le gouvernement et les patrons parlent d'une réforme nécessaire pour payer les pensions ; syndicats et opposition dénoncent une perte pour les carrières hachées, souvent celles des femmes.
 
 **Effet Actu en combat.** Pendant la partie, les cartes de type Solidarité coûtent 1 € de plus.
 
@@ -166,9 +166,9 @@ C. Celui qui travaille après l'âge légal
 
 **Sources**
 
-- [La DH : réforme des pensions, ce qui va changer (mai 2026)](https://www.dhnet.be/actu/belgique/2026/05/29/reforme-des-pensions-voici-ce-qui-va-vraiment-changer-pour-vous-EPAQA3SW55BM5GFBOWHHT6IF7Q/)
-- [VRT : accord définitif sur la réforme des pensions (mars 2026)](https://www.vrt.be/vrtnws/fr/2026/03/06/accord-definitif-sur-la-reforme-des-pensions-trouve-au-sein-du-g/)
-- [RTBF : le bonus-malus reporté, 5 questions](https://www.rtbf.be/article/le-bonus-malus-pension-de-l-arizona-est-reporte-les-consequences-pour-les-futurs-pensionnes-en-5-questions-11635319)
+- [La DH : réforme des pensions, ce qui va changer (mai 2026)](https://www.dhnet.be/actu/belgique/2026/05/29/reforme-des-pensions-voici-ce-qui-va-vraiment-changer-pour-vous-EPAQA3SW55BM5GFBOWHHT6IF7Q/)
+- [VRT : accord définitif sur la réforme des pensions (mars 2026)](https://www.vrt.be/vrtnws/fr/2026/03/06/accord-definitif-sur-la-reforme-des-pensions-trouve-au-sein-du-g/)
+- [RTBF : le bonus-malus reporté, 5 questions](https://www.rtbf.be/article/le-bonus-malus-pension-de-l-arizona-est-reporte-les-consequences-pour-les-futurs-pensionnes-en-5-questions-11635319)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -193,9 +193,9 @@ C. Celui qui travaille après l'âge légal
 
 `pensions-05` · Rare · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** Avec une carrière assez longue, ta pension ne peut pas descendre sous un minimum. C'est la « pension minimum garantie ».
+**En gros.** Avec une carrière assez longue, ta pension ne peut pas descendre sous un minimum. C'est la « pension minimum garantie ».
 
-**Le chiffre.** Mars 2026 : 2 305,44 € brut par mois pour un ménage, après une carrière complète de salarié.
+**Le chiffre.** Mars 2026 : 2 305,44 € brut par mois pour un ménage, après une carrière complète de salarié.
 
 **Question.** Vrai ou faux : Pour toucher la pension minimum garantie, il suffit d'avoir travaillé un an.  
 **Réponse :** Faux
@@ -208,8 +208,8 @@ C. Celui qui travaille après l'âge légal
 
 **Sources**
 
-- [Wikifin : la pension minimum des salariés](https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale/la-pension-minimum-pour-salaries)
-- [Wikifin : la pension minimum](https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale/la-pension-minimum)
+- [Wikifin : la pension minimum des salariés](https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale/la-pension-minimum-pour-salaries)
+- [Wikifin : la pension minimum](https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale/la-pension-minimum)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -231,9 +231,9 @@ C. Celui qui travaille après l'âge légal
 
 `pensions-06` · Rare · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** On vit plus longtemps et il y a plus de pensionnés : les dépenses sociales grimpent. Selon les experts, elles passeront de 25,7 % à 27,2 % du PIB entre 2025 et 2050.
+**En gros.** On vit plus longtemps et il y a plus de pensionnés : les dépenses sociales grimpent. Selon les experts, elles passeront de 25,7 % à 27,2 % du PIB entre 2025 et 2050.
 
-**À table.** Pour payer les pensions de demain : travailler plus longtemps, cotiser plus, ou toucher moins ?
+**À table.** Pour payer les pensions de demain : travailler plus longtemps, cotiser plus, ou toucher moins ?
 
 **Question.** Le PIB, utilisé pour mesurer ces dépenses, c'est…  
 A. La richesse produite par le pays en un an ✅  
@@ -248,8 +248,8 @@ C. L'argent des pensionnés
 
 **Sources**
 
-- [Forum for the Future : vieillissement, les dépenses sociales jusqu'en 2070 (rapport du Comité d'étude sur le vieillissement)](https://blog.forumforthefuture.be/fr/article/vieillissement-en-belgique-a-lhorizon-2070-les-depenses-sociales-augmentent-jusquen-2050-puis-se-stabilisent-.../31873)
-- [Econostrum : la facture sociale belge va grimper d'ici 2050](https://econostrum.info/belgique/vieillissement-la-facture-va-grimper/)
+- [Forum for the Future : vieillissement, les dépenses sociales jusqu'en 2070 (rapport du Comité d'étude sur le vieillissement)](https://blog.forumforthefuture.be/fr/article/vieillissement-en-belgique-a-lhorizon-2070-les-depenses-sociales-augmentent-jusquen-2050-puis-se-stabilisent-.../31873)
+- [Econostrum : la facture sociale belge va grimper d'ici 2050](https://econostrum.info/belgique/vieillissement-la-facture-va-grimper/)
 
 **À vérifier en priorité** (notes de la rédaction)
 

@@ -33,12 +33,12 @@ Le comité est pluraliste : ses membres viennent d'horizons et de sensibilités 
 
 **En gros.** En Belgique, l'obligation scolaire va de 5 à 18 ans. Elle commence à 5 ans depuis la rentrée 2020.
 
-**Le chiffre.** De 5 à 18 ans : 13 années d'obligation scolaire.
+**Le chiffre.** De 5 à 18 ans : 13 années d'obligation scolaire.
 
 **Question.** Vrai ou faux : En Belgique, aller physiquement à l'école est obligatoire.  
 **Réponse :** Faux
 
-**Explication.** Ce qui est obligatoire, c'est d'apprendre, pas forcément à l'école : l'enseignement à domicile est permis, mais contrôlé. Dès 15 ou 16 ans, l'obligation peut aussi se faire à temps partiel, en alternance avec un travail.
+**Explication.** Ce qui est obligatoire, c'est d'apprendre, pas forcément à l'école : l'enseignement à domicile est permis, mais contrôlé. Dès 15 ou 16 ans, l'obligation peut aussi se faire à temps partiel, en alternance avec un travail.
 
 **Combat** (provisoire). Droits, 80 PV, coût 1 € : Sonnerie (1 €, 20 dégâts) ; Bulletin (2 €, 40 dégâts).
 
@@ -46,8 +46,8 @@ Le comité est pluraliste : ses membres viennent d'horizons et de sensibilités 
 
 **Sources**
 
-- [L'Avenir : l'école obligatoire dès 5 ans (2020)](https://www.lavenir.net/cnt/dmf20200708_01489626)
-- [Bruxelles-J : qu'est-ce que l'obligation scolaire ?](https://www.bruxelles-j.be/etudier-se-former/enseignement-secondaire/quest-ce-que-lobligation-scolaire/)
+- [L'Avenir : l'école obligatoire dès 5 ans (2020)](https://www.lavenir.net/cnt/dmf20200708_01489626)
+- [Bruxelles-J : qu'est-ce que l'obligation scolaire ?](https://www.bruxelles-j.be/etudier-se-former/enseignement-secondaire/quest-ce-que-lobligation-scolaire/)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -69,11 +69,11 @@ Le comité est pluraliste : ses membres viennent d'horizons et de sensibilités 
 
 `education-02` · Commune · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** Les écoles francophones sont organisées en réseaux : celles de la Fédération (WBE), celles des communes et provinces, et le « libre », surtout catholique. Toutes sont financées par la Fédération Wallonie-Bruxelles.
+**En gros.** Les écoles francophones sont organisées en réseaux : celles de la Fédération (WBE), celles des communes et provinces, et le « libre », surtout catholique. Toutes sont financées par la Fédération Wallonie-Bruxelles.
 
 **Le chiffre.** Environ 1 élève sur 2 fréquente une école du réseau libre.
 
-**Question.** Une école catholique financée par la Fédération Wallonie-Bruxelles fait partie de quel réseau ?  
+**Question.** Une école catholique financée par la Fédération Wallonie-Bruxelles fait partie de quel réseau ?  
 A. Le libre subventionné ✅  
 B. Wallonie-Bruxelles Enseignement  
 C. L'officiel subventionné
@@ -86,8 +86,8 @@ C. L'officiel subventionné
 
 **Sources**
 
-- [Wallonie.be : comment s'organise l'enseignement ?](https://wallonie.be/fr/vivre-en-wallonie/etudes-et-formations/systeme-educatif)
-- [Eurydice : organisation du secteur éducatif privé](https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/organisation-du-secteur-educatif-prive)
+- [Wallonie.be : comment s'organise l'enseignement ?](https://wallonie.be/fr/vivre-en-wallonie/etudes-et-formations/systeme-educatif)
+- [Eurydice : organisation du secteur éducatif privé](https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/organisation-du-secteur-educatif-prive)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -109,16 +109,16 @@ C. L'officiel subventionné
 
 `education-03` · Commune · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** Côté francophone, tous les élèves suivent le même programme jusqu'en 3e secondaire : c'est le « tronc commun ». Le choix d'une filière arrive plus tard.
+**En gros.** Côté francophone, tous les élèves suivent le même programme jusqu'en 3e secondaire : c'est le « tronc commun ». Le choix d'une filière arrive plus tard.
 
-**Vrai ou faux ?.** Avec le tronc commun, on choisit le général ou le technique dès 12 ans. → Faux !
+**Vrai ou faux ?.** Avec le tronc commun, on choisit le général ou le technique dès 12 ans. → Faux !
 
-**Question.** Avec le tronc commun, jusqu'à quelle année tous les élèves suivent-ils le même programme ?  
+**Question.** Avec le tronc commun, jusqu'à quelle année tous les élèves suivent-ils le même programme ?  
 A. La 6e primaire  
 B. La 3e secondaire ✅  
 C. La 6e secondaire
 
-**Explication.** Le tronc commun, prévu par le Pacte pour un enseignement d'excellence, se met en place année après année. L'idée : retarder le choix d'orientation pour éviter les filières « de relégation ».
+**Explication.** Le tronc commun, prévu par le Pacte pour un enseignement d'excellence, se met en place année après année. L'idée : retarder le choix d'orientation pour éviter les filières « de relégation ».
 
 **Combat** (provisoire). Solidarité, 80 PV, coût 2 € : Même Programme (1 €, 20 dégâts, +10 PV à toutes tes cartes Éducation) ; Orientation (2 €, 40 dégâts).
 
@@ -126,8 +126,8 @@ C. La 6e secondaire
 
 **Sources**
 
-- [Pacte pour un enseignement d'excellence : le tronc commun](https://pactepourunenseignementdexcellence.cfwb.be/mesures/le-tronc-commun-un-nouveau-parcours/)
-- [Ligue de l'Enseignement : ce qui change dans le secondaire](https://ligue-enseignement.be/education-enseignement/articles/breves/reforme-du-tronc-commun-en-belgique-ce-qui-change-dans-le-secondaire)
+- [Pacte pour un enseignement d'excellence : le tronc commun](https://pactepourunenseignementdexcellence.cfwb.be/mesures/le-tronc-commun-un-nouveau-parcours/)
+- [Ligue de l'Enseignement : ce qui change dans le secondaire](https://ligue-enseignement.be/education-enseignement/articles/breves/reforme-du-tronc-commun-en-belgique-ce-qui-change-dans-le-secondaire)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -151,14 +151,14 @@ C. La 6e secondaire
 
 **En gros.** En octobre 2026, le gouvernement francophone a approuvé une réforme du début du secondaire. Le CE1D serait remplacé par le CESI et le redoublement redeviendrait possible.
 
-**Cliché vs cliché.** « Les profs sont toujours en grève ! » ou « Le gouvernement casse l'école ! » Et toi ?
+**Cliché vs cliché.** « Les profs sont toujours en grève ! » ou « Le gouvernement casse l'école ! » Et toi ?
 
-**Question.** Quel certificat doit remplacer le CE1D à la fin du tronc commun ?  
+**Question.** Quel certificat doit remplacer le CE1D à la fin du tronc commun ?  
 A. Le CEB  
 B. Le CESI ✅  
 C. Le CESS
 
-**Explication.** Le CESI, « certificat d'enseignement secondaire inférieur », est prévu par le projet approuvé en octobre 2026. Le gouvernement parle d'une réforme qui finalise le tronc commun ; des syndicats d'enseignants, en grève à plusieurs reprises en 2026, dénoncent ses effets sur l'emploi et les conditions de travail.
+**Explication.** Le CESI, « certificat d'enseignement secondaire inférieur », est prévu par le projet approuvé en octobre 2026. Le gouvernement parle d'une réforme qui finalise le tronc commun ; des syndicats d'enseignants, en grève à plusieurs reprises en 2026, dénoncent ses effets sur l'emploi et les conditions de travail.
 
 **Effet Actu en combat.** Pendant la partie, les cartes de type Institution perdent 10 PV.
 
@@ -168,9 +168,9 @@ C. Le CESS
 
 **Sources**
 
-- [L'Avenir : le gouvernement approuve la réforme du secondaire inférieur (octobre 2026)](https://www.lavenir.net/actu/belgique/politique/2026/10/23/cela-finalise-le-deploiement-du-tronc-commun-le-gouvernement-de-la-federation-approuve-la-reforme-du-secondaire-inferieur-SBBGD4KIJVEBPA4JIQSJD6LNIE/)
-- [La DH : réforme du secondaire inférieur (octobre 2026)](https://www.dhnet.be/actu/belgique/2026/10/23/reforme-du-secondaire-inferieur-le-gouvernement-de-la-fwb-approuve-le-decret-et-adapte-le-tronc-commun-DOEHIPLAS5AFNAVJTAGP4KJ3LI/)
-- [L'Avenir : limiter l'impact de la réforme sur l'emploi des profs (décembre 2026)](https://www.lavenir.net/actu/belgique/2026/12/18/la-federation-wallonie-bruxelles-veut-limiter-limpact-de-la-reforme-du-secondaire-inferieur-sur-lemploi-des-profs-CYXFMEFDEVDWRMK2BLEX7GBB4U/)
+- [L'Avenir : le gouvernement approuve la réforme du secondaire inférieur (octobre 2026)](https://www.lavenir.net/actu/belgique/politique/2026/10/23/cela-finalise-le-deploiement-du-tronc-commun-le-gouvernement-de-la-federation-approuve-la-reforme-du-secondaire-inferieur-SBBGD4KIJVEBPA4JIQSJD6LNIE/)
+- [La DH : réforme du secondaire inférieur (octobre 2026)](https://www.dhnet.be/actu/belgique/2026/10/23/reforme-du-secondaire-inferieur-le-gouvernement-de-la-fwb-approuve-le-decret-et-adapte-le-tronc-commun-DOEHIPLAS5AFNAVJTAGP4KJ3LI/)
+- [L'Avenir : limiter l'impact de la réforme sur l'emploi des profs (décembre 2026)](https://www.lavenir.net/actu/belgique/2026/12/18/la-federation-wallonie-bruxelles-veut-limiter-limpact-de-la-reforme-du-secondaire-inferieur-sur-lemploi-des-profs-CYXFMEFDEVDWRMK2BLEX7GBB4U/)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -195,12 +195,12 @@ C. Le CESS
 
 **En gros.** Depuis la rentrée 2026, les frais d'inscription dans le supérieur francophone dépendent des revenus de la famille. Ils vont de 0 € pour les boursiers à 1 194 € au tarif plein.
 
-**Le chiffre.** 2026-2027 : 0 €, 374 €, 835 € ou 1 194 €, selon ta situation.
+**Le chiffre.** 2026-2027 : 0 €, 374 €, 835 € ou 1 194 €, selon ta situation.
 
 **Question.** Vrai ou faux : Tous les étudiants du supérieur francophone paient le même minerval.  
 **Réponse :** Faux
 
-**Explication.** Le gouvernement explique la hausse du tarif plein par un rattrapage : le minerval n'était plus indexé depuis 2011. Des organisations étudiantes dénoncent un frein à l'accès aux études ; près de la moitié des étudiants ont demandé un tarif réduit ou gratuit.
+**Explication.** Le gouvernement explique la hausse du tarif plein par un rattrapage : le minerval n'était plus indexé depuis 2011. Des organisations étudiantes dénoncent un frein à l'accès aux études ; près de la moitié des étudiants ont demandé un tarif réduit ou gratuit.
 
 **Combat** (provisoire). Droits, 90 PV, coût 2 € : Bourse d'Études (1 €, 20 dégâts, +20 PV à une carte Droits alliée) ; Tarif Plein (3 €, 60 dégâts).
 
@@ -208,8 +208,8 @@ C. Le CESS
 
 **Sources**
 
-- [Allocations d'études (FWB) : le minerval](https://allocations-etudes.cfwb.be/conditions-et-montant/enseignement-superieur/minerval)
-- [RTBF : près de la moitié des étudiants ont demandé un minerval réduit (novembre 2026)](https://www.rtbf.be/article/pres-de-la-moitie-des-etudiants-de-l-enseignement-superieur-en-federation-wallonie-bruxelles-ont-sollicite-cette-annee-un-minerval-gratuit-ou-reduit-11813266)
+- [Allocations d'études (FWB) : le minerval](https://allocations-etudes.cfwb.be/conditions-et-montant/enseignement-superieur/minerval)
+- [RTBF : près de la moitié des étudiants ont demandé un minerval réduit (novembre 2026)](https://www.rtbf.be/article/pres-de-la-moitie-des-etudiants-de-l-enseignement-superieur-en-federation-wallonie-bruxelles-ont-sollicite-cette-annee-un-minerval-gratuit-ou-reduit-11813266)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -233,12 +233,12 @@ C. Le CESS
 
 **En gros.** Depuis 2022, les écoles francophones ont des congés plus longs à la Toussaint et au Carnaval, et des grandes vacances plus courtes. Les écoles flamandes ont gardé l'ancien calendrier.
 
-**Question piège.** Un élève à Liège et sa cousine à Gand : mêmes vacances ?
+**Question piège.** Un élève à Liège et sa cousine à Gand : mêmes vacances ?
 
 **Question.** Vrai ou faux : Les élèves francophones et néerlandophones ont exactement le même calendrier de vacances.  
 **Réponse :** Faux
 
-**Explication.** L'enseignement dépend des Communautés : chacune fixe son calendrier. Le francophone alterne 6 à 8 semaines de cours et 2 semaines de congé, avec une rentrée fin août ; seules les vacances de Noël restent communes à coup sûr.
+**Explication.** L'enseignement dépend des Communautés : chacune fixe son calendrier. Le francophone alterne 6 à 8 semaines de cours et 2 semaines de congé, avec une rentrée fin août ; seules les vacances de Noël restent communes à coup sûr.
 
 **Combat** (provisoire). Institution, 90 PV, coût 2 € : Rentrée Fin Août (1 €, 20 dégâts) ; Deux Semaines de Congé (2 €, 50 dégâts, +10 PV à toutes tes cartes).
 
@@ -246,8 +246,8 @@ C. Le CESS
 
 **Sources**
 
-- [La DH : le nouveau calendrier scolaire adopté (2022)](https://www.dhnet.be/actu/societe/2022/03/30/le-nouveau-calendrier-scolaire-adopte-3N5RRESI5FBYBFQYRIZDG4GPKA/)
-- [La Libre : 4 semaines de congé communes entre francophones et néerlandophones (2024)](https://www.lalibre.be/belgique/enseignement/2024/08/21/durant-lannee-scolaire-2024-2025-les-eleves-francophones-et-neerlandophones-auront-4-semaines-de-conge-communes-5MZL4SRMBVHFVJK4XRIUDQ23RU/)
+- [La DH : le nouveau calendrier scolaire adopté (2022)](https://www.dhnet.be/actu/societe/2022/03/30/le-nouveau-calendrier-scolaire-adopte-3N5RRESI5FBYBFQYRIZDG4GPKA/)
+- [La Libre : 4 semaines de congé communes entre francophones et néerlandophones (2024)](https://www.lalibre.be/belgique/enseignement/2024/08/21/durant-lannee-scolaire-2024-2025-les-eleves-francophones-et-neerlandophones-auront-4-semaines-de-conge-communes-5MZL4SRMBVHFVJK4XRIUDQ23RU/)
 
 **À vérifier en priorité** (notes de la rédaction)
 

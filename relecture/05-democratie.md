@@ -33,14 +33,14 @@ Le comité est pluraliste : ses membres viennent d'horizons et de sensibilités 
 
 **En gros.** En Belgique, aller voter est obligatoire aux élections fédérales, régionales et européennes. Depuis 2024, plus aux communales en Flandre.
 
-**Vrai ou faux ?.** En 2024, les Flamands devaient encore aller voter aux communales. → Faux !
+**Vrai ou faux ?.** En 2024, les Flamands devaient encore aller voter aux communales. → Faux !
 
-**Question.** Pour quelles élections le vote n'est-il plus obligatoire depuis 2024 ?  
+**Question.** Pour quelles élections le vote n'est-il plus obligatoire depuis 2024 ?  
 A. Les européennes, partout  
 B. Les communales et provinciales en Flandre ✅  
 C. Les fédérales à Bruxelles
 
-**Explication.** La Flandre a supprimé l'obligation pour ses élections locales d'octobre 2024 ; ailleurs, et pour les autres élections, voter reste obligatoire. Pour les uns, l'obligation garantit que tout le monde pèse ; pour les autres, voter doit rester un choix libre.
+**Explication.** La Flandre a supprimé l'obligation pour ses élections locales d'octobre 2024 ; ailleurs, et pour les autres élections, voter reste obligatoire. Pour les uns, l'obligation garantit que tout le monde pèse ; pour les autres, voter doit rester un choix libre.
 
 **Combat** (provisoire). Droits, 80 PV, coût 1 € : Convocation (1 €, 20 dégâts) ; Urne Pleine (2 €, 40 dégâts, +10 PV si une carte Institution est en jeu).
 
@@ -48,8 +48,8 @@ C. Les fédérales à Bruxelles
 
 **Sources**
 
-- [L'Avenir : la Flandre supprime l'obligation du vote (2024)](https://www.lavenir.net/actu/belgique/2024/09/06/elections-communales-2024-la-flandre-supprime-lobligation-du-vote-WPDXQEEOJBANLO2Q4ANBWWZONE/)
-- [VRT : suppression du vote obligatoire en Flandre (2024)](https://www.vrt.be/vrtnws/fr/2024/09/11/suppression-du-vote-obligatoire-en-flandre-faut-il-encore-alle/)
+- [L'Avenir : la Flandre supprime l'obligation du vote (2024)](https://www.lavenir.net/actu/belgique/2024/09/06/elections-communales-2024-la-flandre-supprime-lobligation-du-vote-WPDXQEEOJBANLO2Q4ANBWWZONE/)
+- [VRT : suppression du vote obligatoire en Flandre (2024)](https://www.vrt.be/vrtnws/fr/2024/09/11/suppression-du-vote-obligatoire-en-flandre-faut-il-encore-alle/)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -73,7 +73,7 @@ C. Les fédérales à Bruxelles
 
 **En gros.** La Chambre compte 150 députés, élus pour 5 ans. Ce sont eux qui votent les lois fédérales et contrôlent le gouvernement.
 
-**Le chiffre.** 150 députés, 5 ans de mandat. Dernières élections : 9 juin 2024.
+**Le chiffre.** 150 députés, 5 ans de mandat. Dernières élections : 9 juin 2024.
 
 **Question.** Vrai ou faux : Les députés de la Chambre sont élus pour 5 ans.  
 **Réponse :** Vrai
@@ -86,8 +86,8 @@ C. Les fédérales à Bruxelles
 
 **Sources**
 
-- [La Chambre : magazine « Comment élabore-t-on une loi ? » (PDF)](https://www.dekamer.be/kvvcr/pdf_sections/pri/magazine/033_Magazine_FR_WEB.pdf)
-- [La Chambre : fiche info sur la Chambre (PDF)](https://www.dekamer.be/pdf_sections/pri/fiche/fr_11_04.pdf)
+- [La Chambre : magazine « Comment élabore-t-on une loi ? » (PDF)](https://www.dekamer.be/kvvcr/pdf_sections/pri/magazine/033_Magazine_FR_WEB.pdf)
+- [La Chambre : fiche info sur la Chambre (PDF)](https://www.dekamer.be/pdf_sections/pri/fiche/fr_11_04.pdf)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -111,14 +111,14 @@ C. Les fédérales à Bruxelles
 
 **En gros.** Une loi part d'un texte du gouvernement ou de députés, passe en commission puis au vote. Le Roi la signe et elle paraît au Moniteur belge.
 
-**Question piège.** Le Roi peut-il refuser de signer une loi votée par le Parlement ?
+**Question piège.** Le Roi peut-il refuser de signer une loi votée par le Parlement ?
 
 **Question.** Un texte de loi déposé par des députés s'appelle…  
 A. Un projet de loi  
 B. Une proposition de loi ✅  
 C. Un décret
 
-**Explication.** Le gouvernement dépose des « projets de loi », les députés des « propositions de loi ». Un « décret », c'est une loi votée par un parlement de Région ou de Communauté.
+**Explication.** Le gouvernement dépose des « projets de loi », les députés des « propositions de loi ». Un « décret », c'est une loi votée par un parlement de Région ou de Communauté.
 
 **Combat** (provisoire). Institution, 80 PV, coût 1 € : Amendement (1 €, 20 dégâts, Change l'effet de la prochaine attaque adverse) ; Moniteur Belge (2 €, 40 dégâts).
 
@@ -126,8 +126,8 @@ C. Un décret
 
 **Sources**
 
-- [La Chambre : magazine « Comment élabore-t-on une loi ? » (PDF)](https://www.dekamer.be/kvvcr/pdf_sections/pri/magazine/033_Magazine_FR_WEB.pdf)
-- [La Chambre : l'initiative législative (fiche PDF)](https://www.dekamer.be/pdf_sections/pri/fiche/fr_12_00.pdf)
+- [La Chambre : magazine « Comment élabore-t-on une loi ? » (PDF)](https://www.dekamer.be/kvvcr/pdf_sections/pri/magazine/033_Magazine_FR_WEB.pdf)
+- [La Chambre : l'initiative législative (fiche PDF)](https://www.dekamer.be/pdf_sections/pri/fiche/fr_12_00.pdf)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -152,26 +152,26 @@ C. Un décret
 
 **En gros.** Le gouvernement veut supprimer le Sénat. En 2026, le Sénat puis la Chambre ont voté une première étape, mais d'autres votes doivent encore suivre.
 
-**Cliché vs cliché.** « Un club de planqués qui coûte une fortune ! » ou « On supprime un contre-pouvoir pour trois sous ! » Et toi ?
+**Cliché vs cliché.** « Un club de planqués qui coûte une fortune ! » ou « On supprime un contre-pouvoir pour trois sous ! » Et toi ?
 
-**Question.** Fin 2026, où en est la suppression du Sénat ?  
+**Question.** Fin 2026, où en est la suppression du Sénat ?  
 A. Il est déjà supprimé  
 B. Une première étape est votée, d'autres votes doivent suivre ✅  
 C. Le projet a été abandonné
 
-**Explication.** En avril puis en juillet 2026, le Sénat et la Chambre ont voté la révision de l'article 195 de la Constitution, qui ouvre la voie. Pour les partisans, c'est une économie et une simplification ; pour les opposants, on perd un lieu de dialogue entre Communautés.
+**Explication.** En avril puis en juillet 2026, le Sénat et la Chambre ont voté la révision de l'article 195 de la Constitution, qui ouvre la voie. Pour les partisans, c'est une économie et une simplification ; pour les opposants, on perd un lieu de dialogue entre Communautés.
 
 **Effet Actu en combat.** Pendant la partie, les cartes de type Institution coûtent 1 € de plus.
 
 **Combat** (provisoire). Institution, 60 PV, coût 2 € : Article 195 (1 €, 30 dégâts) ; Dernière Séance (3 €, 60 dégâts, Si cette carte est KO, l'adversaire gagne 1 €).
 
-**Liée à :** La Septième Réforme ? (institutions-04)
+**Liée à :** La Septième Réforme ? (institutions-04)
 
 **Sources**
 
-- [RTBF : la Chambre approuve la révision de l'article 195 (juillet 2026)](https://www.rtbf.be/article/reforme-du-senat-la-chambre-approuve-la-revision-de-l-article-195-de-la-constitution-11751850)
-- [L'Avenir : le Sénat valide la première étape de sa disparition (avril 2026)](https://www.lavenir.net/actu/belgique/politique/2026/04/03/le-senat-valide-la-premiere-etape-de-sa-disparition-avec-laide-du-vlaams-belang-mais-sans-le-mr-nous-ne-voulions-pas-etre-captifs-des-extremistes-4IK4W5COJFA23EBI7SU2EZCWGE/)
-- [La Libre : suppression du Sénat, un vote incertain (avril 2026)](https://www.lalibre.be/belgique/politique-belge/2026/04/03/suppression-du-senat-un-vote-incertain-jusquau-bout-et-de-vives-tensions-6MPBNVDRPNB4VNJUXOICX62TAQ/)
+- [RTBF : la Chambre approuve la révision de l'article 195 (juillet 2026)](https://www.rtbf.be/article/reforme-du-senat-la-chambre-approuve-la-revision-de-l-article-195-de-la-constitution-11751850)
+- [L'Avenir : le Sénat valide la première étape de sa disparition (avril 2026)](https://www.lavenir.net/actu/belgique/politique/2026/04/03/le-senat-valide-la-premiere-etape-de-sa-disparition-avec-laide-du-vlaams-belang-mais-sans-le-mr-nous-ne-voulions-pas-etre-captifs-des-extremistes-4IK4W5COJFA23EBI7SU2EZCWGE/)
+- [La Libre : suppression du Sénat, un vote incertain (avril 2026)](https://www.lalibre.be/belgique/politique-belge/2026/04/03/suppression-du-senat-un-vote-incertain-jusquau-bout-et-de-vives-tensions-6MPBNVDRPNB4VNJUXOICX62TAQ/)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -196,7 +196,7 @@ C. Le projet a été abandonné
 
 **En gros.** Aux élections européennes de 2024, les jeunes de 16 et 17 ans ont pu voter pour la première fois. Pour toutes les autres élections, il faut toujours 18 ans.
 
-**À table.** Voter à 16 ans : bonne idée, ou trop tôt ?
+**À table.** Voter à 16 ans : bonne idée, ou trop tôt ?
 
 **Question.** Vrai ou faux : En 2024, des jeunes de 16 ans ont pu voter en Belgique.  
 **Réponse :** Vrai
@@ -209,8 +209,8 @@ C. Le projet a été abandonné
 
 **Sources**
 
-- [Curia : Cour constitutionnelle, arrêt n° 35/2024 du 21 mars 2024](https://curia.europa.eu/site/jcms/p1_1000083328/fr/cour-constitutionnelle-belgique-arret-n-35/2024-du-21-mars-2024)
-- [La Libre : les élections du 9 juin 2024 en neuf questions](https://www.lalibre.be/belgique/politique-belge/2024/06/08/les-elections-du-9-juin-2024-en-neuf-questions-4TLOPQ45CRBLVF6MAZ5YBHSN7M/)
+- [Curia : Cour constitutionnelle, arrêt n° 35/2024 du 21 mars 2024](https://curia.europa.eu/site/jcms/p1_1000083328/fr/cour-constitutionnelle-belgique-arret-n-35/2024-du-21-mars-2024)
+- [La Libre : les élections du 9 juin 2024 en neuf questions](https://www.lalibre.be/belgique/politique-belge/2024/06/08/les-elections-du-9-juin-2024-en-neuf-questions-4TLOPQ45CRBLVF6MAZ5YBHSN7M/)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -232,9 +232,9 @@ C. Le projet a été abandonné
 
 `democratie-06` · Rare · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** Avec le vote proportionnel et des partis séparés par langue, aucun parti ne gouverne seul : il faut des coalitions. En 2010-2011, il a fallu 541 jours pour en former une !
+**En gros.** Avec le vote proportionnel et des partis séparés par langue, aucun parti ne gouverne seul : il faut des coalitions. En 2010-2011, il a fallu 541 jours pour en former une !
 
-**Le chiffre.** 541 jours sans nouveau gouvernement fédéral : record du monde en temps de paix.
+**Le chiffre.** 541 jours sans nouveau gouvernement fédéral : record du monde en temps de paix.
 
 **Question.** Vrai ou faux : En Belgique, un seul parti gagne généralement assez de sièges pour gouverner seul.  
 **Réponse :** Faux
@@ -247,8 +247,8 @@ C. Le projet a été abandonné
 
 **Sources**
 
-- [La Libre : 541 jours en 19 dates clés](https://www.lalibre.be/belgique/politique-belge/541-jours-en-19-dates-cles-51b8dd94e4b0de6db9c3db3f)
-- [Guinness World Records : la plus longue période sans gouvernement](https://www.guinnessworldrecords.com/world-records/96893-longest-time-without-a-government-in-peacetime)
+- [La Libre : 541 jours en 19 dates clés](https://www.lalibre.be/belgique/politique-belge/541-jours-en-19-dates-cles-51b8dd94e4b0de6db9c3db3f)
+- [Guinness World Records : la plus longue période sans gouvernement](https://www.guinnessworldrecords.com/world-records/96893-longest-time-without-a-government-in-peacetime)
 
 **À vérifier en priorité** (notes de la rédaction)
 

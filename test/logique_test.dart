@@ -67,8 +67,8 @@ void main() {
     });
 
     test('les montants ne se coupent pas en fin de ligne', () {
-      // Espace insécable entre les milliers et devant € ou % : « 1 194 € ».
-      final coupe = RegExp(r'\d (\d{3}(?!\d)|[€%])');
+      // Espace insécable entre les milliers, devant € % ! ? : ; » et après «.
+      final coupe = RegExp(r'\d (\d{3}(?!\d)|[€%])| [!?:;»]|« ');
       for (final carte in catalogue.cartes) {
         final textes = [
           carte.enGros,

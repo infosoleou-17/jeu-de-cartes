@@ -33,9 +33,9 @@ Le comité est pluraliste : ses membres viennent d'horizons et de sensibilités 
 
 **En gros.** Un petit litige va chez le juge de paix, une affaire plus grave au tribunal de première instance, puis éventuellement en appel. Tout en haut trône la Cour de cassation.
 
-**Vrai ou faux ?.** La Cour de cassation rejuge toute l'affaire depuis le début. → Faux !
+**Vrai ou faux ?.** La Cour de cassation rejuge toute l'affaire depuis le début. → Faux !
 
-**Question.** Quelle juridiction est tout en haut de la pyramide judiciaire ?  
+**Question.** Quelle juridiction est tout en haut de la pyramide judiciaire ?  
 A. La justice de paix  
 B. La Cour de cassation ✅  
 C. Le tribunal de police
@@ -48,8 +48,8 @@ C. Le tribunal de police
 
 **Sources**
 
-- [Cours et tribunaux de Belgique : le système judiciaire](https://rechtbanken-tribunaux.be/fr/le-systeme-judiciaire-belge/cour-dassises)
-- [Portail e-Justice européen : juridictions en Belgique](https://e-justice.europa.eu/topics/taking-legal-action/legal-systems-eu-and-national/national-specialised-courts/be_fr)
+- [Cours et tribunaux de Belgique : le système judiciaire](https://rechtbanken-tribunaux.be/fr/le-systeme-judiciaire-belge/cour-dassises)
+- [Portail e-Justice européen : juridictions en Belgique](https://e-justice.europa.eu/topics/taking-legal-action/legal-systems-eu-and-national/national-specialised-courts/be_fr)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -71,14 +71,14 @@ C. Le tribunal de police
 
 `justice-02` · Commune · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** La police belge a deux étages : la police locale, organisée en zones, et la police fédérale. Ensemble, elles forment la « police intégrée ».
+**En gros.** La police belge a deux étages : la police locale, organisée en zones, et la police fédérale. Ensemble, elles forment la « police intégrée ».
 
 **Le chiffre.** Environ 175 zones de police locale en 2026. Le gouvernement veut en fusionner.
 
 **Question.** Vrai ou faux : Chaque commune a forcément sa propre zone de police.  
 **Réponse :** Faux
 
-**Explication.** Beaucoup de zones regroupent plusieurs communes. Le gouvernement encourage les fusions ; certaines communes préfèrent garder une police proche de chez elles.
+**Explication.** Beaucoup de zones regroupent plusieurs communes. Le gouvernement encourage les fusions ; certaines communes préfèrent garder une police proche de chez elles.
 
 **Combat** (provisoire). Institution, 80 PV, coût 1 € : Agent de Quartier (1 €, 20 dégâts) ; Renfort Fédéral (2 €, 40 dégâts, +10 PV à une carte Institution alliée).
 
@@ -86,8 +86,8 @@ C. Le tribunal de police
 
 **Sources**
 
-- [Police.be : structure de la police locale](https://www.police.be/5284/propos/organisation-policiere/structure-de-la-police-locale)
-- [La DH : il manque plus de 1 300 agents de quartier (novembre 2026)](https://www.dhnet.be/dernieres-depeches/2026/11/23/il-manque-plus-de-1300-agents-de-quartier-XFEJOYISXBD4NCTBXQD7J7LZZQ/)
+- [Police.be : structure de la police locale](https://www.police.be/5284/propos/organisation-policiere/structure-de-la-police-locale)
+- [La DH : il manque plus de 1 300 agents de quartier (novembre 2026)](https://www.dhnet.be/dernieres-depeches/2026/11/23/il-manque-plus-de-1300-agents-de-quartier-XFEJOYISXBD4NCTBXQD7J7LZZQ/)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -109,11 +109,11 @@ C. Le tribunal de police
 
 `justice-03` · Commune · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** Pas les moyens de payer un avocat ? L'aide juridique peut le prendre en charge, en tout ou en partie, selon tes revenus.
+**En gros.** Pas les moyens de payer un avocat ? L'aide juridique peut le prendre en charge, en tout ou en partie, selon tes revenus.
 
-**Vrai ou faux ?.** Un premier conseil juridique est gratuit pour tout le monde. → Vrai !
+**Vrai ou faux ?.** Un premier conseil juridique est gratuit pour tout le monde. → Vrai !
 
-**Question.** Où demander un avocat « pro deo » ?  
+**Question.** Où demander un avocat « pro deo » ?  
 A. Au bureau d'aide juridique (BAJ) ✅  
 B. À ta commune  
 C. Au commissariat
@@ -126,9 +126,9 @@ C. Au commissariat
 
 **Sources**
 
-- [SPF Justice : aide juridique de deuxième ligne, nouvelles règles](https://www.justice.belgium.be/fr/nouvelles/autres_communiques/aide_juridique_de_deuxieme_ligne_nouvelles_regles)
-- [Portail e-Justice européen : aide juridique en Belgique](https://e-justice.europa.eu/topics/taking-legal-action/legal-aid/be_fr)
-- [Police.be : l'aide juridique gratuite appelée « pro deo »](https://www.police.be/5337/actualites/laide-juridique-gratuite-appelee-pro-deo)
+- [SPF Justice : aide juridique de deuxième ligne, nouvelles règles](https://www.justice.belgium.be/fr/nouvelles/autres_communiques/aide_juridique_de_deuxieme_ligne_nouvelles_regles)
+- [Portail e-Justice européen : aide juridique en Belgique](https://e-justice.europa.eu/topics/taking-legal-action/legal-aid/be_fr)
+- [Police.be : l'aide juridique gratuite appelée « pro deo »](https://www.police.be/5337/actualites/laide-juridique-gratuite-appelee-pro-deo)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -152,9 +152,9 @@ C. Au commissariat
 
 **En gros.** Les prisons belges sont pleines à craquer. En juin 2026, 13 617 détenus pour 11 064 places, et 671 dormaient sur un matelas posé par terre.
 
-**Cliché vs cliché.** « Les prisons, c'est des hôtels cinq étoiles ! » ou « Il n'y a qu'à libérer tout le monde ! » Et toi ?
+**Cliché vs cliché.** « Les prisons, c'est des hôtels cinq étoiles ! » ou « Il n'y a qu'à libérer tout le monde ! » Et toi ?
 
-**Question.** En juin 2026, combien de détenus y avait-il pour environ 11 000 places ?  
+**Question.** En juin 2026, combien de détenus y avait-il pour environ 11 000 places ?  
 A. Environ 9 000  
 B. Environ 13 600 ✅  
 C. Environ 20 000
@@ -169,9 +169,9 @@ C. Environ 20 000
 
 **Sources**
 
-- [L'Avenir : surpopulation carcérale, les normes non respectées (décembre 2026)](https://www.lavenir.net/actu/belgique/2026/12/10/surpopulation-carcerale-les-normes-des-cellules-que-la-belgique-ne-respecte-pas-UWYS2IALLVA5PHCC7BQP3BJIHQ/)
-- [La Libre : 1 300 places supplémentaires en prison (août 2026)](https://www.lalibre.be/belgique/judiciaire/2026/08/02/le-gouvernement-veut-creer-1300-places-supplementaires-en-prison-pour-lutter-contre-la-surpopulation-carcerale-GO7G6EWXV5F6LGVUDLNFZGBPVE/)
-- [Institut fédéral des droits humains : surpopulation carcérale](https://institutfederaldroitshumains.be/fr/publications/communication-au-conseil-de-leurope-sur-la-surpopulation-carcerale)
+- [L'Avenir : surpopulation carcérale, les normes non respectées (décembre 2026)](https://www.lavenir.net/actu/belgique/2026/12/10/surpopulation-carcerale-les-normes-des-cellules-que-la-belgique-ne-respecte-pas-UWYS2IALLVA5PHCC7BQP3BJIHQ/)
+- [La Libre : 1 300 places supplémentaires en prison (août 2026)](https://www.lalibre.be/belgique/judiciaire/2026/08/02/le-gouvernement-veut-creer-1300-places-supplementaires-en-prison-pour-lutter-contre-la-surpopulation-carcerale-GO7G6EWXV5F6LGVUDLNFZGBPVE/)
+- [Institut fédéral des droits humains : surpopulation carcérale](https://institutfederaldroitshumains.be/fr/publications/communication-au-conseil-de-leurope-sur-la-surpopulation-carcerale)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -194,24 +194,24 @@ C. Environ 20 000
 
 `justice-05` · Rare · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** Pour les crimes les plus graves, ce sont des citoyens tirés au sort qui décident : 12 jurés à la cour d'assises. Toi aussi, tu pourrais être appelé un jour.
+**En gros.** Pour les crimes les plus graves, ce sont des citoyens tirés au sort qui décident : 12 jurés à la cour d'assises. Toi aussi, tu pourrais être appelé un jour.
 
-**À table.** Faire juger les crimes par des citoyens tirés au sort : vraie justice du peuple, ou trop risqué ?
+**À table.** Faire juger les crimes par des citoyens tirés au sort : vraie justice du peuple, ou trop risqué ?
 
 **Question.** Vrai ou faux : À la cour d'assises, ce sont des citoyens tirés au sort qui décident si l'accusé est coupable.  
 **Réponse :** Vrai
 
-**Explication.** Les 12 jurés sont tirés au sort parmi les électeurs. Pour les uns, c'est la justice rendue au nom du peuple ; pour les autres, une procédure trop lourde qu'il faudrait confier à des juges professionnels.
+**Explication.** Les 12 jurés sont tirés au sort parmi les électeurs. Pour les uns, c'est la justice rendue au nom du peuple ; pour les autres, une procédure trop lourde qu'il faudrait confier à des juges professionnels.
 
-**Combat** (provisoire). Droits, 100 PV, coût 3 € : Tirage au Sort (1 €, 20 dégâts, Effet au hasard : +20 dégâts ou rien) ; Verdict (3 €, 70 dégâts).
+**Combat** (provisoire). Droits, 100 PV, coût 3 € : Tirage au Sort (1 €, 20 dégâts, Effet au hasard : +20 dégâts ou rien) ; Verdict (3 €, 70 dégâts).
 
 **Liée à :** Les 150 Fauteuils (democratie-02)
 
 **Sources**
 
-- [Cours et tribunaux de Belgique : la cour d'assises](https://rechtbanken-tribunaux.be/fr/le-systeme-judiciaire-belge/cour-dassises)
-- [Police.be : être désigné juré de cour d'assises](https://www.police.be/5337/node/19728)
-- [La Libre : faut-il tuer ou sauver la cour d'assises ? (2015)](https://www.lalibre.be/belgique/2015/10/07/faut-il-tuer-ou-sauver-la-cour-dassises-MXD3SWRDIFA45KT6IMBAU2VS6A/)
+- [Cours et tribunaux de Belgique : la cour d'assises](https://rechtbanken-tribunaux.be/fr/le-systeme-judiciaire-belge/cour-dassises)
+- [Police.be : être désigné juré de cour d'assises](https://www.police.be/5337/node/19728)
+- [La Libre : faut-il tuer ou sauver la cour d'assises ? (2015)](https://www.lalibre.be/belgique/2015/10/07/faut-il-tuer-ou-sauver-la-cour-dassises-MXD3SWRDIFA45KT6IMBAU2VS6A/)
 
 **À vérifier en priorité** (notes de la rédaction)
 
@@ -233,11 +233,11 @@ C. Environ 20 000
 
 `justice-06` · Rare · mise à jour 2026-12-18 · **brouillon**
 
-**En gros.** La Cour constitutionnelle peut annuler une loi qui viole la Constitution. Elle compte 12 juges : 6 francophones et 6 néerlandophones.
+**En gros.** La Cour constitutionnelle peut annuler une loi qui viole la Constitution. Elle compte 12 juges : 6 francophones et 6 néerlandophones.
 
-**Combo.** Avec « Le Compte à Rebours » : c'est elle qui a validé l'essentiel de la réforme du chômage.
+**Combo.** Avec « Le Compte à Rebours » : c'est elle qui a validé l'essentiel de la réforme du chômage.
 
-**Question.** Que peut faire la Cour constitutionnelle ?  
+**Question.** Que peut faire la Cour constitutionnelle ?  
 A. Annuler une loi contraire à la Constitution ✅  
 B. Envoyer quelqu'un en prison  
 C. Dissoudre le Parlement
@@ -250,8 +250,8 @@ C. Dissoudre le Parlement
 
 **Sources**
 
-- [Portail e-Justice européen : juridictions spécialisées en Belgique](https://e-justice.europa.eu/topics/taking-legal-action/legal-systems-eu-and-national/national-specialised-courts/be_fr)
-- [La Chambre : la Cour constitutionnelle (PDF)](https://www.lachambre.be/kvvcr/pdf_sections/jurid/cour_constitutionnelle.pdf)
+- [Portail e-Justice européen : juridictions spécialisées en Belgique](https://e-justice.europa.eu/topics/taking-legal-action/legal-systems-eu-and-national/national-specialised-courts/be_fr)
+- [La Chambre : la Cour constitutionnelle (PDF)](https://www.lachambre.be/kvvcr/pdf_sections/jurid/cour_constitutionnelle.pdf)
 
 **À vérifier en priorité** (notes de la rédaction)
 
