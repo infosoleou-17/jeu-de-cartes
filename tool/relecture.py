@@ -116,4 +116,54 @@ def main():
         print(chemin.relative_to(RACINE))
 
 
+def sommaire():
+    """Page d'accueil du dossier relecture/ : une ligne par famille en brouillon."""
+    lignes = [
+        "# Relecture des cartes : mode d'emploi pour le comité",
+        "",
+        "Ce dossier contient un document par famille de cartes encore en brouillon. "
+        "Chaque document reprend les textes exacts de l'appli, les sources, "
+        "les points à vérifier en priorité et une grille à cocher.",
+        "",
+        "On peut aussi voir les cartes telles qu'elles apparaissent dans le jeu : "
+        "https://infosoleou-17.github.io/jeu-de-cartes/#/apercu",
+        "",
+        "| Famille | Cartes | Points à vérifier | Document |",
+        "| --- | :---: | :---: | --- |",
+    ]
+    actus = []
+    for famille in DONNEES["familles"]:
+        cartes = [c for c in DONNEES["cartes"] if c["famille"] == famille["id"]]
+        if not any(c.get("statut") == "brouillon" for c in cartes):
+            continue
+        points = sum(len(NOTES.get(c["id"], [])) for c in cartes)
+        nom = f"{famille['numero']:02d}-{famille['id']}.md"
+        lignes.append(f"| {famille['numero']:02d} · {famille['nom']} | {len(cartes)} | {points} | [{nom}]({nom}) |")
+        actus += [
+            f"- **{c['nom']}** ({famille['nom']}, `{c['id']}`)"
+            for c in sorted(cartes, key=lambda c: c["numero"])
+            if c.get("statut") == "brouillon" and c["rarete"] == "actu"
+        ]
+    lignes += [
+        "",
+        "## Les cartes à relire en priorité",
+        "",
+        "Les cartes Actu changent avec l'actualité et doivent être revérifiées juste avant la publication. "
+        "Certaines touchent des sujets très sensibles ; elles doivent être relues par des membres "
+        "de sensibilités différentes :",
+        "",
+        *actus,
+        "",
+        "## Comment valider une carte",
+        "",
+        "Quand tous les membres ont coché « OK » sur les cinq critères, on retire la ligne "
+        "`\"statut\": \"brouillon\"` de la carte dans `assets/data/cartes.json`. "
+        "L'étiquette « Brouillon · à relire » disparaît alors de l'appli.",
+    ]
+    chemin = RACINE / "relecture" / "LISEZMOI.md"
+    chemin.write_text("\n".join(lignes) + "\n", encoding="utf-8")
+    print(chemin.relative_to(RACINE))
+
+
 main()
+sommaire()

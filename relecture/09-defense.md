@@ -82,7 +82,7 @@ C. Environ 10 %
 
 **Combat** (provisoire). Institution, 90 PV, coût 2 € : Article 5 (2 €, 40 dégâts, +20 PV à toutes tes cartes Défense) ; Quartier Général (3 €, 60 dégâts).
 
-**Liée à :** europe
+**Liée à :** famille Europe et monde
 
 **Sources**
 

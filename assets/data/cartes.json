@@ -18,7 +18,9 @@
     { "id": "impots", "numero": 7, "nom": "Impôts et budget", "couleur": "#2D3BFF", "nb_cartes": 6 },
     { "id": "education", "numero": 8, "nom": "Éducation", "couleur": "#FF4FA0", "nb_cartes": 6 },
     { "id": "defense", "numero": 9, "nom": "Défense et sécurité", "couleur": "#D7FF3A", "nb_cartes": 6 },
-    { "id": "travail", "numero": 10, "nom": "Travail", "couleur": "#2D3BFF", "nb_cartes": 6 }
+    { "id": "travail", "numero": 10, "nom": "Travail", "couleur": "#2D3BFF", "nb_cartes": 6 },
+    { "id": "europe", "numero": 11, "nom": "Europe et monde", "couleur": "#FF4FA0", "nb_cartes": 6 },
+    { "id": "droits", "numero": 12, "nom": "Droits et libertés", "couleur": "#D7FF3A", "nb_cartes": 6 }
   ],
   "cartes": [
     {
@@ -2232,6 +2234,452 @@
       ],
       "maj": "2026-12-18",
       "illustration": "travail-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "europe-01",
+      "famille": "europe",
+      "numero": 1,
+      "nom": "Les 27 Colocataires",
+      "rarete": "commune",
+      "en_gros": "L'Union européenne réunit 27 pays qui décident ensemble de nombreuses règles : commerce, environnement, téléphonie… La Belgique est l'un des 6 pays fondateurs.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "La Belgique a participé à la création de l'Europe en 1957. → Vrai !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Combien de pays compte l'Union européenne ?",
+        "choix": ["12", "27", "50"],
+        "reponse": 1,
+        "explication": "Ils étaient 6 au départ, en 1957 : la Belgique, la France, l'Allemagne, l'Italie, les Pays-Bas et le Luxembourg. Le Royaume-Uni est sorti en 2020, ce qui ramène le total à 27."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Marché Unique", "cout": 1, "degats": 20 },
+          { "nom": "Traité de Rome", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["europe-02"],
+      "sources": [
+        { "titre": "Union européenne : les pays de l'UE", "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_fr" },
+        { "titre": "Vie-publique : 2024-2029, le nouveau Parlement européen", "url": "https://www.vie-publique.fr/parole-dexpert/294955-2024-2029-le-nouveau-parlement-europeen-par-francisco-roa-bastos" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "europe-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "europe-02",
+      "famille": "europe",
+      "numero": 2,
+      "nom": "Le Trio de Bruxelles",
+      "rarete": "commune",
+      "en_gros": "Dans l'Union européenne, la Commission propose les lois, puis le Parlement et le Conseil des ministres des pays les votent. Chaque pays a un commissaire : pour la Belgique, Hadja Lahbib.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Les lois européennes, ce sont des fonctionnaires non élus qui les décident seuls ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Qui propose les nouvelles lois européennes ?",
+        "choix": ["La Commission européenne", "Le Roi des Belges", "L'OTAN"],
+        "reponse": 0,
+        "explication": "La Commission propose, mais ce sont les députés européens élus et les ministres des 27 pays qui décident. Hadja Lahbib y est chargée de l'égalité et de la préparation aux crises."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Proposition de Directive", "cout": 1, "degats": 20 },
+          { "nom": "Trilogue", "cout": 2, "degats": 40, "effet": "L'adversaire passe son prochain tour à 50 % de chance" }
+        ]
+      },
+      "liens": ["europe-03", "democratie-03"],
+      "sources": [
+        { "titre": "Commission européenne : Hadja Lahbib", "url": "https://commission.europa.eu/about/organisation/college-commissioners/hadja-lahbib_en" },
+        { "titre": "La DH : le portefeuille de Hadja Lahbib (2024)", "url": "https://www.dhnet.be/actu/belgique/2024/09/17/commission-europeenne-hadja-lahbib-obtient-le-portefeuille-de-laide-humanitaire-et-de-la-gestion-des-crise-U75VSPU2DRBLZNO7KSI7BUAZCY/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "europe-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "europe-03",
+      "famille": "europe",
+      "numero": 3,
+      "nom": "Les 22 Sièges",
+      "rarete": "commune",
+      "en_gros": "Le Parlement européen compte 720 députés élus dans les 27 pays. La Belgique en élit 22 : 13 néerlandophones, 8 francophones et 1 germanophone.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "22 eurodéputés belges sur 720, élus le 9 juin 2024."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Les Belges élisent 22 députés au Parlement européen.",
+        "reponse": true,
+        "explication": "Le nombre de sièges dépend de la population de chaque pays. La Belgique en a gagné un en 2024, passant de 21 à 22."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Vote Européen", "cout": 1, "degats": 20 },
+          { "nom": "Hémicycle", "cout": 2, "degats": 40 }
+        ]
+      },
+      "liens": ["democratie-05"],
+      "sources": [
+        { "titre": "La Libre : un siège supplémentaire pour la Belgique dès 2024", "url": "https://www.lalibre.be/international/europe/2023/09/13/la-belgique-aura-un-siege-supplementaire-au-parlement-europeen-des-2024-BSLBNN3O5NHQZISSX5X4T5BKAA/" },
+        { "titre": "Parlement européen : bureau de liaison en Belgique", "url": "https://brussels.europarl.europa.eu/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "europe-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "europe-04",
+      "famille": "europe",
+      "numero": 4,
+      "nom": "Le Trésor Gelé",
+      "rarete": "actu",
+      "en_gros": "Environ 190 milliards d'euros appartenant à la Russie sont gelés chez Euroclear, une société basée à Bruxelles. Fin 2025, la Belgique a refusé qu'on les utilise directement pour aider l'Ukraine sans garanties de tous les pays.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« La Belgique protège la Russie ! » ou « L'Europe veut nous faire porter tous les risques ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Où se trouve la plus grande partie des avoirs russes gelés en Europe ?",
+        "choix": ["À Bruxelles, chez Euroclear", "À Francfort, à la Banque centrale européenne", "À Genève, en Suisse"],
+        "reponse": 0,
+        "explication": "En décembre 2025, les dirigeants européens ont choisi un prêt commun de 90 milliards d'euros pour l'Ukraine, tout en gardant la possibilité d'utiliser ces avoirs plus tard. Pour les uns, la Russie doit payer les dégâts de sa guerre ; pour le gouvernement belge, utiliser ces fonds sans partage des risques exposerait la Belgique à des procès."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 60,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Coffre-Fort", "cout": 1, "degats": 20, "effet": "Bloque une attaque de type Budget" },
+          { "nom": "Prêt de Réparation", "cout": 3, "degats": 70 }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Budget coûtent 1 € de plus.",
+      "liens": ["defense-06"],
+      "sources": [
+        { "titre": "NPR : accord sur un prêt à l'Ukraine sans les avoirs russes (décembre 2025, en anglais)", "url": "https://www.npr.org/2025/12/19/g-s1-102967/eu-leaders-agree-on-ukraine-loan" },
+        { "titre": "Centre for European Reform : le prêt de réparation (décembre 2025, PDF en anglais)", "url": "https://www.cer.eu/sites/default/files/ST_ST_ukraine_rep_loan_18.12.25.pdf" },
+        { "titre": "Kyiv Post : la position du Premier ministre belge (en anglais)", "url": "https://www.kyivpost.com/post/65189" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "europe-04.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "europe-05",
+      "famille": "europe",
+      "numero": 5,
+      "nom": "La Monnaie Commune",
+      "rarete": "rare",
+      "en_gros": "Depuis le 1er janvier 2002, les Belges paient en euros, comme une vingtaine d'autres pays de l'Union. Chaque pays grave sa propre face sur les pièces.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Une pièce de 1 € avec un aigle allemand, tu peux la dépenser à Liège ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Depuis quand paie-t-on en euros en Belgique ?",
+        "choix": ["1992", "2002", "2012"],
+        "reponse": 1,
+        "explication": "Les pièces et billets en euros sont arrivés le 1er janvier 2002, remplaçant le franc belge. Toutes les pièces en euros sont valables partout dans la zone euro, quelle que soit leur face nationale."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Pièce Nationale", "cout": 1, "degats": 20 },
+          { "nom": "Zone Euro", "cout": 2, "degats": 50, "effet": "+10 PV à toutes tes cartes Budget" }
+        ]
+      },
+      "liens": ["impots-02"],
+      "sources": [
+        { "titre": "Union européenne : les pays qui utilisent l'euro", "url": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_fr" },
+        { "titre": "Vie-publique : 2024-2029, le nouveau Parlement européen", "url": "https://www.vie-publique.fr/parole-dexpert/294955-2024-2029-le-nouveau-parlement-europeen-par-francisco-roa-bastos" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "europe-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "europe-06",
+      "famille": "europe",
+      "numero": 6,
+      "nom": "La Capitale de l'Europe",
+      "rarete": "rare",
+      "en_gros": "Bruxelles accueille la Commission européenne, le Conseil, une grande partie du travail du Parlement européen, et le siège de l'OTAN. Des dizaines de milliers de personnes y travaillent pour ces institutions.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Être la capitale de l'Europe : une chance pour Bruxelles, ou des loyers et des embouteillages en plus ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Le Parlement européen se réunit uniquement à Bruxelles.",
+        "reponse": false,
+        "explication": "Les grandes séances plénières ont lieu à Strasbourg, en France ; commissions et réunions de groupes se tiennent surtout à Bruxelles. Ces allers-retours coûtent cher, et beaucoup demandent de choisir un seul siège."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Quartier Européen", "cout": 2, "degats": 40 },
+          { "nom": "Sommet", "cout": 3, "degats": 60, "effet": "+20 PV à une carte Institution alliée" }
+        ]
+      },
+      "combo": { "avec": "defense-02", "effet": "« Un pour Tous, Version OTAN » gagne 20 PV" },
+      "liens": ["defense-02", "europe-02"],
+      "sources": [
+        { "titre": "Parlement européen : bureau de liaison en Belgique", "url": "https://brussels.europarl.europa.eu/" },
+        { "titre": "Vie-publique : 2024-2029, le nouveau Parlement européen", "url": "https://www.vie-publique.fr/parole-dexpert/294955-2024-2029-le-nouveau-parlement-europeen-par-francisco-roa-bastos" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "europe-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "droits-01",
+      "famille": "droits",
+      "numero": 1,
+      "nom": "Le Livre de 1831",
+      "rarete": "commune",
+      "en_gros": "La Constitution, c'est la loi la plus importante du pays : toutes les autres doivent la respecter. La nôtre date de 1831 et garantit tes libertés : opinion, religion, réunion, enseignement…",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "1831 : l'une des plus anciennes constitutions encore en vigueur en Europe."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "En quelle année la Constitution belge a-t-elle été écrite ?",
+        "choix": ["1789", "1831", "1993"],
+        "reponse": 1,
+        "explication": "Elle a été adoptée juste après l'indépendance, en 1831. Elle a été révisée de nombreuses fois, par exemple en 1993 pour faire de la Belgique un État fédéral."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Article Premier", "cout": 1, "degats": 20 },
+          { "nom": "Libertés Fondamentales", "cout": 2, "degats": 50, "effet": "+10 PV à toutes tes cartes Droits" }
+        ]
+      },
+      "liens": ["justice-06", "institutions-01"],
+      "sources": [
+        { "titre": "La Chambre : fiche sur la Constitution et l'État fédéral (PDF)", "url": "https://www.lachambre.be/kvvcr/pdf_sections/pri/fiche/fr_01_00.pdf" },
+        { "titre": "Province de Liège : fiche citoyenne sur les libertés (PDF)", "url": "https://www.provincedeliege.be/sites/default/files/media/524/EPL_Debout_Citoyen_FICHEP2.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "droits-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "droits-02",
+      "famille": "droits",
+      "numero": 2,
+      "nom": "Dis-le, mais pas n'importe comment",
+      "rarete": "commune",
+      "en_gros": "La Constitution garantit la liberté d'expression, mais pas sans limites. Les appels à la haine raciste ou la négation du génocide des Juifs sont des délits.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "En Belgique, on peut tout dire, c'est la liberté d'expression. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Lequel de ces propos peut être puni par la loi en Belgique ?",
+        "choix": ["Critiquer durement le gouvernement", "Nier le génocide des Juifs par les nazis", "Se moquer d'un parti politique"],
+        "reponse": 1,
+        "explication": "Une loi de 1981 punit l'incitation à la haine raciste, une loi de 1995 la négation de la Shoah. Pour les uns, ces limites protègent contre la haine ; pour d'autres, c'est au débat, plus qu'au juge, de combattre les idées choquantes."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Liberté d'Opinion", "cout": 1, "degats": 20 },
+          { "nom": "Ligne Rouge", "cout": 2, "degats": 40, "effet": "Annule la prochaine attaque adverse" }
+        ]
+      },
+      "liens": ["droits-01", "droits-06"],
+      "sources": [
+        { "titre": "Cour constitutionnelle : arrêt 45/96 sur la loi de 1995 (PDF)", "url": "https://www.const-court.be/public/f/1996/1996-045f.pdf" },
+        { "titre": "Province de Liège : fiche citoyenne sur les libertés (PDF)", "url": "https://www.provincedeliege.be/sites/default/files/media/524/EPL_Debout_Citoyen_FICHEP2.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "droits-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "droits-03",
+      "famille": "droits",
+      "numero": 3,
+      "nom": "Tes Données, Tes Règles",
+      "rarete": "commune",
+      "en_gros": "Depuis 2018, une loi européenne, le RGPD, protège tes données personnelles. Tu peux demander à une entreprise ce qu'elle sait sur toi, le faire corriger ou effacer.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "13 ans : l'âge à partir duquel tu peux t'inscrire seul sur un réseau social en Belgique."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Tu as le droit de demander à une entreprise quelles données elle possède sur toi.",
+        "reponse": true,
+        "explication": "C'est le « droit d'accès » : l'entreprise doit te répondre dans un délai d'un mois. Si elle refuse, tu peux porter plainte auprès de l'Autorité de protection des données."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Droit d'Accès", "cout": 1, "degats": 20 },
+          { "nom": "Droit à l'Oubli", "cout": 2, "degats": 40, "effet": "Renvoie une carte adverse dans la pioche" }
+        ]
+      },
+      "liens": ["defense-05"],
+      "sources": [
+        { "titre": "Autorité de protection des données : ordonnance 28/2026 sur le droit d'accès (PDF)", "url": "https://www.autoriteprotectiondonnees.be/publications/ordonnance-n0-28-2026.pdf" },
+        { "titre": "be.brussels : les photos d'enfants en ligne, ce n'est pas anodin", "url": "https://be.brussels/fr/propos-de-la-region/photos-denfants-en-ligne-ce-nest-pas-anodin" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "droits-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "droits-04",
+      "famille": "droits",
+      "numero": 4,
+      "nom": "L'IVG dans la Constitution ?",
+      "rarete": "actu",
+      "en_gros": "Plusieurs partis veulent inscrire le droit à l'avortement dans la Constitution. Fin 2026, la majorité reste divisée et rien n'a été voté.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Arguments vs arguments",
+        "texte": "« C'est déjà légal, ce serait juste un symbole. » ou « Un droit qui n'est pas dans la Constitution peut être retiré. » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Depuis quand l'avortement est-il dépénalisé en Belgique ?",
+        "choix": ["1970", "1990", "2020"],
+        "reponse": 1,
+        "explication": "La loi date de 1990 : le roi Baudouin, refusant de la signer, a été déclaré « dans l'impossibilité de régner » pendant deux jours. Aujourd'hui, les partisans de l'inscription veulent protéger ce droit pour toujours ; d'autres jugent la loi suffisante, ou s'opposent à l'avortement pour des raisons éthiques."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Révision", "cout": 2, "degats": 40 },
+          { "nom": "Article 22", "cout": 3, "degats": 60 }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Droits gagnent 10 PV.",
+      "liens": ["democratie-03", "democratie-04"],
+      "sources": [
+        { "titre": "La Libre : Les Engagés prêts à inscrire l'IVG dans la Constitution, mais pas tout de suite (janvier 2026)", "url": "https://www.lalibre.be/belgique/politique-belge/2026/01/08/les-engages-prets-a-inscrire-le-droit-a-livg-dans-la-constitution-mais-pas-tout-de-suite-6RUS5GKBCZGU7GKU5CMVHKIRYU/" },
+        { "titre": "UCLouvain Saint-Louis (CIRC) : l'avortement dans la Constitution, enjeux juridiques", "url": "https://www.circ.usaintlouis.be/avortementconstitution/" },
+        { "titre": "Institut européen de bioéthique : un point de vue critique", "url": "https://ieb-eib.org/fr/avortement/avortement-dans-la-constitution-belge-derriere-le-symbole-quels-enjeux-pour-notre-societe" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "droits-04.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "droits-05",
+      "famille": "droits",
+      "numero": 5,
+      "nom": "Le Oui pour Tous",
+      "rarete": "rare",
+      "en_gros": "Le 1er juin 2003, la Belgique a ouvert le mariage aux couples de même sexe. Elle était le deuxième pays au monde, juste après les Pays-Bas.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "2003 : la Belgique, 2e pays au monde à ouvrir le mariage aux couples de même sexe."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "La Belgique a été le premier pays au monde à ouvrir le mariage aux couples de même sexe.",
+        "reponse": false,
+        "explication": "Les Pays-Bas l'ont fait en 2001, la Belgique en 2003. L'adoption par les couples de même sexe a suivi en 2006."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Alliance", "cout": 1, "degats": 20, "effet": "+20 PV à une carte alliée" },
+          { "nom": "Égalité", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["droits-06"],
+      "sources": [
+        { "titre": "La Libre : « Le mariage homo était inéluctable » (2003)", "url": "https://www.lalibre.be/belgique/2003/01/31/le-mariage-homo-etait-ineluctable-ELYBDANQPNAODEECGM7MFVFNUY/" },
+        { "titre": "Wikipédia : le mariage homosexuel en Belgique (en anglais)", "url": "https://en.wikipedia.org/wiki/Same-sex_marriage_in_Belgium" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "droits-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "droits-06",
+      "famille": "droits",
+      "numero": 6,
+      "nom": "Le Gendarme de l'Égalité",
+      "rarete": "rare",
+      "en_gros": "Refusé pour un logement ou un job à cause de ton origine, d'un handicap ou de ton orientation sexuelle ? C'est interdit, et Unia peut t'aider gratuitement.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "CV anonymes, quotas, tests surprises chez les employeurs : de bonnes armes contre la discrimination ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Un propriétaire refuse de te louer un studio à cause de ton origine. Qui peut t'aider ?",
+        "choix": ["Unia", "Le syndicat d'initiative", "La Cour des comptes"],
+        "reponse": 0,
+        "explication": "Unia reçoit les signalements de discrimination, conseille et peut aller en justice. Les dossiers les plus nombreux concernent le racisme, puis le handicap."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Signalement", "cout": 1, "degats": 20 },
+          { "nom": "Action en Justice", "cout": 3, "degats": 60, "effet": "Double les dégâts contre une carte de type Budget" }
+        ]
+      },
+      "combo": { "avec": "droits-02", "effet": "« Dis-le, mais pas n'importe comment » gagne 20 PV" },
+      "liens": ["droits-02"],
+      "sources": [
+        { "titre": "Wallonie.be : signaler une discrimination", "url": "https://www.wallonie.be/fr/demarches/signaler-une-discrimination" },
+        { "titre": "RTBF : 487 dossiers de discrimination ouverts à Bruxelles par Unia en 2024", "url": "https://www.rtbf.be/article/487-dossiers-de-discrimination-ouverts-a-bruxelles-par-unia-en-2024-un-chiffre-en-hausse-11610531" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "droits-06.svg",
       "statut": "brouillon"
     }
   ]
