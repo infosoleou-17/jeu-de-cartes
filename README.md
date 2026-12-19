@@ -156,7 +156,8 @@ Le contenu de `build/web` est publié sur la branche `gh-pages` (GitHub Pages).
 
 Ce dépôt est public pour pouvoir être consulté, mais **il n'est pas sous
 licence libre** : toute reproduction ou réutilisation, même partielle, demande
-une autorisation écrite. Voir le fichier [LICENSE](LICENSE).
+une autorisation écrite (contact : cartessurtable.be@proton.me). Voir le
+fichier [LICENSE](LICENSE).
 
 Éléments de tiers : polices sous licence SIL Open Font License (fichiers
 `assets/fonts/OFL-*.txt`) ; les bibliothèques logicielles gardent leur propre
