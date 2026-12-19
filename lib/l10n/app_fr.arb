@@ -790,5 +790,86 @@
         "type": "int"
       }
     }
-  }
+  },
+  "accueilCompte": "Mon compte",
+  "accueilCompteConnecte": "Mon compte · {pseudo}",
+  "@accueilCompteConnecte": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "compteTitre": "Mon compte",
+  "compteIntro": "Avec un compte, ta collection est sauvegardée en ligne et tu peux ajouter tes amis. C'est facultatif : sans compte, tout le jeu marche quand même.",
+  "compteVieprivee": "Aucune adresse e-mail, aucun nom : seulement un pseudo, ta collection et ta liste d'amis, gardés sur un serveur en Europe. Tu peux tout supprimer quand tu veux.",
+  "comptePseudo": "Ton pseudo",
+  "comptePseudoAide": "3 à 16 lettres ou chiffres, sans espace. Pas ton vrai nom !",
+  "compteCreer": "Créer mon compte",
+  "compteDejaUn": "Tu as déjà un compte ?",
+  "compteDejaUnAide": "Tape le code de sauvegarde que tu as noté sur ton autre téléphone.",
+  "compteCodeSauvegarde": "Code de sauvegarde",
+  "compteRetrouver": "Retrouver mon compte",
+  "compteChargement": "Connexion au serveur…",
+  "compteBonjour": "Salut, {pseudo} !",
+  "@compteBonjour": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "compteTonCodeAmi": "Ton code ami",
+  "compteCodeAmiAide": "Donne ce code à tes amis pour qu'ils t'ajoutent.",
+  "compteCopier": "Copier",
+  "compteCopie": "Code copié !",
+  "compteAmis": "Mes amis",
+  "compteAucunAmi": "Pas encore d'ami. Demande son code ami à quelqu'un que tu connais !",
+  "compteAjouterAmi": "Ajouter un ami",
+  "compteCodeAmiChamp": "Code ami de ton ami",
+  "compteAjouter": "Ajouter",
+  "compteAmiCartes": "{n, plural, =0{Aucune carte} =1{1 carte} other{{n} cartes}}",
+  "@compteAmiCartes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "compteRetirerAmi": "Retirer {pseudo} de tes amis",
+  "@compteRetirerAmi": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "compteRetirerConfirmer": "Retirer {pseudo} de tes amis ?",
+  "@compteRetirerConfirmer": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "compteRetirer": "Retirer",
+  "compteAnnuler": "Annuler",
+  "compteAmiAjoute": "Ami ajouté !",
+  "compteSauvegardeTitre": "Changer de téléphone",
+  "compteSauvegardeAide": "Pour retrouver ton compte sur un autre téléphone, crée un code de sauvegarde et note-le en lieu sûr. Ne le donne à personne : il ouvre ton compte.",
+  "compteSauvegardeCreer": "Créer mon code de sauvegarde",
+  "compteSauvegardeNouveau": "Créer un nouveau code",
+  "compteSauvegardeVoici": "Voici ton code. Note-le maintenant : il ne sera plus affiché.",
+  "compteSauvegardeNote": "C'est noté",
+  "compteSupprimerTitre": "Supprimer mon compte",
+  "compteSupprimerAide": "Ton pseudo, ta collection en ligne et tes amis seront effacés du serveur. Les cartes restent sur ce téléphone.",
+  "compteSupprimerConfirmer": "Supprimer définitivement ton compte en ligne ?",
+  "compteSupprimer": "Supprimer",
+  "compteSupprime": "Compte supprimé.",
+  "erreurHorsLigne": "Impossible de joindre le serveur. Vérifie ta connexion et réessaie.",
+  "erreurPseudoInvalide": "Pseudo refusé : 3 à 16 lettres ou chiffres, sans espace.",
+  "erreurCodeInconnu": "Ce code n'existe pas. Vérifie-le et réessaie.",
+  "erreurPropreCode": "C'est ton propre code ami !",
+  "erreurDejaCree": "Un compte existe déjà sur ce téléphone.",
+  "erreurInconnue": "Une erreur est survenue. Réessaie dans un moment."
 }

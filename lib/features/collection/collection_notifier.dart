@@ -69,6 +69,13 @@ class CollectionNotifier extends Notifier<Collection> {
     );
   }
 
+  /// Ajoute les cartes d'une collection venue du serveur (voir
+  /// [Collection.fusionnee]). Ne retire jamais rien.
+  void fusionnerAvec(Collection autre) {
+    final fusion = state.fusionnee(autre);
+    if (fusion != state) _ecrire(fusion);
+  }
+
   /// Prototype uniquement : rend les boosters du jour.
   void rechargerBoosters() {
     _ecrire(state.copyWith(jourBoosters: _jour, boostersOuverts: 0));

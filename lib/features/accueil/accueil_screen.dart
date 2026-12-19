@@ -4,6 +4,7 @@ import 'package:jeu_de_cartes/data/donnees_providers.dart';
 import 'package:jeu_de_cartes/data/modeles/carte.dart';
 import 'package:jeu_de_cartes/data/modeles/collection.dart';
 import 'package:jeu_de_cartes/features/collection/collection_notifier.dart';
+import 'package:jeu_de_cartes/features/compte/compte_notifier.dart';
 import 'package:jeu_de_cartes/l10n/l10n.dart';
 import 'package:jeu_de_cartes/routing/routes.dart';
 import 'package:jeu_de_cartes/theme/app_theme.dart';
@@ -117,6 +118,18 @@ class _Contenu extends ConsumerWidget {
               icone: Icons.restaurant,
               fond: Couleurs.bleu,
               onPressed: () => context.push(Routes.repas),
+            ),
+            const SizedBox(height: 18),
+            BoutonFanzine(
+              libelle: switch (ref.watch(compteProvider).profil) {
+                final profil? => l10n.accueilCompteConnecte(profil.pseudo),
+                null => l10n.accueilCompte,
+              },
+              icone: Icons.person,
+              compact: true,
+              fond: Couleurs.blanc,
+              majuscules: false,
+              onPressed: () => context.push(Routes.compte),
             ),
             const SizedBox(height: 32),
             _Titre(texte: l10n.accueilActuTitre, fond: Couleurs.rouge),
