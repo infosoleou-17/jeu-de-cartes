@@ -33,10 +33,12 @@ s, _ = rpc("ajouter_ami", b, p_code="ZZZZ-0000"); ok(s >= 400, "code ami inconnu
 s, r = rpc("ajouter_ami", b, p_code=pa["code_ami"].lower().replace("-", " ")); ok(s == 200 and r[0]["pseudo"] == "Testeur_A", "B ajoute A (code tapé en minuscules)")
 s, amis = rpc("mes_amis", a); ok(s == 200 and [x["pseudo"] for x in amis] == ["Testeur_B"], "A voit B dans ses amis")
 # Collection
-s, _ = appel("PATCH", f"/rest/v1/collections?profil=eq.{pa['id']}", {"donnees": {"exemplaires": {"secu-01": 2, "sante-03": 1}}}, a, {"Prefer": "return=minimal"})
-ok(s == 204, "A enregistre sa collection")
+s, _ = rpc("enregistrer_collection", a, p_donnees={"exemplaires": {"secu-01": 2, "sante-03": 1}})
+ok(s == 200, "A enregistre sa collection")
 s, col = appel("GET", f"/rest/v1/collections?profil=eq.{pa['id']}", jeton=b); ok(s == 200 and col == [], "B ne peut PAS lire la collection de A")
 s, _ = appel("PATCH", f"/rest/v1/collections?profil=eq.{pa['id']}", {"donnees": {}}, b, {"Prefer": "return=representation"})
+s3, _ = appel("PATCH", f"/rest/v1/collections?profil=eq.{pa['id']}", {"donnees": {}}, a, {"Prefer": "return=representation"})
+ok(s3 >= 400, "écriture directe interdite (même pour A) : tout passe par le serveur")
 s2, col = appel("GET", f"/rest/v1/collections?profil=eq.{pa['id']}", jeton=a); ok(col[0]["donnees"]["exemplaires"]["secu-01"] == 2, "B ne peut PAS modifier la collection de A")
 s, prof = appel("GET", "/rest/v1/profils?select=id,pseudo", jeton=b); ok(s == 200 and [p["pseudo"] for p in prof] == ["Testeur_B"], "B ne voit que son propre profil")
 s, prof = appel("GET", "/rest/v1/profils?select=sauvegarde_empreinte", jeton=a); ok(s >= 400, "l'empreinte du code de sauvegarde est illisible")
@@ -55,3 +57,50 @@ s, _ = rpc("retirer_ami", b, p_id=pa["id"]); s, amis = rpc("mes_amis", b); ok(am
 for j in (b, c):
     s, _ = rpc("supprimer_mon_compte", j); ok(s in (200, 204), "compte de test supprimé")
 s, x = rpc("mon_profil", c); ok(s >= 400 or x is None, "après suppression : plus aucun profil")
+
+# ------------------------------------------------------------ échanges
+print("--- échanges")
+x, y, z = joueur(), joueur(), joueur()
+px = rpc("creer_profil", x, p_pseudo="Echangeur_X")[1][0]
+py = rpc("creer_profil", y, p_pseudo="Echangeur_Y")[1][0]
+pz = rpc("creer_profil", z, p_pseudo="Intrus_Z")[1][0]
+rpc("ajouter_ami", y, p_code=px["code_ami"])
+rpc("enregistrer_collection", x, p_donnees={"exemplaires": {"secu-01": 2, "sante-01": 1}})
+rpc("enregistrer_collection", y, p_donnees={"exemplaires": {"travail-02": 3, "secu-01": 1}})
+s, d = rpc("enregistrer_collection", x, p_donnees={"exemplaires": {"secu-01": 1}, "echanges": {"faux": {"donnee": "x", "recue": "travail-02"}}})
+ok(d["exemplaires"]["secu-01"] == 2 and d["echanges"] == {}, "écrire moins de cartes ou un faux échange ne change rien")
+s, dbl = rpc("doubles_de", x, p_ami=py["id"]); ok([r["carte"] for r in dbl] == ["travail-02"], "X voit les doubles de son ami Y")
+s, _ = rpc("doubles_de", z, p_ami=py["id"]); ok(s >= 400, "Z (pas ami) ne voit pas les doubles de Y")
+s, _ = rpc("proposer_echange", z, p_ami=py["id"], p_donnee="secu-01", p_demandee="travail-02"); ok(s >= 400, "Z ne peut pas proposer d'échange à Y")
+s, _ = rpc("proposer_echange", x, p_ami=py["id"], p_donnee="sante-01", p_demandee="travail-02"); ok(s >= 400, "X ne peut pas donner une carte unique")
+s, _ = rpc("proposer_echange", x, p_ami=py["id"], p_donnee="secu-01", p_demandee="secu-01"); ok(s >= 400, "même carte des deux côtés refusée")
+s, id1 = rpc("proposer_echange", x, p_ami=py["id"], p_donnee="secu-01", p_demandee="travail-02"); ok(s == 200, "X propose secu-01 contre travail-02")
+s, _ = rpc("proposer_echange", x, p_ami=py["id"], p_donnee="secu-01", p_demandee="travail-02"); ok(s >= 400, "le même double ne peut pas être promis deux fois")
+s, liste = rpc("mes_echanges", y); ok(len(liste) == 1 and liste[0]["recu"] and liste[0]["pseudo"] == "Echangeur_X", "Y voit la proposition reçue de X")
+s, _ = appel("GET", "/rest/v1/echanges", jeton=z); ok(s >= 400 or _ == [], "Z ne voit aucun échange")
+s, r = rpc("repondre_echange", x, p_id=id1, p_accepter=True); ok(s >= 400, "X ne peut pas accepter sa propre proposition")
+s, r = rpc("repondre_echange", y, p_id=id1, p_accepter=True); ok(r == "accepte", "Y accepte")
+col = lambda j: appel("GET", "/rest/v1/collections?select=donnees", jeton=j)[1][0]["donnees"]
+def nombre(d, c):
+    n = d.get("exemplaires", {}).get(c, 0)
+    for e in d.get("echanges", {}).values():
+        n += (e["recue"] == c) - (e["donnee"] == c)
+    return n
+cx, cy = col(x), col(y)
+ok((nombre(cx, "secu-01"), nombre(cx, "travail-02")) == (1, 1), "X : 1 secu-01, 1 travail-02")
+ok((nombre(cy, "secu-01"), nombre(cy, "travail-02")) == (2, 2), "Y : 2 secu-01, 2 travail-02")
+s, r = rpc("repondre_echange", y, p_id=id1, p_accepter=True); ok(r == "accepte", "accepter deux fois ne fait rien de plus")
+ok(nombre(col(y), "travail-02") == 2, "… aucune carte dupliquée")
+s, d = rpc("enregistrer_collection", x, p_donnees={"exemplaires": {"secu-01": 2}})
+ok(nombre(d, "secu-01") == 1, "un téléphone en retard ne fait pas revenir la carte donnée")
+s, id2 = rpc("proposer_echange", y, p_ami=px["id"], p_donnee="travail-02", p_demandee="secu-01"); ok(s >= 400, "X n'a plus de double de secu-01 : proposition refusée")
+s, id3 = rpc("proposer_echange", y, p_ami=px["id"], p_donnee="secu-01", p_demandee="travail-02"); ok(s >= 400, "X n'a pas de double de travail-02 : refusé")
+rpc("enregistrer_collection", x, p_donnees={"exemplaires": {"sante-01": 3}})
+s, id4 = rpc("proposer_echange", y, p_ami=px["id"], p_donnee="secu-01", p_demandee="sante-01"); ok(s == 200, "Y propose à X")
+s, _ = rpc("annuler_echange", y, p_id=id4); s, liste = rpc("mes_echanges", x)
+ok([e["statut"] for e in liste if e["id"] == id4] == ["annule"], "Y annule sa proposition")
+s, id5 = rpc("proposer_echange", y, p_ami=px["id"], p_donnee="secu-01", p_demandee="sante-01")
+s, r = rpc("repondre_echange", x, p_id=id5, p_accepter=False); ok(r == "refuse" and nombre(col(x), "sante-01") == 3, "X refuse : rien ne bouge")
+s, amis = rpc("mes_amis", y); ok(amis[0]["cartes"] == 3, "le nombre de cartes des amis compte les échanges")
+for j in (x, y, z): rpc("supprimer_mon_compte", j)
+print("comptes de test supprimés")

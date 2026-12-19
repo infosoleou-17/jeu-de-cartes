@@ -27,7 +27,10 @@ final class CompteSupabase implements CompteService {
       throw CompteException(switch (e.code) {
         '23514' => ErreurCompte.pseudoInvalide,
         'P0002' => ErreurCompte.codeInconnu,
+        '22023' when e.message.contains('double') => ErreurCompte.pasUnDouble,
         '22023' => ErreurCompte.propreCode,
+        '54000' => ErreurCompte.tropDePropositions,
+        '42501' => ErreurCompte.codeInconnu,
         '23505' => ErreurCompte.dejaCree,
         _ => ErreurCompte.inconnue,
       });
@@ -111,24 +114,68 @@ final class CompteSupabase implements CompteService {
   });
 
   @override
-  Future<Collection?> lireCollection() => _appel(() async {
-    final lignes = await _client.from('collections').select('donnees');
-    if (lignes.isEmpty) return null;
-    return Collection.depuisJson(
-      lignes.first['donnees'] as Map<String, dynamic>,
+  Future<Collection?> enregistrerCollection(Collection collection) =>
+      _appel(() async {
+        if (_client.auth.currentSession == null) return null;
+        final fusion = await _client.rpc<Object?>(
+          'enregistrer_collection',
+          params: {'p_donnees': collection.versJson()},
+        );
+        return fusion == null
+            ? null
+            : Collection.depuisJson(fusion as Map<String, dynamic>);
+      });
+
+  @override
+  Future<Map<String, int>> doublesDe(String amiId) => _appel(() async {
+    final reponse = await _client.rpc<Object?>(
+      'doubles_de',
+      params: {'p_ami': amiId},
+    );
+    return {
+      for (final ligne in reponse! as List<dynamic>)
+        (ligne as Map<String, dynamic>)['carte'] as String:
+            ligne['nombre'] as int,
+    };
+  });
+
+  @override
+  Future<void> proposerEchange({
+    required String amiId,
+    required String carteDonnee,
+    required String carteDemandee,
+  }) => _appel(() async {
+    await _client.rpc<Object?>(
+      'proposer_echange',
+      params: {
+        'p_ami': amiId,
+        'p_donnee': carteDonnee,
+        'p_demandee': carteDemandee,
+      },
     );
   });
 
   @override
-  Future<void> ecrireCollection(Collection collection) => _appel(() async {
-    final profil = await profilActuel();
-    if (profil == null) return;
-    await _client
-        .from('collections')
-        .update({
-          'donnees': collection.versJson(),
-          'maj': DateTime.now().toUtc().toIso8601String(),
-        })
-        .eq('profil', profil.id);
+  Future<StatutEchange> repondreEchange(String id, {required bool accepter}) =>
+      _appel(() async {
+        final statut = await _client.rpc<Object?>(
+          'repondre_echange',
+          params: {'p_id': id, 'p_accepter': accepter},
+        );
+        return StatutEchange.depuisJson(statut! as String);
+      });
+
+  @override
+  Future<void> annulerEchange(String id) => _appel(() async {
+    await _client.rpc<Object?>('annuler_echange', params: {'p_id': id});
+  });
+
+  @override
+  Future<List<Echange>> echanges() => _appel(() async {
+    final reponse = await _client.rpc<Object?>('mes_echanges');
+    return [
+      for (final ligne in reponse! as List<dynamic>)
+        Echange.depuisJson(ligne as Map<String, dynamic>),
+    ];
   });
 }

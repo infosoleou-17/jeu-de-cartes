@@ -15,7 +15,38 @@ class FauxServeur {
   final Map<String, Collection> collections = {};
   final Map<String, String> codesSauvegarde = {};
   final Set<(String, String)> amities = {};
+  final Map<
+    String,
+    ({
+      String de,
+      String a,
+      String donnee,
+      String demandee,
+      StatutEchange statut,
+    })
+  >
+  echanges = {};
   var _suivant = 0;
+
+  /// Fusion côté serveur, comme `enregistrer_collection`.
+  Collection fusionner(String profil, Collection envoyee) {
+    final actuelle = collections[profil] ?? const Collection();
+    final fusion = envoyee.copyWith(
+      exemplaires: {
+        for (final id in {
+          ...actuelle.exemplaires.keys,
+          ...envoyee.exemplaires.keys,
+        })
+          id: [
+            actuelle.exemplaires[id] ?? 0,
+            envoyee.exemplaires[id] ?? 0,
+          ].reduce((a, b) => a > b ? a : b),
+      },
+      // Les échanges ne viennent que du serveur.
+      echanges: actuelle.echanges,
+    );
+    return collections[profil] = fusion;
+  }
 
   Profil nouveau(String pseudo) {
     _suivant++;
@@ -113,13 +144,90 @@ class FauxCompte implements CompteService {
   }
 
   @override
-  Future<Collection?> lireCollection() async => serveur.collections[moi];
+  Future<Collection?> enregistrerCollection(Collection collection) async {
+    _verifier();
+    if (moi == null) return null;
+    return serveur.fusionner(moi!, collection);
+  }
 
   @override
-  Future<void> ecrireCollection(Collection collection) async {
+  Future<Map<String, int>> doublesDe(String amiId) async =>
+      serveur.collections[amiId]!.doubles;
+
+  @override
+  Future<void> proposerEchange({
+    required String amiId,
+    required String carteDonnee,
+    required String carteDemandee,
+  }) async {
     _verifier();
-    if (moi != null) serveur.collections[moi!] = collection;
+    if (serveur.collections[moi]!.nombre(carteDonnee) < 2 ||
+        serveur.collections[amiId]!.nombre(carteDemandee) < 2) {
+      throw const CompteException(ErreurCompte.pasUnDouble);
+    }
+    serveur.echanges['e${serveur.echanges.length + 1}'] = (
+      de: moi!,
+      a: amiId,
+      donnee: carteDonnee,
+      demandee: carteDemandee,
+      statut: StatutEchange.enAttente,
+    );
   }
+
+  @override
+  Future<StatutEchange> repondreEchange(
+    String id, {
+    required bool accepter,
+  }) async {
+    final e = serveur.echanges[id]!;
+    var statut = accepter ? StatutEchange.accepte : StatutEchange.refuse;
+    if (accepter) {
+      final cp = serveur.collections[e.de]!;
+      final cd = serveur.collections[e.a]!;
+      if (cp.nombre(e.donnee) < 2 || cd.nombre(e.demandee) < 2) {
+        statut = StatutEchange.impossible;
+      } else {
+        serveur.collections[e.de] = cp.copyWith(
+          echanges: {
+            ...cp.echanges,
+            id: EchangeFait(donnee: e.donnee, recue: e.demandee),
+          },
+        );
+        serveur.collections[e.a] = cd.copyWith(
+          echanges: {
+            ...cd.echanges,
+            id: EchangeFait(donnee: e.demandee, recue: e.donnee),
+          },
+        );
+      }
+    }
+    serveur.echanges[id] = (
+      de: e.de,
+      a: e.a,
+      donnee: e.donnee,
+      demandee: e.demandee,
+      statut: statut,
+    );
+    return statut;
+  }
+
+  @override
+  Future<void> annulerEchange(String id) async {}
+
+  @override
+  Future<List<Echange>> echanges() async => [
+    for (final MapEntry(:key, :value) in serveur.echanges.entries)
+      if (value.de == moi || value.a == moi)
+        Echange(
+          id: key,
+          recu: value.a == moi,
+          amiId: value.a == moi ? value.de : value.a,
+          pseudo: serveur.profils[value.a == moi ? value.de : value.a]!.pseudo,
+          carteDonnee: value.donnee,
+          carteDemandee: value.demandee,
+          statut: value.statut,
+        ),
+  ];
 }
 
 void main() {
@@ -153,6 +261,43 @@ void main() {
       });
       // Fusionner ne retire jamais rien, dans un sens comme dans l'autre.
       expect(ailleurs.fusionnee(ici).exemplaires, fusion.exemplaires);
+    });
+  });
+
+  group("registre d'échanges", () {
+    test('le nombre réel compte les cartes données et reçues', () {
+      const c = Collection(
+        exemplaires: {'a': 3, 'b': 1},
+        echanges: {
+          'e1': EchangeFait(donnee: 'a', recue: 'z'),
+          'e2': EchangeFait(donnee: 'a', recue: 'b'),
+        },
+      );
+      expect(c.nombre('a'), 1);
+      expect(c.nombre('b'), 2);
+      expect(c.nombre('z'), 1);
+      expect(c.cartes, {'a': 1, 'b': 2, 'z': 1});
+      expect(c.doubles, {'b': 2});
+    });
+
+    test('deux téléphones : aucune carte perdue ni dupliquée', () {
+      // Le téléphone 1 a fait un échange ; le téléphone 2 est en retard.
+      const tel1 = Collection(
+        exemplaires: {'a': 2},
+        echanges: {'e1': EchangeFait(donnee: 'a', recue: 'b')},
+      );
+      const tel2 = Collection(exemplaires: {'a': 2, 'c': 1});
+      for (final fusion in [tel1.fusionnee(tel2), tel2.fusionnee(tel1)]) {
+        expect(fusion.cartes, {'a': 1, 'b': 1, 'c': 1});
+      }
+    });
+
+    test('ancien format sans échanges : lu sans erreur', () {
+      final c = Collection.depuisJson(const {
+        'exemplaires': {'a': 2},
+      });
+      expect(c.nombre('a'), 2);
+      expect(Collection.depuisJson(c.versJson()), c);
     });
   });
 
@@ -279,6 +424,57 @@ void main() {
       expect(c.read(compteProvider).occupe, isFalse);
       c.read(collectionProvider.notifier).ajouter(catalogue.cartes.first);
       expect(c.read(collectionProvider).exemplaires, hasLength(1));
+    });
+
+    test('échange de doubles entre deux amis, de bout en bout', () async {
+      final zoe = await appareil(FauxCompte(serveur));
+      final max = await appareil(FauxCompte(serveur));
+      final a = catalogue.cartes[0];
+      final b = catalogue.cartes[1];
+      zoe.read(collectionProvider.notifier)
+        ..ajouter(a)
+        ..ajouter(a);
+      max.read(collectionProvider.notifier)
+        ..ajouter(b)
+        ..ajouter(b);
+      await zoe.read(compteProvider.notifier).creer('Zoe');
+      await max.read(compteProvider.notifier).creer('Max');
+      final nMax = max.read(compteProvider.notifier);
+      await nMax.ajouterAmi(zoe.read(compteProvider).profil!.codeAmi);
+      final idZoe = zoe.read(compteProvider).profil!.id;
+
+      // Max propose son double de b contre le double de a de Zoé.
+      expect(await nMax.doublesDe(idZoe), {a.id: 2});
+      expect(
+        await nMax.proposerEchange(
+          amiId: idZoe,
+          carteDonnee: a.id,
+          carteDemandee: b.id,
+        ),
+        ErreurCompte.pasUnDouble,
+      );
+      expect(
+        await nMax.proposerEchange(
+          amiId: idZoe,
+          carteDonnee: b.id,
+          carteDemandee: a.id,
+        ),
+        isNull,
+      );
+
+      // Zoé voit la proposition et l'accepte.
+      final nZoe = zoe.read(compteProvider.notifier);
+      await nZoe.rafraichir();
+      final recue = zoe.read(compteProvider).echanges.single;
+      expect(recue.recu && recue.enAttente, isTrue);
+      expect(zoe.read(compteProvider).aRepondre, 1);
+      expect(await nZoe.repondreEchange(recue.id, accepter: true), isNull);
+      expect(zoe.read(collectionProvider).cartes, {a.id: 1, b.id: 1});
+      expect(zoe.read(compteProvider).aRepondre, 0);
+
+      // Max reçoit sa carte en actualisant.
+      await nMax.rafraichir();
+      expect(max.read(collectionProvider).cartes, {a.id: 1, b.id: 1});
     });
 
     test(

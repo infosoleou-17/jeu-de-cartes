@@ -121,13 +121,19 @@ class _Contenu extends ConsumerWidget {
             ),
             const SizedBox(height: 18),
             BoutonFanzine(
-              libelle: switch (ref.watch(compteProvider).profil) {
-                final profil? => l10n.accueilCompteConnecte(profil.pseudo),
-                null => l10n.accueilCompte,
+              libelle: switch (ref.watch(compteProvider)) {
+                EtatCompte(:final aRepondre) when aRepondre > 0 =>
+                  l10n.accueilCompteEchanges(aRepondre),
+                EtatCompte(:final profil?) => l10n.accueilCompteConnecte(
+                  profil.pseudo,
+                ),
+                _ => l10n.accueilCompte,
               },
               icone: Icons.person,
               compact: true,
-              fond: Couleurs.blanc,
+              fond: ref.watch(compteProvider).aRepondre > 0
+                  ? Couleurs.jaune
+                  : Couleurs.blanc,
               majuscules: false,
               onPressed: () => context.push(Routes.compte),
             ),

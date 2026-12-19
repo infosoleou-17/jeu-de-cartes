@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:jeu_de_cartes/data/donnees_providers.dart';
 import 'package:jeu_de_cartes/data/en_ligne/compte_service.dart';
 import 'package:jeu_de_cartes/features/compte/compte_notifier.dart';
 import 'package:jeu_de_cartes/l10n/l10n.dart';
@@ -19,6 +20,8 @@ String texteErreur(AppLocalizations l10n, ErreurCompte erreur) =>
       ErreurCompte.codeInconnu => l10n.erreurCodeInconnu,
       ErreurCompte.propreCode => l10n.erreurPropreCode,
       ErreurCompte.dejaCree => l10n.erreurDejaCree,
+      ErreurCompte.pasUnDouble => l10n.erreurPasUnDouble,
+      ErreurCompte.tropDePropositions => l10n.erreurTropDePropositions,
       ErreurCompte.inconnue => l10n.erreurInconnue,
     };
 
@@ -44,6 +47,16 @@ class CompteScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.compteTitre.toUpperCase()),
+        actions: [
+          if (etat.connecte)
+            IconButton(
+              tooltip: l10n.compteRafraichir,
+              icon: const Icon(Icons.refresh, size: 30),
+              onPressed: etat.occupe
+                  ? null
+                  : () => ref.read(compteProvider.notifier).rafraichir(),
+            ),
+        ],
         leading: IconButton(
           tooltip: l10n.retourAccueil,
           icon: const Icon(Icons.arrow_back, size: 30),
@@ -371,6 +384,13 @@ class _ConnecteState extends ConsumerState<_Connecte> {
         const SizedBox(height: 30),
 
         // Amis
+        if (etat.echanges.isNotEmpty) ...[
+          _Titre(l10n.echangesTitre),
+          const SizedBox(height: 10),
+          for (final e in etat.echanges)
+            _LigneEchange(echange: e, actif: actif),
+          const SizedBox(height: 26),
+        ],
         _Titre(l10n.compteAmis),
         const SizedBox(height: 10),
         if (etat.amis.isEmpty)
@@ -401,6 +421,13 @@ class _ConnecteState extends ConsumerState<_Connecte> {
                           ),
                         ],
                       ),
+                    ),
+                    IconButton(
+                      tooltip: l10n.compteEchangerAvec(ami.pseudo),
+                      icon: const Icon(Icons.swap_horiz, size: 28),
+                      onPressed: actif
+                          ? () => context.push(Routes.echange(ami.id))
+                          : null,
                     ),
                     IconButton(
                       tooltip: l10n.compteRetirerAmi(ami.pseudo),
@@ -497,6 +524,125 @@ class _ConnecteState extends ConsumerState<_Connecte> {
           onPressed: actif ? _supprimer : null,
         ),
       ],
+    );
+  }
+}
+
+/// Un échange dans la liste : à accepter, en attente, ou terminé.
+class _LigneEchange extends ConsumerWidget {
+  const _LigneEchange({required this.echange, required this.actif});
+
+  final Echange echange;
+  final bool actif;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final catalogue = ref.watch(catalogueProvider).value;
+    String nom(String id) => catalogue?.carte(id)?.nom ?? id;
+    final e = echange;
+    final notifier = ref.read(compteProvider.notifier);
+    final texte = e.recu
+        ? l10n.echangeRecu(e.pseudo, nom(e.carteDonnee), nom(e.carteDemandee))
+        : l10n.echangeEnvoye(
+            e.pseudo,
+            nom(e.carteDonnee),
+            nom(e.carteDemandee),
+          );
+    final statut = switch (e.statut) {
+      StatutEchange.enAttente => null,
+      StatutEchange.accepte => l10n.echangeStatutAccepte,
+      StatutEchange.refuse => l10n.echangeStatutRefuse,
+      StatutEchange.annule => l10n.echangeStatutAnnule,
+      StatutEchange.impossible => l10n.echangeStatutImpossible,
+    };
+
+    Future<void> repondre({required bool accepter}) async {
+      final erreur = await notifier.repondreEchange(e.id, accepter: accepter);
+      if (!context.mounted) return;
+      final accepte = ref
+          .read(compteProvider)
+          .echanges
+          .any((x) => x.id == e.id && x.statut == StatutEchange.accepte);
+      _signaler(context, erreur, succes: accepte ? l10n.echangeAccepte : null);
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Opacity(
+        opacity: e.enAttente ? 1 : 0.6,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+          decoration: Fanzine.boite(
+            fond: e.enAttente && e.recu ? Couleurs.jaune : Couleurs.blanc,
+            ombre: e.enAttente ? 4 : 0,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(texte, style: const TextStyle(fontWeight: FontWeight.w700)),
+              if (statut != null) ...[
+                const SizedBox(height: 4),
+                Text(
+                  statut,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+              ],
+              if (e.enAttente && e.recu) ...[
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: BoutonFanzine(
+                        libelle: l10n.echangeAccepter,
+                        compact: true,
+                        fond: Couleurs.blanc,
+                        onPressed: actif
+                            ? () => repondre(accepter: true)
+                            : null,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: BoutonFanzine(
+                        libelle: l10n.echangeRefuser,
+                        compact: true,
+                        fond: Couleurs.rose,
+                        onPressed: actif
+                            ? () => repondre(accepter: false)
+                            : null,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+              if (e.enAttente && !e.recu)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton(
+                    style: TextButton.styleFrom(
+                      foregroundColor: Couleurs.encre,
+                      minimumSize: const Size(
+                        Fanzine.cibleMin,
+                        Fanzine.cibleMin,
+                      ),
+                    ),
+                    onPressed: actif
+                        ? () => notifier.annulerEchange(e.id)
+                        : null,
+                    child: Text(
+                      l10n.echangeAnnuler,
+                      style: const TextStyle(
+                        decoration: TextDecoration.underline,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
