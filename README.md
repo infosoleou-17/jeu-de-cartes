@@ -112,6 +112,25 @@ Le compte est facultatif : sans lui, tout le jeu marche hors ligne.
 - **Données gardées** : le pseudo, la collection et la liste d'amis, sur un
   serveur en Europe. « Supprimer mon compte » efface tout.
 
+- **Duels** : on défie un ami depuis « Mon compte » (bouton éclair). Chacun
+  joue son tour quand il veut ; l'accueil prévient quand c'est à soi.
+
+### Comment marchent les duels
+
+Le serveur ne garde qu'une graine (le hasard de la partie), les deux decks et
+la liste des actions jouées (`supabase/migrations/20261219160000_duels.sql`).
+Chaque téléphone rejoue ces actions avec le moteur du combat pour reconstruire
+la partie (`lib/features/duel/rejeu_duel.dart`) ; un test vérifie sur des
+dizaines de parties que les deux joueurs voient exactement la même chose. Le
+serveur vérifie qui a le droit de jouer et à quel moment. Aucune récompense
+n'est attachée à un duel : tricher ne rapporterait rien.
+
+Si une carte corrigée à distance change ses PV ou ses attaques, une partie en
+cours entre deux applis de versions différentes peut ne plus se rejouer : un
+message demande alors de mettre l'appli à jour. Mieux vaut donc réserver les
+corrections à distance aux textes, et changer les chiffres avec une nouvelle
+version de l'appli.
+
 La base est décrite dans `supabase/migrations/`. Chaque joueur ne peut lire et
 modifier que ses propres données : les règles de sécurité de la base le
 garantissent, et `supabase/tests_scenario.py` le vérifie sur le vrai serveur

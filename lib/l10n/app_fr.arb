@@ -425,11 +425,14 @@
   },
   "combatRegleActu": "Une carte Actu impose sa règle à toute la partie. Une carte avec un combo frappe deux fois plus fort quand sa partenaire est dans ton camp.",
   "combatRegleQuestion": "Parfois, une question rapide apparaît : bonne réponse = coup critique, dégâts ×2 !",
-  "combatRegleVictoire": "Mets {n} cartes de l'ordi KO pour gagner. Garde le doigt sur une carte pour la lire en entier.",
+  "combatRegleVictoire": "Mets {n} cartes de {adv} KO pour gagner. Garde le doigt sur une carte pour la lire en entier.",
   "@combatRegleVictoire": {
     "placeholders": {
       "n": {
         "type": "int"
+      },
+      "adv": {
+        "type": "String"
       }
     }
   },
@@ -497,10 +500,10 @@
   "combatMainVide": "Plus de carte en main.",
   "combatCampVide": "Aucune carte en jeu",
   "combatFinTour": "Fin du tour",
-  "combatTourOrdi": "L'ordi joue…",
+  "combatTourOrdi": "{adv} joue…",
   "combatAide": "Pose une carte, puis touche-la pour attaquer.",
   "combatChoisisAttaque": "Choisis une attaque :",
-  "combatChoisisCible": "Touche la carte de l'ordi à attaquer.",
+  "combatChoisisCible": "Touche la carte de {adv} à attaquer.",
   "combatAnnuler": "Annuler",
   "combatDejaAttaque": "A déjà attaqué",
   "combatAttaqueInfo": "{cout} € · {degats} dégâts",
@@ -583,19 +586,25 @@
   "combatCritiqueNon": "Mauvaise réponse : attaque normale.",
   "combatVictoire": "Victoire !",
   "combatDefaite": "Défaite…",
-  "combatVictoireTexte": "Tu as mis {n} cartes de l'ordi KO. Bien joué !",
+  "combatVictoireTexte": "Tu as mis {n} cartes de {adv} KO. Bien joué !",
   "@combatVictoireTexte": {
     "placeholders": {
       "n": {
         "type": "int"
+      },
+      "adv": {
+        "type": "String"
       }
     }
   },
-  "combatDefaiteTexte": "L'ordi a mis {n} de tes cartes KO. Prends ta revanche !",
+  "combatDefaiteTexte": "{adv} a mis {n} de tes cartes KO. Prends ta revanche !",
   "@combatDefaiteTexte": {
     "placeholders": {
       "n": {
         "type": "int"
+      },
+      "adv": {
+        "type": "String"
       }
     }
   },
@@ -647,13 +656,16 @@
   "combatBloqueBulle": "BLOQUÉ !",
   "combatKoBulle": "KO !",
   "combatHopBulle": "HOP !",
-  "evPose": "{camp, select, joueur{Tu poses} other{L'ordi pose}} « {carte} ».",
+  "evPose": "{camp, select, joueur{Tu poses} other{{adv} pose}} « {carte} ».",
   "@evPose": {
     "placeholders": {
       "camp": {
         "type": "String"
       },
       "carte": {
+        "type": "String"
+      },
+      "adv": {
         "type": "String"
       }
     }
@@ -736,29 +748,38 @@
       }
     }
   },
-  "evBouclier": "{camp, select, joueur{Ton camp est protégé} other{Le camp de l'ordi est protégé}} : la prochaine attaque adverse sera bloquée.",
+  "evBouclier": "{camp, select, joueur{Ton camp est protégé} other{Le camp de {adv} est protégé}} : la prochaine attaque adverse sera bloquée.",
   "@evBouclier": {
     "placeholders": {
       "camp": {
         "type": "String"
-      }
-    }
-  },
-  "evEtourdi": "{camp, select, joueur{La prochaine attaque de l'ordi} other{Ta prochaine attaque}} a 1 chance sur 2 de rater.",
-  "@evEtourdi": {
-    "placeholders": {
-      "camp": {
+      },
+      "adv": {
         "type": "String"
       }
     }
   },
-  "evBudget": "Prochain tour : {toi} € pour toi, {ordi} € pour l'ordi.",
+  "evEtourdi": "{camp, select, joueur{La prochaine attaque de {adv}} other{Ta prochaine attaque}} a 1 chance sur 2 de rater.",
+  "@evEtourdi": {
+    "placeholders": {
+      "camp": {
+        "type": "String"
+      },
+      "adv": {
+        "type": "String"
+      }
+    }
+  },
+  "evBudget": "Prochain tour : {toi} € pour toi, {ordi} € pour {adv}.",
   "@evBudget": {
     "placeholders": {
       "toi": {
         "type": "String"
       },
       "ordi": {
+        "type": "String"
+      },
+      "adv": {
         "type": "String"
       }
     }
@@ -780,7 +801,7 @@
     }
   },
   "evActuAnnulee": "La règle Actu est annulée.",
-  "evNouveauTour": "{camp, select, joueur{À toi ! Budget : {budget} €.} other{Tour de l'ordi.}}",
+  "evNouveauTour": "{camp, select, joueur{À toi ! Budget : {budget} €.} other{Tour de {adv}.}}",
   "@evNouveauTour": {
     "placeholders": {
       "camp": {
@@ -788,6 +809,9 @@
       },
       "budget": {
         "type": "int"
+      },
+      "adv": {
+        "type": "String"
       }
     }
   },
@@ -888,7 +912,7 @@
   "mentionsVieDuree": "Elles sont gardées tant que ton compte existe. « Supprimer mon compte » les efface toutes immédiatement.",
   "mentionsVieDroits": "Tu peux à tout moment consulter, corriger ou supprimer tes données (écran « Mon compte »), ou nous écrire à l'adresse de contact. Tu peux aussi porter plainte auprès de l'Autorité de protection des données (autoriteprotectiondonnees.be).",
   "mentionsLogiciels": "Licences des logiciels utilisés",
-  "accueilCompteEchanges": "Mon compte · {n, plural, =1{1 échange à voir} other{{n} échanges à voir}}",
+  "accueilCompteEchanges": "Mon compte · {n, plural, =1{1 nouveauté à voir} other{{n} nouveautés à voir}}",
   "@accueilCompteEchanges": {
     "placeholders": {
       "n": {
@@ -994,5 +1018,145 @@
   },
   "echangeAmiIntrouvable": "Cet ami n'est plus dans ta liste.",
   "erreurPasUnDouble": "Cette carte n'est plus en double (ou elle est déjà promise dans un autre échange).",
-  "erreurTropDePropositions": "Tu as déjà 5 propositions en attente. Attends des réponses avant d'en faire d'autres."
+  "erreurTropDePropositions": "Tu as déjà 5 propositions en attente. Attends des réponses avant d'en faire d'autres.",
+  "combatLOrdi": "l'ordi",
+  "@combatTourOrdi": {
+    "placeholders": {
+      "adv": {
+        "type": "String"
+      }
+    }
+  },
+  "@combatChoisisCible": {
+    "placeholders": {
+      "adv": {
+        "type": "String"
+      }
+    }
+  },
+  "erreurTropDeDuels": "Trop de duels en cours : 3 au plus avec un même ami, 10 en tout. Termine-en un d'abord !",
+  "erreurPasTonTour": "La partie a changé entre-temps : elle vient d'être rechargée.",
+  "erreurDuelIntrouvable": "Ce duel est terminé ou a été annulé.",
+  "compteDefier": "Défier {pseudo}",
+  "@compteDefier": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "duelsTitre": "Duels",
+  "duelsAide": "Touche l'éclair à côté d'un ami pour le défier au Cliché Battle. Chacun joue son tour quand il veut.",
+  "duelDefiRecu": "{pseudo} te défie au Cliché Battle !",
+  "@duelDefiRecu": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "duelDefiEnvoye": "Défi envoyé à {pseudo}. En attente de sa réponse.",
+  "@duelDefiEnvoye": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "duelTonTour": "À toi de jouer contre {pseudo} !",
+  "@duelTonTour": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "duelSonTour": "Tour de {pseudo}.",
+  "@duelSonTour": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "duelGagne": "Gagné contre {pseudo} !",
+  "@duelGagne": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "duelPerdu": "Perdu contre {pseudo}.",
+  "@duelPerdu": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "duelAbandonFin": "{gagne, select, oui{{pseudo} a abandonné : tu gagnes !} other{Tu as abandonné contre {pseudo}.}}",
+  "@duelAbandonFin": {
+    "placeholders": {
+      "gagne": {
+        "type": "String"
+      },
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "duelRefuseLigne": "{pseudo} a refusé le duel.",
+  "@duelRefuseLigne": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "duelAnnuleLigne": "Duel contre {pseudo} annulé.",
+  "@duelAnnuleLigne": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "duelAccepter": "Accepter",
+  "duelRefuser": "Refuser",
+  "duelAnnuler": "Annuler le défi",
+  "duelJouer": "Jouer",
+  "duelVoir": "Voir",
+  "duelDefiEnvoyeOk": "Défi envoyé ! Tu seras prévenu quand ce sera à toi.",
+  "duelTitre": "Duel contre {pseudo}",
+  "@duelTitre": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "duelAttenteAccord": "{pseudo} n'a pas encore accepté ton défi. Reviens plus tard : l'accueil te préviendra.",
+  "@duelAttenteAccord": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "duelFerme": "Ce duel n'est plus ouvert.",
+  "duelEnvoi": "Envoi…",
+  "duelRenvoyer": "Réessayer l'envoi",
+  "duelAbandonner": "Abandonner",
+  "duelAbandonnerQuestion": "Abandonner ce duel ? {pseudo} gagnera la partie.",
+  "@duelAbandonnerQuestion": {
+    "placeholders": {
+      "pseudo": {
+        "type": "String"
+      }
+    }
+  },
+  "duelContinuer": "Continuer",
+  "duelDesynchro": "Cette partie ne peut plus être affichée : vos deux applis n'ont pas la même version des cartes. Mettez-les à jour puis rouvrez le duel.",
+  "duelRetour": "Retour à mon compte"
 }

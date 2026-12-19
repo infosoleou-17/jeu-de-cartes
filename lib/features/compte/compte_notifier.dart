@@ -2,9 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:jeu_de_cartes/data/donnees_providers.dart';
 import 'package:jeu_de_cartes/data/en_ligne/compte_service.dart';
+import 'package:jeu_de_cartes/data/en_ligne/duel_service.dart';
 import 'package:jeu_de_cartes/data/modeles/collection.dart';
+import 'package:jeu_de_cartes/features/booster/booster_notifier.dart';
 import 'package:jeu_de_cartes/features/collection/collection_notifier.dart';
+import 'package:jeu_de_cartes/features/combat/moteur/deck.dart';
 
 /// Pause entre un changement de collection et son envoi au serveur, pour
 /// regrouper plusieurs changements rapprochés. Zéro dans les tests.
@@ -21,6 +25,7 @@ final class EtatCompte {
     this.profil,
     this.amis = const [],
     this.echanges = const [],
+    this.duels = const [],
     this.codeSauvegarde,
   });
 
@@ -35,8 +40,13 @@ final class EtatCompte {
   /// Échanges en attente et derniers échanges terminés.
   final List<Echange> echanges;
 
-  /// Propositions reçues auxquelles le joueur doit répondre.
-  int get aRepondre => echanges.where((e) => e.recu && e.enAttente).length;
+  /// Duels ouverts et derniers duels terminés.
+  final List<ResumeDuel> duels;
+
+  /// Ce qui attend le joueur : échanges reçus, défis reçus, tours à jouer.
+  int get aRepondre =>
+      echanges.where((e) => e.recu && e.enAttente).length +
+      duels.where((d) => d.monTour).length;
 
   /// Code de sauvegarde tout juste créé, montré une seule fois.
   final String? codeSauvegarde;
@@ -50,6 +60,7 @@ final class EtatCompte {
     bool sansProfil = false,
     List<Ami>? amis,
     List<Echange>? echanges,
+    List<ResumeDuel>? duels,
     String? codeSauvegarde,
     bool sansCode = false,
   }) => EtatCompte(
@@ -58,6 +69,7 @@ final class EtatCompte {
     profil: sansProfil ? null : profil ?? this.profil,
     amis: amis ?? this.amis,
     echanges: echanges ?? this.echanges,
+    duels: duels ?? this.duels,
     codeSauvegarde: sansCode ? null : codeSauvegarde ?? this.codeSauvegarde,
   );
 }
@@ -71,6 +83,8 @@ class CompteNotifier extends Notifier<EtatCompte> {
   Timer? _envoi;
 
   CompteService get _service => ref.read(compteServiceProvider);
+
+  DuelService get _duels => ref.read(duelServiceProvider);
 
   @override
   EtatCompte build() {
@@ -94,6 +108,7 @@ class CompteNotifier extends Notifier<EtatCompte> {
       await _synchroniser();
       await _rafraichirAmis();
       await _rafraichirEchanges();
+      await _rafraichirDuels();
     } on CompteException {
       if (ref.mounted) state = state.copier(chargement: false);
     }
@@ -116,6 +131,22 @@ class CompteNotifier extends Notifier<EtatCompte> {
     if (ref.mounted) {
       state = state.copier(echanges: List.unmodifiable(echanges));
     }
+  }
+
+  Future<void> _rafraichirDuels() async {
+    final duels = await _duels.duels();
+    if (ref.mounted) state = state.copier(duels: List.unmodifiable(duels));
+  }
+
+  /// Deck de 20 cartes tiré de la collection, pour un duel.
+  Future<List<String>> _deck() async {
+    final catalogue = await ref.read(catalogueProvider.future);
+    final deck = deckDuJoueur(
+      catalogue,
+      ref.read(collectionProvider),
+      ref.read(aleaProvider),
+    );
+    return [for (final carte in deck.cartes) carte.id];
   }
 
   Future<void> _rafraichirAmis() async {
@@ -193,6 +224,35 @@ class CompteNotifier extends Notifier<EtatCompte> {
     await _synchroniser();
     await _rafraichirAmis();
     await _rafraichirEchanges();
+    await _rafraichirDuels();
+  });
+
+  /// Relit seulement la liste des duels (au retour d'un duel).
+  Future<void> rafraichirDuels() async {
+    if (!state.connecte) return;
+    try {
+      await _rafraichirDuels();
+    } on CompteException {
+      // Hors ligne : la liste se mettra à jour plus tard.
+    }
+  }
+
+  /// Défie un ami avec un deck tiré de la collection.
+  Future<ErreurCompte?> defier(String amiId) => _action(() async {
+    await _duels.defier(amiId, await _deck());
+    await _rafraichirDuels();
+  });
+
+  /// Accepte un défi reçu (avec un deck tiré de la collection).
+  Future<ErreurCompte?> accepterDuel(String id) => _action(() async {
+    await _duels.repondreDuel(id, await _deck());
+    await _rafraichirDuels();
+  });
+
+  /// Refuse un défi reçu, annule un défi envoyé ou abandonne une partie.
+  Future<ErreurCompte?> quitterDuel(String id) => _action(() async {
+    await _duels.quitterDuel(id);
+    await _rafraichirDuels();
   });
 
   /// Doubles d'un ami, pour lui proposer un échange.

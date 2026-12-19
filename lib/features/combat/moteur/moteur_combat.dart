@@ -17,10 +17,16 @@ final class MoteurCombat {
 
   // ---------------------------------------------------------------- départ
 
+  /// Nouvelle partie. [commence] joue en premier ; l'autre camp reçoit
+  /// [ReglesCombat.bonusSecondJoueur] euros à son premier tour.
+  ///
+  /// Le deck de [commence] est mélangé en premier : avec le même [alea], la
+  /// partie est identique quel que soit le côté d'où on la regarde.
   EtatCombat demarrer({
     required List<Carte> deckJoueur,
     required List<Carte> deckOrdi,
     required Random alea,
+    Camp commence = Camp.joueur,
   }) {
     Cote preparer(List<Carte> deck) {
       final pioche = [...deck]..shuffle(alea);
@@ -31,16 +37,18 @@ final class MoteurCombat {
       );
     }
 
-    final joueur = preparer(deckJoueur)
+    final decks = {Camp.joueur: deckJoueur, Camp.ordi: deckOrdi};
+    final premier = preparer(decks[commence]!)
         .copier(tours: 1, budget: ReglesCombat.budgetDuTour(1));
+    final second = preparer(decks[commence.adverse]!)
+        .copier(ajustementBudget: ReglesCombat.bonusSecondJoueur);
     return EtatCombat(
-      joueur: joueur,
-      ordi: preparer(deckOrdi)
-          .copier(ajustementBudget: ReglesCombat.bonusSecondJoueur),
-      aQui: Camp.joueur,
+      joueur: commence == Camp.joueur ? premier : second,
+      ordi: commence == Camp.joueur ? second : premier,
+      aQui: commence,
       tour: 1,
       prochainUid: 1,
-      evenements: [EvNouveauTour(Camp.joueur, joueur.budget)],
+      evenements: [EvNouveauTour(commence, premier.budget)],
     );
   }
 

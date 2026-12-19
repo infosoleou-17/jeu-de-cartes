@@ -7,6 +7,7 @@ import 'package:jeu_de_cartes/data/donnees_providers.dart';
 import 'package:jeu_de_cartes/data/en_ligne/cartes_distantes.dart';
 import 'package:jeu_de_cartes/data/en_ligne/compte_service.dart';
 import 'package:jeu_de_cartes/data/en_ligne/compte_supabase.dart';
+import 'package:jeu_de_cartes/data/en_ligne/duel_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -22,6 +23,7 @@ Future<void> main() async {
         preferencesProvider.overrideWithValue(preferences),
         if (await _serveur() case final client?) ...[
           compteServiceProvider.overrideWithValue(CompteSupabase(client)),
+          duelServiceProvider.overrideWithValue(CompteSupabase(client)),
           sourceCartesDistantesProvider.overrideWithValue(
             CartesDistantesSupabase(client),
           ),

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +8,7 @@ import 'package:jeu_de_cartes/data/modeles/carte.dart';
 import 'package:jeu_de_cartes/features/booster/booster_notifier.dart';
 import 'package:jeu_de_cartes/features/booster/tirage.dart';
 import 'package:jeu_de_cartes/features/collection/collection_notifier.dart';
+import 'package:jeu_de_cartes/features/combat/moteur/action_combat.dart';
 import 'package:jeu_de_cartes/features/combat/moteur/deck.dart';
 import 'package:jeu_de_cartes/features/combat/moteur/etat_combat.dart';
 import 'package:jeu_de_cartes/features/combat/moteur/ia.dart';
@@ -54,6 +56,8 @@ final class VueCombat {
     this.ordiJoue = false,
     this.journal = const [],
     this.sequence = 0,
+    this.adversaire,
+    this.envoiEchoue = false,
   });
 
   final EtatCombat jeu;
@@ -78,6 +82,14 @@ final class VueCombat {
   /// Augmente à chaque action : l'écran sait qu'il y a du neuf à animer.
   final int sequence;
 
+  /// Pseudo de l'ami en duel ; null contre l'ordinateur.
+  final String? adversaire;
+
+  /// Duel : le tour joué n'a pas pu être envoyé (pas de réseau).
+  final bool envoiEchoue;
+
+  bool get duel => adversaire != null;
+
   bool get aMoi =>
       !jeu.termine && jeu.aQui == Camp.joueur && !ordiJoue && question == null;
 
@@ -91,6 +103,7 @@ final class VueCombat {
     bool garderChoix = false,
     List<Evenement>? journal,
     int? sequence,
+    bool? envoiEchoue,
   }) => VueCombat(
     jeu: jeu ?? this.jeu,
     pretees: pretees,
@@ -103,6 +116,8 @@ final class VueCombat {
     ordiJoue: ordiJoue ?? this.ordiJoue,
     journal: journal ?? this.journal,
     sequence: sequence ?? this.sequence,
+    adversaire: adversaire,
+    envoiEchoue: envoiEchoue ?? this.envoiEchoue,
   );
 }
 
@@ -116,6 +131,9 @@ class CombatNotifier extends Notifier<VueCombat?> {
   late MoteurCombat _moteur;
 
   MoteurCombat get moteur => _moteur;
+
+  @protected
+  set moteur(MoteurCombat moteur) => _moteur = moteur;
 
   @override
   VueCombat? build() {
@@ -140,6 +158,36 @@ class CombatNotifier extends Notifier<VueCombat?> {
     );
   }
 
+  /// Le hasard de la prochaine action.
+  @protected
+  Random aleaAction() => ref.read(aleaProvider);
+
+  /// Joue [action] pour le camp dont c'est le tour.
+  @protected
+  void jouer(ActionCombat action, {bool? critiqueReussi, bool? ordiJoue}) {
+    final vue = state;
+    if (vue == null) return;
+    _avancer(
+      appliquerAction(_moteur, vue.jeu, action, aleaAction()),
+      critiqueReussi: critiqueReussi,
+      ordiJoue: ordiJoue,
+    );
+    apresAction(action);
+  }
+
+  /// Appelé après chaque action. Ici : l'ordinateur joue après le joueur.
+  @protected
+  void apresAction(ActionCombat action) {
+    final suite = state;
+    if (action is FinTourAction &&
+        suite != null &&
+        !suite.jeu.termine &&
+        suite.jeu.aQui == Camp.ordi &&
+        !suite.ordiJoue) {
+      unawaited(_tourOrdi());
+    }
+  }
+
   /// Applique un nouvel état de jeu et garde ses événements au journal.
   void _avancer(EtatCombat jeu, {bool? critiqueReussi, bool? ordiJoue}) {
     final vue = state;
@@ -161,7 +209,7 @@ class CombatNotifier extends Notifier<VueCombat?> {
     final vue = state;
     if (vue == null || !vue.aMoi) return;
     if (!_moteur.peutPoser(vue.jeu, Camp.joueur, indexMain)) return;
-    _avancer(_moteur.poser(vue.jeu, Camp.joueur, indexMain));
+    jouer(PoserAction(indexMain));
   }
 
   /// Touche une de ses cartes : la sélectionne (ou la désélectionne).
@@ -234,14 +282,11 @@ class CombatNotifier extends Notifier<VueCombat?> {
     bool? reponseJuste,
   }) {
     if (!_moteur.peutAttaquer(vue.jeu, Camp.joueur, uid, index)) return;
-    _avancer(
-      _moteur.attaquer(
-        vue.jeu,
-        Camp.joueur,
+    jouer(
+      AttaqueAction(
         uidAttaquant: uid,
         indexAttaque: index,
         uidCible: uidCible,
-        alea: ref.read(aleaProvider),
         critique: reponseJuste ?? false,
       ),
       critiqueReussi: reponseJuste,
@@ -252,15 +297,14 @@ class CombatNotifier extends Notifier<VueCombat?> {
   void finirTour() {
     final vue = state;
     if (vue == null || !vue.aMoi) return;
-    _avancer(_moteur.finirTour(vue.jeu));
-    final suite = state;
-    if (suite != null && !suite.jeu.termine && suite.jeu.aQui == Camp.ordi) {
-      unawaited(_tourOrdi());
-    }
+    jouer(const FinTourAction());
   }
 
   /// Nouvelle partie, avec de nouveaux decks.
   void rejouer() => ref.invalidateSelf();
+
+  /// Duel : renvoie le tour qui n'a pas pu partir. Rien à faire ici.
+  Future<void> reessayer() async {}
 
   // --------------------------------------------------------- l'ordinateur
 

@@ -1,4 +1,5 @@
 import 'package:jeu_de_cartes/data/en_ligne/compte_service.dart';
+import 'package:jeu_de_cartes/data/en_ligne/duel_service.dart';
 import 'package:jeu_de_cartes/data/modeles/collection.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -12,19 +13,23 @@ const String clePubliqueSupabase =
     'sb_publishable_v00y1-zoy7YAgRwGKOHKGA_1QZ69Q6-';
 
 /// [CompteService] relié au vrai serveur Supabase.
-final class CompteSupabase implements CompteService {
+final class CompteSupabase implements CompteService, DuelService {
   const CompteSupabase(this._client);
 
   final SupabaseClient _client;
 
   /// Exécute [action] et traduit les erreurs en [CompteException].
-  Future<T> _appel<T>(Future<T> Function() action) async {
+  /// [duel] : les codes d'erreur se lisent dans le sens des duels.
+  Future<T> _appel<T>(Future<T> Function() action, {bool duel = false}) async {
     try {
       return await action();
     } on CompteException {
       rethrow;
     } on PostgrestException catch (e) {
       throw CompteException(switch (e.code) {
+        'P0002' when duel => ErreurCompte.duelIntrouvable,
+        '54000' when duel => ErreurCompte.tropDeDuels,
+        '40001' => ErreurCompte.pasTonTour,
         '23514' => ErreurCompte.pseudoInvalide,
         'P0002' => ErreurCompte.codeInconnu,
         '22023' when e.message.contains('double') => ErreurCompte.pasUnDouble,
@@ -178,4 +183,66 @@ final class CompteSupabase implements CompteService {
         Echange.depuisJson(ligne as Map<String, dynamic>),
     ];
   });
+
+  // ---------------------------------------------------------------- duels
+
+  @override
+  Future<String> defier(String amiId, List<String> deck) => _appel(() async {
+    final id = await _client.rpc<Object?>(
+      'defier',
+      params: {'p_ami': amiId, 'p_deck': deck},
+    );
+    return id! as String;
+  }, duel: true);
+
+  @override
+  Future<void> repondreDuel(String id, List<String>? deck) => _appel(() async {
+    await _client.rpc<Object?>(
+      'repondre_duel',
+      params: {'p_id': id, 'p_deck': deck},
+    );
+  }, duel: true);
+
+  @override
+  Future<void> jouerTour(
+    String id, {
+    required int deja,
+    required List<Map<String, Object>> actions,
+    RoleDuel? gagnant,
+  }) => _appel(() async {
+    await _client.rpc<Object?>(
+      'jouer_tour',
+      params: {
+        'p_id': id,
+        'p_deja': deja,
+        'p_actions': actions,
+        'p_gagnant': gagnant?.name,
+      },
+    );
+  }, duel: true);
+
+  @override
+  Future<void> quitterDuel(String id) => _appel(() async {
+    await _client.rpc<Object?>('quitter_duel', params: {'p_id': id});
+  }, duel: true);
+
+  @override
+  Future<List<ResumeDuel>> duels() => _appel(() async {
+    if (_client.auth.currentSession == null) return const <ResumeDuel>[];
+    final reponse = await _client.rpc<Object?>('mes_duels');
+    return [
+      for (final ligne in reponse! as List<dynamic>)
+        ResumeDuel.depuisJson(ligne as Map<String, dynamic>),
+    ];
+  }, duel: true);
+
+  @override
+  Future<DonneesDuel> duel(String id) => _appel(() async {
+    final reponse = await _client.rpc<Object?>('duel', params: {'p_id': id});
+    final lignes = reponse! as List<dynamic>;
+    if (lignes.isEmpty) {
+      throw const CompteException(ErreurCompte.duelIntrouvable);
+    }
+    return DonneesDuel.depuisJson(id, lignes.first as Map<String, dynamic>);
+  }, duel: true);
 }

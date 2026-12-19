@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flame/game.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -38,14 +40,17 @@ class CombatScreen extends ConsumerWidget {
             IconButton(
               tooltip: l10n.combatRegles,
               icon: const Icon(Icons.help_outline, size: 30),
-              onPressed: () => _montrerRegles(context, value),
+              onPressed: () => montrerRegles(context, value),
             ),
         ],
       ),
       body: SafeArea(
         top: false,
         child: switch (catalogue) {
-          AsyncData(:final value) => _Plateau(catalogue: value),
+          AsyncData(:final value) => PlateauCombat(
+            catalogue: value,
+            fournisseur: combatProvider,
+          ),
           AsyncError() => EcranErreur(
             onReessayer: () => ref.invalidate(catalogueProvider),
           ),
@@ -56,7 +61,13 @@ class CombatScreen extends ConsumerWidget {
   }
 }
 
-Future<void> _montrerRegles(BuildContext context, Catalogue catalogue) {
+/// Les règles du combat, en bas de l'écran. [adversaire] : pseudo de l'ami
+/// en duel.
+Future<void> montrerRegles(
+  BuildContext context,
+  Catalogue catalogue, {
+  String? adversaire,
+}) {
   final l10n = context.l10n;
   final regles = [
     l10n.combatRegleBudget(
@@ -68,7 +79,10 @@ Future<void> _montrerRegles(BuildContext context, Catalogue catalogue) {
     l10n.combatRegleTypes,
     l10n.combatRegleActu,
     l10n.combatRegleQuestion,
-    l10n.combatRegleVictoire(ReglesCombat.koPourGagner),
+    l10n.combatRegleVictoire(
+      ReglesCombat.koPourGagner,
+      adversaire ?? l10n.combatLOrdi,
+    ),
   ];
   final types = [
     for (final MapEntry(:key, :value) in catalogue.types.entries)
@@ -133,16 +147,45 @@ Future<void> _montrerRegles(BuildContext context, Catalogue catalogue) {
   );
 }
 
-class _Plateau extends ConsumerStatefulWidget {
-  const _Plateau({required this.catalogue});
+/// Source d'une partie : contre l'ordinateur ou en duel.
+typedef FournisseurCombat = NotifierProvider<CombatNotifier, VueCombat?>;
 
-  final Catalogue catalogue;
+/// Nom de l'adversaire en milieu de phrase : « l'ordi » ou un pseudo.
+String nomAdversaire(AppLocalizations l10n, VueCombat vue) =>
+    vue.adversaire ?? l10n.combatLOrdi;
 
-  @override
-  ConsumerState<_Plateau> createState() => _PlateauState();
+/// Le même, en début de phrase.
+String nomAdversaireMaj(AppLocalizations l10n, VueCombat vue) {
+  final nom = nomAdversaire(l10n, vue);
+  return nom.isEmpty ? nom : nom[0].toUpperCase() + nom.substring(1);
 }
 
-class _PlateauState extends ConsumerState<_Plateau> {
+/// Le plateau de jeu : les deux camps, le journal, les commandes et la main.
+class PlateauCombat extends ConsumerStatefulWidget {
+  const PlateauCombat({
+    required this.catalogue,
+    required this.fournisseur,
+    this.onQuitter,
+    this.texteFin,
+    this.libelleQuitter,
+    super.key,
+  });
+
+  final Catalogue catalogue;
+  final FournisseurCombat fournisseur;
+
+  /// Duel : bouton de fin de partie (pas de « Rejouer »).
+  final VoidCallback? onQuitter;
+
+  /// Duel : texte et bouton de l'écran de fin.
+  final String? texteFin;
+  final String? libelleQuitter;
+
+  @override
+  ConsumerState<PlateauCombat> createState() => _PlateauState();
+}
+
+class _PlateauState extends ConsumerState<PlateauCombat> {
   EffetsCombatGame? _effets;
 
   @override
@@ -188,14 +231,15 @@ class _PlateauState extends ConsumerState<_Plateau> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(combatProvider, (avant, apres) {
+    final fournisseur = widget.fournisseur;
+    ref.listen(fournisseur, (avant, apres) {
       if (apres != null && apres.sequence != (avant?.sequence ?? 0)) {
         _animer(apres);
       }
     });
-    final vue = ref.watch(combatProvider);
+    final vue = ref.watch(fournisseur);
     if (vue == null) return const EcranChargement();
-    final notifier = ref.read(combatProvider.notifier);
+    final notifier = ref.read(fournisseur.notifier);
     final jeu = vue.jeu;
     final question = vue.question;
 
@@ -207,21 +251,28 @@ class _PlateauState extends ConsumerState<_Plateau> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                BandeauScore(jeu: jeu),
+                BandeauScore(
+                  jeu: jeu,
+                  adversaire: nomAdversaireMaj(context.l10n, vue),
+                ),
                 if (jeu.actu case final actu?) ...[
                   const SizedBox(height: 10),
                   BandeauActu(actu: actu),
                 ],
                 const SizedBox(height: 8),
-                _CampOrdi(vue: vue, onFiche: _fiche),
+                _CampOrdi(fournisseur: fournisseur, vue: vue, onFiche: _fiche),
                 const SizedBox(height: 8),
                 _Journal(vue: vue),
                 const SizedBox(height: 8),
-                _CampJoueur(vue: vue, onFiche: _fiche),
+                _CampJoueur(
+                  fournisseur: fournisseur,
+                  vue: vue,
+                  onFiche: _fiche,
+                ),
                 const SizedBox(height: 12),
-                _Commandes(vue: vue),
+                _Commandes(fournisseur: fournisseur, vue: vue),
                 const SizedBox(height: 12),
-                _Main(vue: vue, onFiche: _fiche),
+                _Main(fournisseur: fournisseur, vue: vue, onFiche: _fiche),
               ],
             ),
           ),
@@ -229,7 +280,7 @@ class _PlateauState extends ConsumerState<_Plateau> {
         Positioned.fill(
           child: IgnorePointer(child: GameWidget(game: _effets!)),
         ),
-        if (question != null || jeu.termine)
+        if (question != null || (jeu.termine && !vue.envoiEchoue))
           Positioned.fill(
             child: ColoredBox(
               color: const Color(0x99111111),
@@ -244,8 +295,14 @@ class _PlateauState extends ConsumerState<_Plateau> {
                           )
                         : FinDePartie(
                             jeu: jeu,
-                            onRejouer: notifier.rejouer,
-                            onAccueil: () => context.go(Routes.accueil),
+                            adversaire: nomAdversaire(context.l10n, vue),
+                            adversaireMaj: nomAdversaireMaj(context.l10n, vue),
+                            onRejouer: vue.duel ? null : notifier.rejouer,
+                            onAccueil:
+                                widget.onQuitter ??
+                                () => context.go(Routes.accueil),
+                            texte: widget.texteFin,
+                            libelleRetour: widget.libelleQuitter,
                           ),
                   ),
                 ),
@@ -259,8 +316,13 @@ class _PlateauState extends ConsumerState<_Plateau> {
 
 /// Le camp de l'ordinateur, en haut.
 class _CampOrdi extends ConsumerWidget {
-  const _CampOrdi({required this.vue, required this.onFiche});
+  const _CampOrdi({
+    required this.fournisseur,
+    required this.vue,
+    required this.onFiche,
+  });
 
+  final FournisseurCombat fournisseur;
   final VueCombat vue;
   final ValueChanged<Carte> onFiche;
 
@@ -269,7 +331,7 @@ class _CampOrdi extends ConsumerWidget {
     final l10n = context.l10n;
     final jeu = vue.jeu;
     final cote = jeu.ordi;
-    final notifier = ref.read(combatProvider.notifier);
+    final notifier = ref.read(fournisseur.notifier);
     final moteur = notifier.moteur;
     final enVisee = vue.attaqueChoisie != null && vue.aMoi;
     final attaquant = vue.selection == null
@@ -280,7 +342,8 @@ class _CampOrdi extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          '${l10n.combatOrdi} · ${l10n.combatMainOrdi(cote.main.length)} · '
+          '${nomAdversaireMaj(l10n, vue)} · '
+          '${l10n.combatMainOrdi(cote.main.length)} · '
           '${l10n.combatPioche(cote.pioche.length)}',
           style: const TextStyle(fontWeight: FontWeight.w700),
         ),
@@ -316,14 +379,19 @@ class _CampOrdi extends ConsumerWidget {
 
 /// Ton camp, au milieu.
 class _CampJoueur extends ConsumerWidget {
-  const _CampJoueur({required this.vue, required this.onFiche});
+  const _CampJoueur({
+    required this.fournisseur,
+    required this.vue,
+    required this.onFiche,
+  });
 
+  final FournisseurCombat fournisseur;
   final VueCombat vue;
   final ValueChanged<Carte> onFiche;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final notifier = ref.read(combatProvider.notifier);
+    final notifier = ref.read(fournisseur.notifier);
     return _Rangee(
       cartes: [
         for (final c in vue.jeu.joueur.terrain)
@@ -379,7 +447,8 @@ class _Journal extends StatelessWidget {
         l10n.combatCritiqueOui
       else if (vue.critiqueReussi == false)
         l10n.combatCritiqueNon,
-      for (final ev in vue.journal) ?texteEvenement(l10n, ev),
+      for (final ev in vue.journal)
+        ?texteEvenement(l10n, ev, nomAdversaire(l10n, vue)),
     ].take(2).toList();
     return Semantics(
       liveRegion: true,
@@ -411,14 +480,15 @@ class _Journal extends StatelessWidget {
 
 /// Budget, attaques de la carte choisie et fin du tour.
 class _Commandes extends ConsumerWidget {
-  const _Commandes({required this.vue});
+  const _Commandes({required this.fournisseur, required this.vue});
 
+  final FournisseurCombat fournisseur;
   final VueCombat vue;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final notifier = ref.read(combatProvider.notifier);
+    final notifier = ref.read(fournisseur.notifier);
     final jeu = vue.jeu;
     final selection = vue.selection == null
         ? null
@@ -429,7 +499,7 @@ class _Commandes extends ConsumerWidget {
         children: [
           Expanded(
             child: Text(
-              l10n.combatChoisisCible,
+              l10n.combatChoisisCible(nomAdversaire(l10n, vue)),
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
@@ -493,15 +563,28 @@ class _Commandes extends ConsumerWidget {
             ),
             const SizedBox(width: 14),
             Expanded(
-              child: BoutonFanzine(
-                libelle: vue.ordiJoue
-                    ? l10n.combatTourOrdi
-                    : l10n.combatFinTour,
-                compact: true,
-                fond: Couleurs.bleu,
-                icone: vue.ordiJoue ? Icons.hourglass_top : Icons.skip_next,
-                onPressed: vue.aMoi ? notifier.finirTour : null,
-              ),
+              child: vue.envoiEchoue
+                  ? BoutonFanzine(
+                      libelle: l10n.duelRenvoyer,
+                      compact: true,
+                      icone: Icons.refresh,
+                      onPressed: () => unawaited(notifier.reessayer()),
+                    )
+                  : BoutonFanzine(
+                      libelle: switch (vue) {
+                        VueCombat(ordiJoue: true, duel: true) => l10n.duelEnvoi,
+                        VueCombat(ordiJoue: true) => l10n.combatTourOrdi(
+                          nomAdversaireMaj(l10n, vue),
+                        ),
+                        VueCombat(duel: true, aMoi: false) when !jeu.termine =>
+                          l10n.combatTourOrdi(nomAdversaireMaj(l10n, vue)),
+                        _ => l10n.combatFinTour,
+                      },
+                      compact: true,
+                      fond: Couleurs.bleu,
+                      icone: vue.aMoi ? Icons.skip_next : Icons.hourglass_top,
+                      onPressed: vue.aMoi ? notifier.finirTour : null,
+                    ),
             ),
           ],
         ),
@@ -519,15 +602,20 @@ class _Commandes extends ConsumerWidget {
 
 /// Ta main, en bas : touche une carte pour la poser.
 class _Main extends ConsumerWidget {
-  const _Main({required this.vue, required this.onFiche});
+  const _Main({
+    required this.fournisseur,
+    required this.vue,
+    required this.onFiche,
+  });
 
+  final FournisseurCombat fournisseur;
   final VueCombat vue;
   final ValueChanged<Carte> onFiche;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final notifier = ref.read(combatProvider.notifier);
+    final notifier = ref.read(fournisseur.notifier);
     final jeu = vue.jeu;
     final main = jeu.joueur.main;
     return Column(

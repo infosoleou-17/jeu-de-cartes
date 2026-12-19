@@ -392,9 +392,12 @@ class CarteEnMain extends StatelessWidget {
 
 /// Score des deux camps.
 class BandeauScore extends StatelessWidget {
-  const BandeauScore({required this.jeu, super.key});
+  const BandeauScore({required this.jeu, required this.adversaire, super.key});
 
   final EtatCombat jeu;
+
+  /// « L'ordi » ou le pseudo de l'ami.
+  final String adversaire;
 
   @override
   Widget build(BuildContext context) {
@@ -408,13 +411,17 @@ class BandeauScore extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              qui.toUpperCase(),
-              style: TextStyle(
-                fontFamily: policeTitres,
-                fontWeight: FontWeight.w800,
-                fontSize: 15,
-                color: encreSur(fond),
+            Flexible(
+              child: Text(
+                qui.toUpperCase(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontFamily: policeTitres,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 15,
+                  color: encreSur(fond),
+                ),
               ),
             ),
             const SizedBox(width: 8),
@@ -434,8 +441,13 @@ class BandeauScore extends StatelessWidget {
     return Row(
       children: [
         score(l10n.combatToi, jeu.joueur.kos, Couleurs.jaune),
-        const Spacer(),
-        score(l10n.combatOrdi, jeu.ordi.kos, Couleurs.encre),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: score(adversaire, jeu.ordi.kos, Couleurs.encre),
+          ),
+        ),
       ],
     );
   }
@@ -699,14 +711,28 @@ class PanneauQuestion extends StatelessWidget {
 class FinDePartie extends StatelessWidget {
   const FinDePartie({
     required this.jeu,
+    required this.adversaire,
+    required this.adversaireMaj,
     required this.onRejouer,
     required this.onAccueil,
+    this.texte,
+    this.libelleRetour,
     super.key,
   });
 
   final EtatCombat jeu;
-  final VoidCallback onRejouer;
+
+  /// L'adversaire en milieu et en début de phrase.
+  final String adversaire;
+  final String adversaireMaj;
+
+  /// Null : pas de bouton « Rejouer » (duel).
+  final VoidCallback? onRejouer;
   final VoidCallback onAccueil;
+
+  /// Remplace le texte habituel (par exemple après un abandon).
+  final String? texte;
+  final String? libelleRetour;
 
   @override
   Widget build(BuildContext context) {
@@ -734,22 +760,25 @@ class FinDePartie extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            victoire
-                ? l10n.combatVictoireTexte(jeu.joueur.kos)
-                : l10n.combatDefaiteTexte(jeu.ordi.kos),
+            texte ??
+                (victoire
+                    ? l10n.combatVictoireTexte(jeu.joueur.kos, adversaire)
+                    : l10n.combatDefaiteTexte(jeu.ordi.kos, adversaireMaj)),
             style: textes.bodyLarge?.copyWith(fontWeight: FontWeight.w700),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 18),
+          if (onRejouer case final rejouer?) ...[
+            BoutonFanzine(
+              libelle: l10n.combatRejouer,
+              icone: Icons.replay,
+              fond: Couleurs.blanc,
+              onPressed: rejouer,
+            ),
+            const SizedBox(height: 14),
+          ],
           BoutonFanzine(
-            libelle: l10n.combatRejouer,
-            icone: Icons.replay,
-            fond: Couleurs.blanc,
-            onPressed: onRejouer,
-          ),
-          const SizedBox(height: 14),
-          BoutonFanzine(
-            libelle: l10n.retourAccueil,
+            libelle: libelleRetour ?? l10n.retourAccueil,
             compact: true,
             fond: Couleurs.papier,
             onPressed: onAccueil,
