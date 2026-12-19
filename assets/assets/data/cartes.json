@@ -1,0 +1,2698 @@
+{
+  "version": "0.2",
+  "maj": "2026-12-18",
+  "note": "Les stats de combat sont provisoires et seront équilibrées pendant les tests.",
+  "types": {
+    "Solidarité": { "fort_contre": "Budget", "faible_contre": "Droits" },
+    "Budget": { "fort_contre": "Institution", "faible_contre": "Solidarité" },
+    "Institution": { "fort_contre": "Droits", "faible_contre": "Budget" },
+    "Droits": { "fort_contre": "Solidarité", "faible_contre": "Institution" }
+  },
+  "familles": [
+    { "id": "secu", "numero": 1, "nom": "Sécurité sociale", "couleur": "#2D3BFF", "nb_cartes": 6 },
+    { "id": "sante", "numero": 2, "nom": "Santé", "couleur": "#FF4FA0", "nb_cartes": 6 },
+    { "id": "pensions", "numero": 3, "nom": "Pensions", "couleur": "#D7FF3A", "nb_cartes": 6 },
+    { "id": "institutions", "numero": 4, "nom": "Institutions", "couleur": "#2D3BFF", "nb_cartes": 6 },
+    { "id": "democratie", "numero": 5, "nom": "Démocratie et vote", "couleur": "#FF4FA0", "nb_cartes": 6 },
+    { "id": "justice", "numero": 6, "nom": "Justice", "couleur": "#D7FF3A", "nb_cartes": 6 },
+    { "id": "impots", "numero": 7, "nom": "Impôts et budget", "couleur": "#2D3BFF", "nb_cartes": 6 },
+    { "id": "education", "numero": 8, "nom": "Éducation", "couleur": "#FF4FA0", "nb_cartes": 6 },
+    { "id": "defense", "numero": 9, "nom": "Défense et sécurité", "couleur": "#D7FF3A", "nb_cartes": 6 },
+    { "id": "travail", "numero": 10, "nom": "Travail", "couleur": "#2D3BFF", "nb_cartes": 6 },
+    { "id": "europe", "numero": 11, "nom": "Europe et monde", "couleur": "#FF4FA0", "nb_cartes": 6 },
+    { "id": "droits", "numero": 12, "nom": "Droits et libertés", "couleur": "#D7FF3A", "nb_cartes": 6 }
+  ],
+  "cartes": [
+    {
+      "id": "secu-01",
+      "famille": "secu",
+      "numero": 1,
+      "nom": "La Cagnotte Géante",
+      "rarete": "commune",
+      "en_gros": "Tout le monde met dans un pot commun, et on y pioche quand ça va mal.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Sur 100 € brut : 13,07 € de toi, et environ 25 € de ton patron."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Seul le travailleur paie des cotisations sociales.",
+        "reponse": false,
+        "explication": "L'employeur paie aussi, et même davantage : environ 25 % du brut, contre 13,07 % pour le travailleur. L'État complète le financement."
+      },
+      "stats": {
+        "type": "Solidarité",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Effet Solidarité", "cout": 1, "degats": 30 },
+          { "nom": "Coup de Cotisation", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["secu-02"],
+      "sources": [
+        { "titre": "ONSS : quelles cotisations ?", "url": "https://www.socialsecurity.be/site_fr/employer/infos/employers_nsso/which-contributions.htm" },
+        { "titre": "INAMI : financement", "url": "https://www.inami.fgov.be/fr/themes/financement/Pages/default.aspx" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "secu-01.svg"
+    },
+    {
+      "id": "secu-02",
+      "famille": "secu",
+      "numero": 2,
+      "nom": "Les Trois Mousquetaires",
+      "rarete": "commune",
+      "en_gros": "Un pour tous : ceux qui bossent paient pour ceux qui ne peuvent pas, les bien-portants pour les malades.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Tu cotises pour toi ou pour les autres ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Qui gère la sécurité sociale en Belgique ?",
+        "choix": ["L'État seul", "Les syndicats seuls", "Syndicats, employeurs et État ensemble"],
+        "reponse": 2,
+        "explication": "La sécu est gérée à trois : les organisations syndicales, les organisations patronales et l'État."
+      },
+      "stats": {
+        "type": "Solidarité",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Un pour Tous", "cout": 1, "degats": 20, "effet": "+10 PV à une carte alliée", "jeu": { "action": "soin", "valeur": 10, "cible": "une" } },
+          { "nom": "Tous pour Un", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["secu-01"],
+      "sources": [
+        { "titre": "INAMI : financement", "url": "https://www.inami.fgov.be/fr/themes/financement/Pages/default.aspx" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "secu-02.svg"
+    },
+    {
+      "id": "secu-03",
+      "famille": "secu",
+      "numero": 3,
+      "nom": "Le Guichet Remboursement",
+      "rarete": "commune",
+      "en_gros": "Tu avances chez le médecin, ta mutuelle te rend une partie. Avoir une mutuelle est obligatoire.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "Certaines mutuelles remboursent mieux la consultation. → Faux !"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Certaines mutuelles remboursent mieux la consultation chez le médecin.",
+        "reponse": false,
+        "explication": "Le remboursement de base est le même partout, car il vient de l'assurance obligatoire gérée par l'INAMI. Seuls les avantages en plus changent d'une mutuelle à l'autre."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 70,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Ticket N° 487", "cout": 1, "degats": 20, "effet": "La prochaine attaque adverse a 1 chance sur 2 de rater", "jeu": { "action": "etourdir" } },
+          { "nom": "Remboursement", "cout": 2, "degats": 40 }
+        ]
+      },
+      "liens": [],
+      "sources": [
+        { "titre": "INAMI", "url": "https://www.inami.fgov.be/fr/themes/financement/Pages/default.aspx" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "secu-03.svg"
+    },
+    {
+      "id": "secu-04",
+      "famille": "secu",
+      "numero": 4,
+      "nom": "Le Compte à Rebours",
+      "rarete": "actu",
+      "en_gros": "Depuis mars 2026, le chômage dure 2 ans maximum. La Cour constitutionnelle a validé l'essentiel.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Tous des profiteurs ! » ou « On les jette à la rue ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Depuis la réforme, combien de temps maximum touche-t-on des allocations de chômage ?",
+        "choix": ["6 mois", "2 ans", "Sans limite"],
+        "reponse": 1,
+        "explication": "La loi du 18 juillet 2025, entrée en vigueur le 1er mars 2026, limite les allocations de chômage à 2 ans maximum (1 an pour les allocations d'insertion), avec des exceptions. Le 10 septembre 2026, la Cour constitutionnelle a confirmé l'essentiel de la réforme mais a annulé une partie du régime transitoire."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Tic Tac", "cout": 1, "degats": 20, "effet": "+10 dégâts par tour passé en jeu", "jeu": { "action": "cumul", "valeur": 10 } },
+          { "nom": "Fin de Droit", "cout": 3, "degats": 70 }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Solidarité perdent 10 PV.",
+      "liens": ["secu-06"],
+      "sources": [
+        { "titre": "ONEM : réforme de l'assurance chômage", "url": "https://www.onem.be/page/reforme-de-lassurance-chomage" },
+        { "titre": "ONEM : arrêt de la Cour constitutionnelle du 10 septembre 2026", "url": "https://www.onem.be/index.php/actualites/2026/09/11/consequences-de-larret-de-la-cour-constitutionnelle-du-10-septembre-2026" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "secu-04.svg",
+      "regle_actu": { "type": "Solidarité", "pv": -10 }
+    },
+    {
+      "id": "secu-05",
+      "famille": "secu",
+      "numero": 5,
+      "nom": "Le Code Postal Magique",
+      "rarete": "rare",
+      "en_gros": "Tes allocations familiales dépendent de ta Région : Flandre, Wallonie, Bruxelles ou germanophones.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Des jumeaux, l'un à Liège, l'autre à Gand : même montant ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Les allocations familiales sont les mêmes partout en Belgique.",
+        "reponse": false,
+        "explication": "Depuis la Sixième Réforme de l'État, les allocations familiales sont gérées par les entités fédérées. Chacune a ses propres règles et montants."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Frontière Régionale", "cout": 2, "degats": 40, "effet": "Bloque la prochaine attaque adverse de type Budget", "jeu": { "action": "bouclier", "type": "Budget" } },
+          { "nom": "Sixième Réforme", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["institutions"],
+      "sources": [
+        { "titre": "SPF Sécurité sociale : réforme du financement (2017)", "url": "https://socialsecurity.belgium.be/sites/default/files/content/docs/fr/news/documents/at-budget-controle_2017-26-04-nf.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "secu-05.svg"
+    },
+    {
+      "id": "secu-06",
+      "famille": "secu",
+      "numero": 6,
+      "nom": "Le Filet de Sécurité",
+      "rarete": "rare",
+      "en_gros": "Plus droit à rien ? Le CPAS de ta commune prend le relais, payé par les impôts.",
+      "encadre": {
+        "type": "combo",
+        "titre": "Combo",
+        "texte": "Avec « Le Compte à Rebours » : qui paie après le chômage ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Quand on perd son droit au chômage, on peut demander un revenu d'intégration au CPAS.",
+        "reponse": true,
+        "explication": "Le CPAS de la commune verse le revenu d'intégration à ceux qui n'ont pas assez de ressources. Depuis la limitation du chômage, une partie des personnes exclues passe du chômage au revenu d'intégration."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Dernier Recours", "cout": 1, "degats": 10, "effet": "Ta dernière carte KO revient en jeu avec 30 PV", "jeu": { "action": "rappel", "valeur": 30 } },
+          { "nom": "Filet Tendu", "cout": 2, "degats": 40 }
+        ]
+      },
+      "combo": { "avec": "secu-04", "effet": "Dégâts doublés quand « Le Compte à Rebours » est aussi dans ton camp" },
+      "liens": ["secu-04"],
+      "sources": [
+        { "titre": "La Libre : chute des chômeurs indemnisés à Bruxelles (août 2026)", "url": "https://www.lalibre.be/dernieres-depeches/2026/08/05/le-nombre-de-chomeurs-indemnises-a-bruxelles-a-chute-de-40-en-juillet-P2GBTX7UBBF7RMPE4ZSYMXRF3Y/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "secu-06.svg"
+    },
+    {
+      "id": "sante-01",
+      "famille": "sante",
+      "numero": 1,
+      "nom": "Le Prix du Rhume",
+      "rarete": "commune",
+      "en_gros": "Chez le généraliste, ta mutuelle paie presque tout. Ce qui reste pour toi s'appelle le « ticket modérateur ».",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Une consultation coûte environ 34 €. Avec un DMG, tu paies 4 € (1 € si tu es BIM)."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Avoir un dossier médical global (DMG) chez ton généraliste rend la consultation moins chère.",
+        "reponse": true,
+        "explication": "Le DMG, c'est ton dossier tenu par un généraliste attitré. Chez lui (ou dans son cabinet de groupe), ta part tombe à 4 €, et à 1 € si tu es BIM, c'est-à-dire bénéficiaire de l'intervention majorée."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 70,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Ticket Modérateur", "cout": 1, "degats": 20 },
+          { "nom": "Dossier Fidélité", "cout": 2, "degats": 40, "effet": "+10 PV à cette carte si une carte Sécurité sociale est aussi dans ton camp", "jeu": { "action": "soin", "valeur": 10, "cible": "soi", "si_famille": "secu" } }
+        ]
+      },
+      "liens": ["secu-03"],
+      "sources": [
+        { "titre": "INAMI : le dossier médical global (DMG)", "url": "https://www.inami.fgov.be/fr/themes/cout-remboursement/facilite-financiere/Pages/dossier-medical-global.aspx" },
+        { "titre": "INAMI : tarifs des médecins au 1er septembre 2026 (PDF)", "url": "https://www.inami.fgov.be/SiteCollectionDocuments/tarif_medecins_partie01_20260901.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "sante-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "sante-02",
+      "famille": "sante",
+      "numero": 2,
+      "nom": "Le Tampon Conventionné",
+      "rarete": "commune",
+      "en_gros": "Un médecin « conventionné » applique les tarifs négociés entre médecins et mutuelles. Un non-conventionné peut te demander plus : des suppléments.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Pour 2026-2027 : 92 % des généralistes et 81 % des spécialistes sont conventionnés."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Comment savoir si ton médecin applique les tarifs officiels ?",
+        "choix": ["Il porte une blouse blanche", "Il est « conventionné »", "Il travaille à l'hôpital"],
+        "reponse": 1,
+        "explication": "Un médecin conventionné a adhéré à l'accord médico-mutualiste et respecte ses tarifs. Ta mutuelle peut te dire si c'est le cas de ton médecin."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Tarif Officiel", "cout": 1, "degats": 20 },
+          { "nom": "Accord Signé", "cout": 2, "degats": 40, "effet": "Annule la règle Actu en cours", "jeu": { "action": "annule_actu" } }
+        ]
+      },
+      "liens": ["sante-04"],
+      "sources": [
+        { "titre": "INAMI : adhésion à l'accord médico-mutualiste 2026-2027", "url": "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/medecins/soins-par-le-medecin/adhesion-a-l-accord-medico-mutualiste-2026-2027" },
+        { "titre": "INAMI : chiffres d'adhésion aux accords 2026-2027", "url": "https://www.inami.fgov.be/fr/actualites/chiffres-d-adhesion-aux-accords-tarifaires-disponibles-accords-medecins-dentistes-sages-femmes-et-logopedes-2026-2027" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "sante-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "sante-03",
+      "famille": "sante",
+      "numero": 3,
+      "nom": "La Pharmacie à Étages",
+      "rarete": "commune",
+      "en_gros": "Les médicaments remboursés sont rangés en catégories, de A à Cx. Plus un médicament est vital, moins tu paies.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "Un sirop contre la toux et l'insuline sont remboursés pareil. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Dans quelle catégorie l'assurance maladie rembourse-t-elle le mieux ?",
+        "choix": ["Catégorie A", "Catégorie B", "Catégorie C"],
+        "reponse": 0,
+        "explication": "La catégorie A regroupe les médicaments vitaux, comme l'insuline : tu paies au maximum quelques euros. En B et en C, ta part augmente, avec un plafond par boîte ; en Cs et Cx, pas de plafond."
+      },
+      "stats": {
+        "type": "Solidarité",
+        "pv": 80,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Catégorie A", "cout": 1, "degats": 30 },
+          { "nom": "Générique", "cout": 2, "degats": 40, "effet": "Tu récupères 1 € au tour suivant", "jeu": { "action": "budget", "soi": 1 } }
+        ]
+      },
+      "sources": [
+        { "titre": "INAMI : le ticket modérateur des médicaments en pharmacie", "url": "https://www.inami.fgov.be/fr/themes/soins-de-sante-cout-et-remboursement/les-prestations-de-sante-que-vous-rembourse-votre-mutualite/medicaments/remboursement-d-un-medicament/specialites-pharmaceutiques-remboursables/le-ticket-moderateur-des-specialites-pharmaceutiques-delivrees-en-pharmacie-publique" },
+        { "titre": "INAMI : montants minimum et maximum à payer pour un médicament", "url": "https://www.inami.fgov.be/fr/themes/soins-de-sante-cout-et-remboursement/les-prestations-de-sante-que-vous-rembourse-votre-mutualite/medicaments/remboursement-d-un-medicament/specialites-pharmaceutiques-remboursables/montants-minimum-et-maximum-a-payer-par-le-patient-pour-une-specialite-pharmaceutique" }
+      ],
+      "liens": [],
+      "maj": "2026-12-18",
+      "illustration": "sante-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "sante-04",
+      "famille": "sante",
+      "numero": 4,
+      "nom": "Le Plafond Suspendu",
+      "rarete": "actu",
+      "en_gros": "Votée à la Chambre en mai 2026, la loi-cadre santé prévoit de plafonner un jour les suppléments d'honoraires. Pas avant 2028, et des médecins l'attaquent devant la Cour constitutionnelle.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Les médecins s'en mettent plein les poches ! » ou « L'État veut des médecins au rabais ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "C'est quoi, un supplément d'honoraires ?",
+        "choix": ["Un pourboire facultatif", "Un montant en plus du tarif officiel, non remboursé", "Une taxe payée par l'hôpital"],
+        "reponse": 1,
+        "explication": "Un médecin non conventionné peut facturer plus que le tarif officiel, et ta mutuelle ne rembourse pas ce supplément. Pour les uns, c'est la liberté du médecin et le prix de la qualité ; pour les autres, un frein à l'accès aux soins."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Supplément", "cout": 1, "degats": 30 },
+          { "nom": "Loi-Cadre", "cout": 3, "degats": 60, "effet": "Bloque la prochaine attaque adverse de type Budget", "jeu": { "action": "bouclier", "type": "Budget" } }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Budget coûtent 1 € de plus.",
+      "liens": ["sante-02"],
+      "sources": [
+        { "titre": "Le Spécialiste : la Chambre adopte la loi-cadre Vandenbroucke (2026)", "url": "https://www.lespecialiste.be/fr/actualites/loi-cadre-vandenbroucke-la-chambre-adopte-le-texte-majorite-contre-opposition.html" },
+        { "titre": "GBO (syndicat de généralistes) : loi-cadre adoptée à la Chambre", "url": "https://www.le-gbo.be/loi-cadre-du-ministre-vandenbroucke-adoptee-a-la-chambre-nous-avons-ete-entendus-mais-a-moitie-seulement/" },
+        { "titre": "Cabinet Vandenbroucke : pourquoi un plafond sur les suppléments", "url": "https://vandenbroucke.belgium.be/fr/actualites/frank-vandenbroucke-souhaite-un-plafond-sur-les-supplements-une-etape-importante-dans" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "sante-04.svg",
+      "statut": "brouillon",
+      "regle_actu": { "type": "Budget", "cout": 1 }
+    },
+    {
+      "id": "sante-05",
+      "famille": "sante",
+      "numero": 5,
+      "nom": "Le Bouclier Annuel",
+      "rarete": "rare",
+      "en_gros": "Tes frais de santé ont un plafond par an : le « maximum à facturer » (MAF). Une fois atteint, ta mutuelle te rend tous tes tickets modérateurs.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Un ménage modeste et un ménage aisé : même plafond de frais médicaux par an ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Le plafond du maximum à facturer est le même pour tous les ménages.",
+        "reponse": false,
+        "explication": "Le plafond dépend des revenus du ménage. En 2026, il commence à 270,60 € par an pour les revenus les plus bas et monte avec les revenus."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Compteur Annuel", "cout": 1, "degats": 10, "effet": "+10 PV à toutes tes cartes Santé", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes", "famille": "sante" } },
+          { "nom": "Bouclier", "cout": 2, "degats": 40 }
+        ]
+      },
+      "combo": { "avec": "sante-01", "effet": "Dégâts doublés quand « Le Prix du Rhume » est aussi dans ton camp" },
+      "liens": ["sante-01", "secu-03"],
+      "sources": [
+        { "titre": "CAAMI : le maximum à facturer", "url": "https://www.caami-hziv.fgov.be/fr/membres/remboursement-des-frais-medicaux/avantages/le-maximum-facturer" },
+        { "titre": "INAMI : bulletin d'information 2026/1, données de base (PDF)", "url": "https://www.inami.fgov.be/SiteCollectionDocuments/bi2026_1_donnees_de_base_VI.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "sante-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "sante-06",
+      "famille": "sante",
+      "numero": 6,
+      "nom": "Les Neuf Docteurs",
+      "rarete": "rare",
+      "en_gros": "La santé est partagée entre le fédéral, les Régions et les Communautés. Selon comment on compte, la Belgique a jusqu'à neuf ministres de la Santé !",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Faut-il tout regrouper au fédéral, ou tout confier aux Régions et Communautés ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "En Belgique, un seul ministre s'occupe de toute la santé.",
+        "reponse": false,
+        "explication": "Le fédéral gère surtout l'assurance maladie et le financement des hôpitaux ; les Communautés et Régions s'occupent par exemple de la prévention et des maisons de repos. Les uns jugent ce partage trop compliqué, surtout depuis le Covid ; les autres y voient une santé plus proche des gens."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Conférence Interministérielle", "cout": 2, "degats": 30, "effet": "La prochaine attaque adverse a 1 chance sur 2 de rater", "jeu": { "action": "etourdir" } },
+          { "nom": "Neuf Signatures", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["institutions", "secu-05"],
+      "sources": [
+        { "titre": "CRISP : santé, une répartition complexe des compétences (2021, PDF)", "url": "https://www.crisp.be/crisp/wp-content/uploads/analyses/2021-01-14_ACL-Faniel_J-2021-Sante_conjuguee-Sante_une_repartition_complexe_des_competences.pdf" },
+        { "titre": "La Libre : qui sont les neuf ministres de la Santé en Belgique ? (2020)", "url": "https://www.lalibre.be/belgique/politique-belge/2020/03/04/coronavirus-qui-sont-les-neuf-ministres-de-la-sante-en-belgique-DWYSED32MZCUVNOL2UVNMCJCG4/" },
+        { "titre": "Le Spécialiste : 6, 9 ou 12 ministres de la Santé selon le décompte", "url": "https://www.lespecialiste.be/fr/actualites/qui-sont-nos-6-ministres-de-la-sante.html" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "sante-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "pensions-01",
+      "famille": "pensions",
+      "numero": 1,
+      "nom": "La Chaîne des Générations",
+      "rarete": "commune",
+      "en_gros": "Ta pension n'est pas rangée dans un coffre à ton nom. Les travailleurs d'aujourd'hui paient les pensions d'aujourd'hui : c'est la « répartition ».",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "Tes cotisations sont mises de côté pour ta propre pension. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Qui paie la pension légale de ta grand-mère aujourd'hui ?",
+        "choix": ["Son épargne personnelle", "Les cotisations des travailleurs actuels, complétées par l'État", "Sa banque"],
+        "reponse": 1,
+        "explication": "La pension légale fonctionne par répartition : les cotisations prélevées sur les salaires d'aujourd'hui financent les pensions d'aujourd'hui. L'État complète avec les impôts."
+      },
+      "stats": {
+        "type": "Solidarité",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Passage de Relais", "cout": 1, "degats": 20, "effet": "+10 PV à une carte alliée", "jeu": { "action": "soin", "valeur": 10, "cible": "une" } },
+          { "nom": "Pacte des Générations", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["secu-01"],
+      "sources": [
+        { "titre": "Wikifin (FSMA) : la pension légale", "url": "https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale" },
+        { "titre": "Test-Achats : pourquoi épargner pour sa pension", "url": "https://www.test-achats.be/invest/formation-financiere/pension/module-privatepensions/debutant/pourquoi-epargner-pour-sa-pension" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "pensions-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "pensions-02",
+      "famille": "pensions",
+      "numero": 2,
+      "nom": "Les Trois Étages",
+      "rarete": "commune",
+      "en_gros": "Ta pension a trois étages : la pension légale, celle de ton employeur, et ce que tu épargnes toi-même. Plus tu montes, moins c'est collectif.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Épargne-pension 2026 : jusqu'à 1 050 € par an, et l'État t'en rend 30 % en impôts."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "L'épargne-pension que tu ouvres toi-même à ta banque, c'est quel pilier ?",
+        "choix": ["Le 1er pilier", "Le 2e pilier", "Le 3e pilier"],
+        "reponse": 2,
+        "explication": "Le 1er pilier, c'est la pension légale ; le 2e, la pension complémentaire payée via ton employeur ; le 3e, ton épargne personnelle. On peut ouvrir une épargne-pension dès 18 ans."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 70,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Premier Pilier", "cout": 1, "degats": 20 },
+          { "nom": "Avantage Fiscal", "cout": 2, "degats": 40, "effet": "Tu récupères 1 € au tour suivant", "jeu": { "action": "budget", "soi": 1 } }
+        ]
+      },
+      "sources": [
+        { "titre": "SPF Finances : épargne-pension", "url": "https://fin.belgium.be/fr/particuliers/avantages-fiscaux/epargne-pension" },
+        { "titre": "Test-Achats : plafonds fiscaux 2026", "url": "https://www.test-achats.be/invest/investir/fiscalite-et-droits/articles/2025/12/plafonds-fiscaux-2026-epargne-investissement-belgique" }
+      ],
+      "liens": [],
+      "maj": "2026-12-18",
+      "illustration": "pensions-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "pensions-03",
+      "famille": "pensions",
+      "numero": 3,
+      "nom": "Le Compteur à 67",
+      "rarete": "commune",
+      "en_gros": "L'âge légal de la pension est passé de 65 à 66 ans en 2025. Il montera à 67 ans en 2030.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Né à partir de 1964 ? Ta pension légale, ce sera à 67 ans."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "En 2030, l'âge légal de la pension passera à 67 ans.",
+        "reponse": true,
+        "explication": "La loi votée en 2015 fait passer l'âge légal à 66 ans en 2025, puis à 67 ans en 2030. Partir plus tôt reste possible sous conditions de carrière : c'est la pension anticipée."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 80,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Tic Tac Légal", "cout": 1, "degats": 20 },
+          { "nom": "Report d'Âge", "cout": 2, "degats": 40, "effet": "L'adversaire perd 1 € au tour suivant", "jeu": { "action": "budget", "adversaire": -1 } }
+        ]
+      },
+      "liens": ["pensions-04"],
+      "sources": [
+        { "titre": "Service fédéral des Pensions : ce qui change en 2025 (PDF)", "url": "https://www.sfpd.fgov.be/media/files/3316/20241217_communiqu%C3%A9-changements2025.pdf" },
+        { "titre": "Wikifin : à quel âge pouvez-vous prendre votre pension ?", "url": "https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale/quand-demander-votre-pension/quel-age-pouvez" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "pensions-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "pensions-04",
+      "famille": "pensions",
+      "numero": 4,
+      "nom": "Le Bonus-Malus",
+      "rarete": "actu",
+      "en_gros": "Votée en mai 2026, la réforme des pensions crée un malus pour qui part avant l'âge légal sans assez d'années de travail. Et un bonus pour qui travaille plus longtemps.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Ils veulent qu'on bosse jusqu'à la tombe ! » ou « Ils veulent partir à 60 ans aux frais des jeunes ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Avec la réforme, qui risque un malus sur sa pension ?",
+        "choix": ["Celui qui part avant l'âge légal sans assez d'années de travail", "Tous ceux qui partent à l'âge légal", "Celui qui travaille après l'âge légal"],
+        "reponse": 0,
+        "explication": "Pour éviter le malus, il faut notamment 35 ans de carrière avec assez de jours réellement travaillés ; il est prévu à partir de 2027. Le gouvernement et les patrons parlent d'une réforme nécessaire pour payer les pensions ; syndicats et opposition dénoncent une perte pour les carrières hachées, souvent celles des femmes."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Malus", "cout": 1, "degats": 30 },
+          { "nom": "Bonus", "cout": 2, "degats": 40, "effet": "+20 PV à une carte alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une" } }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Solidarité coûtent 1 € de plus.",
+      "liens": ["pensions-03", "pensions-06"],
+      "sources": [
+        { "titre": "La DH : réforme des pensions, ce qui va changer (mai 2026)", "url": "https://www.dhnet.be/actu/belgique/2026/05/29/reforme-des-pensions-voici-ce-qui-va-vraiment-changer-pour-vous-EPAQA3SW55BM5GFBOWHHT6IF7Q/" },
+        { "titre": "VRT : accord définitif sur la réforme des pensions (mars 2026)", "url": "https://www.vrt.be/vrtnws/fr/2026/03/06/accord-definitif-sur-la-reforme-des-pensions-trouve-au-sein-du-g/" },
+        { "titre": "RTBF : le bonus-malus reporté, 5 questions", "url": "https://www.rtbf.be/article/le-bonus-malus-pension-de-l-arizona-est-reporte-les-consequences-pour-les-futurs-pensionnes-en-5-questions-11635319" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "pensions-04.svg",
+      "statut": "brouillon",
+      "regle_actu": { "type": "Solidarité", "cout": 1 }
+    },
+    {
+      "id": "pensions-05",
+      "famille": "pensions",
+      "numero": 5,
+      "nom": "Le Plancher",
+      "rarete": "rare",
+      "en_gros": "Avec une carrière assez longue, ta pension ne peut pas descendre sous un minimum. C'est la « pension minimum garantie ».",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Mars 2026 : 2 305,44 € brut par mois pour un ménage, après une carrière complète de salarié."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Pour toucher la pension minimum garantie, il suffit d'avoir travaillé un an.",
+        "reponse": false,
+        "explication": "Il faut au moins deux tiers d'une carrière complète, avec un minimum de jours réellement travaillés. Si ta carrière est plus courte que 45 ans, le minimum est calculé au prorata."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Filet Plancher", "cout": 1, "degats": 10, "effet": "Annule la prochaine attaque adverse", "jeu": { "action": "bouclier" } },
+          { "nom": "Minimum Garanti", "cout": 2, "degats": 40 }
+        ]
+      },
+      "liens": ["secu-06"],
+      "sources": [
+        { "titre": "Wikifin : la pension minimum des salariés", "url": "https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale/la-pension-minimum-pour-salaries" },
+        { "titre": "Wikifin : la pension minimum", "url": "https://www.wikifin.be/fr/pension-et-preparation-de-la-retraite/pension-legale/la-pension-minimum" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "pensions-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "pensions-06",
+      "famille": "pensions",
+      "numero": 6,
+      "nom": "Le Sablier Démographique",
+      "rarete": "rare",
+      "en_gros": "On vit plus longtemps et il y a plus de pensionnés : les dépenses sociales grimpent. Selon les experts, elles passeront de 25,7 % à 27,2 % du PIB entre 2025 et 2050.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Pour payer les pensions de demain : travailler plus longtemps, cotiser plus, ou toucher moins ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Le PIB, utilisé pour mesurer ces dépenses, c'est…",
+        "choix": ["La richesse produite par le pays en un an", "Le budget de l'État", "L'argent des pensionnés"],
+        "reponse": 0,
+        "explication": "Le PIB mesure tout ce que le pays produit en un an. Dire que les dépenses sociales passent de 25,7 % à 27,2 % du PIB, c'est dire qu'elles prendront une part un peu plus grande de cette richesse."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Papy-Boom", "cout": 2, "degats": 40 },
+          { "nom": "Grain de Sable", "cout": 3, "degats": 60, "effet": "Bloque la prochaine attaque adverse de type Solidarité", "jeu": { "action": "bouclier", "type": "Solidarité" } }
+        ]
+      },
+      "combo": { "avec": "pensions-04", "effet": "Dégâts doublés quand « Le Bonus-Malus » est aussi dans ton camp" },
+      "liens": ["pensions-04"],
+      "sources": [
+        { "titre": "Forum for the Future : vieillissement, les dépenses sociales jusqu'en 2070 (rapport du Comité d'étude sur le vieillissement)", "url": "https://blog.forumforthefuture.be/fr/article/vieillissement-en-belgique-a-lhorizon-2070-les-depenses-sociales-augmentent-jusquen-2050-puis-se-stabilisent-.../31873" },
+        { "titre": "Econostrum : la facture sociale belge va grimper d'ici 2050", "url": "https://econostrum.info/belgique/vieillissement-la-facture-va-grimper/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "pensions-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "institutions-01",
+      "famille": "institutions",
+      "numero": 1,
+      "nom": "Le Mille-Feuille",
+      "rarete": "commune",
+      "en_gros": "La Belgique est un État fédéral : un niveau national, 3 Régions et 3 Communautés. Chacun a ses ministres, son parlement et ses lois.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "1 État fédéral, 3 Régions, 3 Communautés… et 6 réformes de l'État depuis 1970."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Combien de Régions compte la Belgique ?",
+        "choix": ["2", "3", "4"],
+        "reponse": 1,
+        "explication": "La Région flamande, la Région wallonne et la Région de Bruxelles-Capitale. Il y a aussi 3 Communautés : flamande, française et germanophone."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Couche par Couche", "cout": 1, "degats": 20 },
+          { "nom": "Fédéralisme", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["institutions-02"],
+      "sources": [
+        { "titre": "Belgium.be : la structure de l'État fédéral", "url": "https://www.belgium.be/en/about_belgium/government/federale_staat/structure" },
+        { "titre": "Larousse : Belgique, institutions", "url": "https://www.larousse.fr/encyclopedie/pays/Belgique_institutions/108228" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "institutions-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "institutions-02",
+      "famille": "institutions",
+      "numero": 2,
+      "nom": "Les Jumeaux Pas Identiques",
+      "rarete": "commune",
+      "en_gros": "Les Régions s'occupent du territoire : emploi, logement, routes, environnement. Les Communautés s'occupent des personnes : école, culture, sport.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "À Bruxelles, qui s'occupe de l'école d'un élève francophone : la Région ou la Communauté ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Qui organise et finance ton école ?",
+        "choix": ["La Région", "La Communauté", "La province"],
+        "reponse": 1,
+        "explication": "L'enseignement est une compétence des Communautés, liées à la langue. À Bruxelles, une école francophone dépend de la Communauté française (Fédération Wallonie-Bruxelles), une école néerlandophone de la Communauté flamande."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Territoire", "cout": 1, "degats": 20 },
+          { "nom": "Langue", "cout": 2, "degats": 40, "effet": "La prochaine attaque adverse a 1 chance sur 2 de rater", "jeu": { "action": "etourdir" } }
+        ]
+      },
+      "liens": ["institutions-01"],
+      "sources": [
+        { "titre": "Belgium.be : la structure de l'État fédéral", "url": "https://www.belgium.be/en/about_belgium/government/federale_staat/structure" },
+        { "titre": "Sénat : la structure de la Belgique (PDF)", "url": "https://www.senaat.be/doc/infofiches/structuurvanbelgie2docsfr.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "institutions-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "institutions-03",
+      "famille": "institutions",
+      "numero": 3,
+      "nom": "La Mairie du Coin",
+      "rarete": "commune",
+      "en_gros": "La commune, c'est le pouvoir le plus proche de toi : carte d'identité, propreté, police locale, écoles communales. Tu votes pour elle dès 18 ans.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "En 1977, les fusions font passer la Belgique de 2 359 à 596 communes. D'autres fusions ont suivi en 2019 et en 2025."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "C'est ta commune qui te délivre ta carte d'identité.",
+        "reponse": true,
+        "explication": "La carte d'identité se demande à l'administration communale. La commune tient aussi le registre de la population : c'est elle qui sait où tu habites."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 70,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Guichet Population", "cout": 1, "degats": 20 },
+          { "nom": "Conseil Communal", "cout": 2, "degats": 40 }
+        ]
+      },
+      "sources": [
+        { "titre": "Sénat français : les fusions de communes, étude de législation comparée", "url": "https://www.senat.fr/lc/lc363/lc363_mono.html" },
+        { "titre": "Union des Villes et Communes de Wallonie : fusions", "url": "https://www.uvcw.be/fusion/fonctionnement/art-7515" }
+      ],
+      "liens": [],
+      "maj": "2026-12-18",
+      "illustration": "institutions-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "institutions-04",
+      "famille": "institutions",
+      "numero": 4,
+      "nom": "La Septième Réforme ?",
+      "rarete": "actu",
+      "en_gros": "En septembre 2026, le Premier ministre Bart De Wever a relancé l'idée d'une 7e réforme de l'État. Les partis sont très divisés, et il faut une majorité des deux tiers.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Encore une réforme pour couper le pays en morceaux ! » ou « Ce pays est ingérable, il faut tout simplifier ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Pour modifier la Constitution, quelle majorité faut-il au Parlement ?",
+        "choix": ["La moitié plus un", "Les deux tiers", "L'unanimité"],
+        "reponse": 1,
+        "explication": "Changer la Constitution demande une majorité des deux tiers. Pour les partisans d'une réforme, il faut simplifier et rendre plus d'autonomie aux entités ; pour ses opposants, il faut d'abord renforcer ce qui unit le pays."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 60,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Article 195", "cout": 2, "degats": 40, "effet": "La prochaine attaque adverse a 1 chance sur 2 de rater", "jeu": { "action": "etourdir" } },
+          { "nom": "Deux Tiers", "cout": 3, "degats": 70 }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Institution perdent 10 PV.",
+      "liens": ["institutions-01", "institutions-06"],
+      "sources": [
+        { "titre": "VRT : De Wever évoque une réforme institutionnelle (septembre 2026)", "url": "https://www.vrt.be/vrtnws/fr/2026/09/17/budget-federal-bart-de-wever-vise-un-accord-satisfaisant-pu/" },
+        { "titre": "La Libre : pourquoi De Wever agite une nouvelle réforme de l'État (septembre 2026)", "url": "https://www.lalibre.be/belgique/politique-belge/2026/09/20/pourquoi-bart-de-wever-agite-le-spectre-dune-nouvelle-reforme-de-letat-QGVKJ5XGEBDU5GRSVNLGK5TGSA/" },
+        { "titre": "CRISP : y aura-t-il une septième réforme de l'État ?", "url": "https://www.crisp.be/fr/index.php?controller=attachment&id_attachment=5080" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "institutions-04.svg",
+      "statut": "brouillon",
+      "regle_actu": { "type": "Institution", "pv": -10 }
+    },
+    {
+      "id": "institutions-05",
+      "famille": "institutions",
+      "numero": 5,
+      "nom": "Les Dix Provinces",
+      "rarete": "rare",
+      "en_gros": "La Belgique compte 10 provinces : 5 en Flandre, 5 en Wallonie. Et Bruxelles n'en fait partie d'aucune !",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Bruxelles, c'est dans quelle province ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "La Région de Bruxelles-Capitale fait partie de la province du Brabant.",
+        "reponse": false,
+        "explication": "Depuis la scission de la province de Brabant en 1995, Bruxelles n'appartient à aucune province. Il reste le Brabant flamand d'un côté et le Brabant wallon de l'autre."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Scission", "cout": 2, "degats": 40, "effet": "Dégâts doublés contre une carte Institution", "jeu": { "action": "double", "type": "Institution" } },
+          { "nom": "Gouverneur", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["institutions-01"],
+      "sources": [
+        { "titre": "Université Laval (CEFAN) : l'État belge", "url": "https://axl.cefan.ulaval.ca/europe/belgiqueetat.htm" },
+        { "titre": "Belgium.be : la structure de l'État fédéral", "url": "https://www.belgium.be/en/about_belgium/government/federale_staat/structure" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "institutions-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "institutions-06",
+      "famille": "institutions",
+      "numero": 6,
+      "nom": "Le Compromis à la Belge",
+      "rarete": "rare",
+      "en_gros": "Au gouvernement fédéral, il y a autant de ministres francophones que néerlandophones, Premier ministre mis à part. C'est écrit dans la Constitution.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Ces règles de parité : une protection indispensable, ou un frein qui bloque tout ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Au gouvernement fédéral, il y a autant de ministres francophones que néerlandophones (le Premier ministre mis à part).",
+        "reponse": true,
+        "explication": "L'article 99 de la Constitution impose cette parité, pour protéger la minorité francophone au niveau fédéral. En échange, les néerlandophones ont des garanties à Bruxelles, où ils sont minoritaires."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Parité", "cout": 1, "degats": 20, "effet": "+20 PV à une carte alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une" } },
+          { "nom": "Sonnette d'Alarme", "cout": 2, "degats": 40, "effet": "Annule la prochaine attaque adverse", "jeu": { "action": "bouclier" } }
+        ]
+      },
+      "combo": { "avec": "institutions-04", "effet": "Dégâts doublés quand « La Septième Réforme ? » est aussi dans ton camp" },
+      "liens": ["institutions-04", "sante-06"],
+      "sources": [
+        { "titre": "La Chambre : fiche sur la Constitution et l'État fédéral (PDF)", "url": "https://www.lachambre.be/kvvcr/pdf_sections/pri/fiche/fr_01_00.pdf" },
+        { "titre": "CRISP : positions et revendications francophones", "url": "https://www.crisp.be/en/70-francophone-positions-and-claims" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "institutions-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "democratie-01",
+      "famille": "democratie",
+      "numero": 1,
+      "nom": "L'Isoloir Obligatoire",
+      "rarete": "commune",
+      "en_gros": "En Belgique, aller voter est obligatoire aux élections fédérales, régionales et européennes. Depuis 2024, plus aux communales en Flandre.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "En 2024, les Flamands devaient encore aller voter aux communales. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Pour quelles élections le vote n'est-il plus obligatoire depuis 2024 ?",
+        "choix": ["Les européennes, partout", "Les communales et provinciales en Flandre", "Les fédérales à Bruxelles"],
+        "reponse": 1,
+        "explication": "La Flandre a supprimé l'obligation pour ses élections locales d'octobre 2024 ; ailleurs, et pour les autres élections, voter reste obligatoire. Pour les uns, l'obligation garantit que tout le monde pèse ; pour les autres, voter doit rester un choix libre."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Convocation", "cout": 1, "degats": 20 },
+          { "nom": "Urne Pleine", "cout": 2, "degats": 40, "effet": "+10 PV à cette carte si une carte Institution est aussi dans ton camp", "jeu": { "action": "soin", "valeur": 10, "cible": "soi", "si_type": "Institution" } }
+        ]
+      },
+      "liens": ["democratie-05"],
+      "sources": [
+        { "titre": "L'Avenir : la Flandre supprime l'obligation du vote (2024)", "url": "https://www.lavenir.net/actu/belgique/2024/09/06/elections-communales-2024-la-flandre-supprime-lobligation-du-vote-WPDXQEEOJBANLO2Q4ANBWWZONE/" },
+        { "titre": "VRT : suppression du vote obligatoire en Flandre (2024)", "url": "https://www.vrt.be/vrtnws/fr/2024/09/11/suppression-du-vote-obligatoire-en-flandre-faut-il-encore-alle/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "democratie-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "democratie-02",
+      "famille": "democratie",
+      "numero": 2,
+      "nom": "Les 150 Fauteuils",
+      "rarete": "commune",
+      "en_gros": "La Chambre compte 150 députés, élus pour 5 ans. Ce sont eux qui votent les lois fédérales et contrôlent le gouvernement.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "150 députés, 5 ans de mandat. Dernières élections : 9 juin 2024."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Les députés de la Chambre sont élus pour 5 ans.",
+        "reponse": true,
+        "explication": "Depuis 2014, les élections fédérales ont lieu tous les 5 ans, le même jour que les européennes et les régionales. Les dernières ont eu lieu le 9 juin 2024."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Séance Plénière", "cout": 1, "degats": 20 },
+          { "nom": "Motion de Méfiance", "cout": 3, "degats": 60, "effet": "Si la cible est une carte Institution, elle repart dans la pioche", "jeu": { "action": "renvoi", "type": "Institution" } }
+        ]
+      },
+      "liens": ["democratie-03"],
+      "sources": [
+        { "titre": "La Chambre : magazine « Comment élabore-t-on une loi ? » (PDF)", "url": "https://www.dekamer.be/kvvcr/pdf_sections/pri/magazine/033_Magazine_FR_WEB.pdf" },
+        { "titre": "La Chambre : fiche info sur la Chambre (PDF)", "url": "https://www.dekamer.be/pdf_sections/pri/fiche/fr_11_04.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "democratie-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "democratie-03",
+      "famille": "democratie",
+      "numero": 3,
+      "nom": "La Fabrique à Lois",
+      "rarete": "commune",
+      "en_gros": "Une loi part d'un texte du gouvernement ou de députés, passe en commission puis au vote. Le Roi la signe et elle paraît au Moniteur belge.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Le Roi peut-il refuser de signer une loi votée par le Parlement ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Un texte de loi déposé par des députés s'appelle…",
+        "choix": ["Un projet de loi", "Une proposition de loi", "Un décret"],
+        "reponse": 1,
+        "explication": "Le gouvernement dépose des « projets de loi », les députés des « propositions de loi ». Un « décret », c'est une loi votée par un parlement de Région ou de Communauté."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Amendement", "cout": 1, "degats": 20, "effet": "Annule la prochaine attaque adverse", "jeu": { "action": "bouclier" } },
+          { "nom": "Moniteur Belge", "cout": 2, "degats": 40 }
+        ]
+      },
+      "liens": ["democratie-02", "institutions-01"],
+      "sources": [
+        { "titre": "La Chambre : magazine « Comment élabore-t-on une loi ? » (PDF)", "url": "https://www.dekamer.be/kvvcr/pdf_sections/pri/magazine/033_Magazine_FR_WEB.pdf" },
+        { "titre": "La Chambre : l'initiative législative (fiche PDF)", "url": "https://www.dekamer.be/pdf_sections/pri/fiche/fr_12_00.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "democratie-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "democratie-04",
+      "famille": "democratie",
+      "numero": 4,
+      "nom": "Le Sénat en Sursis",
+      "rarete": "actu",
+      "en_gros": "Le gouvernement veut supprimer le Sénat. En 2026, le Sénat puis la Chambre ont voté une première étape, mais d'autres votes doivent encore suivre.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Un club de planqués qui coûte une fortune ! » ou « On supprime un contre-pouvoir pour trois sous ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Fin 2026, où en est la suppression du Sénat ?",
+        "choix": ["Il est déjà supprimé", "Une première étape est votée, d'autres votes doivent suivre", "Le projet a été abandonné"],
+        "reponse": 1,
+        "explication": "En avril puis en juillet 2026, le Sénat et la Chambre ont voté la révision de l'article 195 de la Constitution, qui ouvre la voie. Pour les partisans, c'est une économie et une simplification ; pour les opposants, on perd un lieu de dialogue entre Communautés."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Article 195", "cout": 1, "degats": 30 },
+          { "nom": "Dernière Séance", "cout": 3, "degats": 60, "effet": "Tu récupères 1 € au tour suivant", "jeu": { "action": "budget", "soi": 1 } }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Institution coûtent 1 € de plus.",
+      "liens": ["institutions-04"],
+      "sources": [
+        { "titre": "RTBF : la Chambre approuve la révision de l'article 195 (juillet 2026)", "url": "https://www.rtbf.be/article/reforme-du-senat-la-chambre-approuve-la-revision-de-l-article-195-de-la-constitution-11751850" },
+        { "titre": "L'Avenir : le Sénat valide la première étape de sa disparition (avril 2026)", "url": "https://www.lavenir.net/actu/belgique/politique/2026/04/03/le-senat-valide-la-premiere-etape-de-sa-disparition-avec-laide-du-vlaams-belang-mais-sans-le-mr-nous-ne-voulions-pas-etre-captifs-des-extremistes-4IK4W5COJFA23EBI7SU2EZCWGE/" },
+        { "titre": "La Libre : suppression du Sénat, un vote incertain (avril 2026)", "url": "https://www.lalibre.be/belgique/politique-belge/2026/04/03/suppression-du-senat-un-vote-incertain-jusquau-bout-et-de-vives-tensions-6MPBNVDRPNB4VNJUXOICX62TAQ/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "democratie-04.svg",
+      "statut": "brouillon",
+      "regle_actu": { "type": "Institution", "cout": 1 }
+    },
+    {
+      "id": "democratie-05",
+      "famille": "democratie",
+      "numero": 5,
+      "nom": "Le Vote à 16 Ans",
+      "rarete": "rare",
+      "en_gros": "Aux élections européennes de 2024, les jeunes de 16 et 17 ans ont pu voter pour la première fois. Pour toutes les autres élections, il faut toujours 18 ans.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Voter à 16 ans : bonne idée, ou trop tôt ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "En 2024, des jeunes de 16 ans ont pu voter en Belgique.",
+        "reponse": true,
+        "explication": "C'était pour les élections européennes du 9 juin 2024. Une loi voulait limiter ce vote aux majeurs, mais la Cour constitutionnelle l'a suspendue en mars 2024."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Première Fois", "cout": 1, "degats": 20, "effet": "+10 PV à une carte Droits alliée", "jeu": { "action": "soin", "valeur": 10, "cible": "une", "type": "Droits" } },
+          { "nom": "Génération Urne", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["democratie-01", "justice-06"],
+      "sources": [
+        { "titre": "Curia : Cour constitutionnelle, arrêt n° 35/2024 du 21 mars 2024", "url": "https://curia.europa.eu/site/jcms/p1_1000083328/fr/cour-constitutionnelle-belgique-arret-n-35/2024-du-21-mars-2024" },
+        { "titre": "La Libre : les élections du 9 juin 2024 en neuf questions", "url": "https://www.lalibre.be/belgique/politique-belge/2024/06/08/les-elections-du-9-juin-2024-en-neuf-questions-4TLOPQ45CRBLVF6MAZ5YBHSN7M/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "democratie-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "democratie-06",
+      "famille": "democratie",
+      "numero": 6,
+      "nom": "Le Record du Monde",
+      "rarete": "rare",
+      "en_gros": "Avec le vote proportionnel et des partis séparés par langue, aucun parti ne gouverne seul : il faut des coalitions. En 2010-2011, il a fallu 541 jours pour en former une !",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "541 jours sans nouveau gouvernement fédéral : record du monde en temps de paix."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "En Belgique, un seul parti gagne généralement assez de sièges pour gouverner seul.",
+        "reponse": false,
+        "explication": "Les sièges sont répartis à la proportionnelle et chaque parti ne se présente que d'un côté de la frontière linguistique. Il faut donc toujours une coalition de plusieurs partis, ce qui peut prendre très longtemps."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Note du Formateur", "cout": 1, "degats": 10, "effet": "La prochaine attaque adverse a 1 chance sur 2 de rater", "jeu": { "action": "etourdir" } },
+          { "nom": "Coalition", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["institutions-06"],
+      "sources": [
+        { "titre": "La Libre : 541 jours en 19 dates clés", "url": "https://www.lalibre.be/belgique/politique-belge/541-jours-en-19-dates-cles-51b8dd94e4b0de6db9c3db3f" },
+        { "titre": "Guinness World Records : la plus longue période sans gouvernement", "url": "https://www.guinnessworldrecords.com/world-records/96893-longest-time-without-a-government-in-peacetime" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "democratie-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "justice-01",
+      "famille": "justice",
+      "numero": 1,
+      "nom": "La Pyramide des Tribunaux",
+      "rarete": "commune",
+      "en_gros": "Un petit litige va chez le juge de paix, une affaire plus grave au tribunal de première instance, puis éventuellement en appel. Tout en haut trône la Cour de cassation.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "La Cour de cassation rejuge toute l'affaire depuis le début. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Quelle juridiction est tout en haut de la pyramide judiciaire ?",
+        "choix": ["La justice de paix", "La Cour de cassation", "Le tribunal de police"],
+        "reponse": 1,
+        "explication": "La Cour de cassation ne rejuge pas les faits. Elle vérifie seulement que les juges ont bien appliqué la loi, et peut faire recommencer le procès ailleurs."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Appel", "cout": 1, "degats": 20, "effet": "Cette attaque ne peut pas rater", "jeu": { "action": "infaillible" } },
+          { "nom": "Cassation", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["justice-06"],
+      "sources": [
+        { "titre": "Cours et tribunaux de Belgique : le système judiciaire", "url": "https://rechtbanken-tribunaux.be/fr/le-systeme-judiciaire-belge/cour-dassises" },
+        { "titre": "Portail e-Justice européen : juridictions en Belgique", "url": "https://e-justice.europa.eu/topics/taking-legal-action/legal-systems-eu-and-national/national-specialised-courts/be_fr" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "justice-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "justice-02",
+      "famille": "justice",
+      "numero": 2,
+      "nom": "Le Duo Bleu",
+      "rarete": "commune",
+      "en_gros": "La police belge a deux étages : la police locale, organisée en zones, et la police fédérale. Ensemble, elles forment la « police intégrée ».",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Environ 175 zones de police locale en 2026. Le gouvernement veut en fusionner."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Chaque commune a forcément sa propre zone de police.",
+        "reponse": false,
+        "explication": "Beaucoup de zones regroupent plusieurs communes. Le gouvernement encourage les fusions ; certaines communes préfèrent garder une police proche de chez elles."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Agent de Quartier", "cout": 1, "degats": 20 },
+          { "nom": "Renfort Fédéral", "cout": 2, "degats": 40, "effet": "+10 PV à une carte Institution alliée", "jeu": { "action": "soin", "valeur": 10, "cible": "une", "type": "Institution" } }
+        ]
+      },
+      "liens": ["institutions-03"],
+      "sources": [
+        { "titre": "Police.be : structure de la police locale", "url": "https://www.police.be/5284/propos/organisation-policiere/structure-de-la-police-locale" },
+        { "titre": "La DH : il manque plus de 1 300 agents de quartier (novembre 2026)", "url": "https://www.dhnet.be/dernieres-depeches/2026/11/23/il-manque-plus-de-1300-agents-de-quartier-XFEJOYISXBD4NCTBXQD7J7LZZQ/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "justice-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "justice-03",
+      "famille": "justice",
+      "numero": 3,
+      "nom": "L'Avocat pour Tous",
+      "rarete": "commune",
+      "en_gros": "Pas les moyens de payer un avocat ? L'aide juridique peut le prendre en charge, en tout ou en partie, selon tes revenus.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "Un premier conseil juridique est gratuit pour tout le monde. → Vrai !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Où demander un avocat « pro deo » ?",
+        "choix": ["Au bureau d'aide juridique (BAJ)", "À ta commune", "Au commissariat"],
+        "reponse": 0,
+        "explication": "Le bureau d'aide juridique vérifie tes revenus et te désigne un avocat. Depuis le 1er septembre 2026, la demande peut aussi se faire en ligne."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Premier Conseil", "cout": 1, "degats": 20 },
+          { "nom": "Pro Deo", "cout": 2, "degats": 40, "effet": "+20 PV à une carte Droits alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une", "type": "Droits" } }
+        ]
+      },
+      "liens": ["secu-06"],
+      "sources": [
+        { "titre": "SPF Justice : aide juridique de deuxième ligne, nouvelles règles", "url": "https://www.justice.belgium.be/fr/nouvelles/autres_communiques/aide_juridique_de_deuxieme_ligne_nouvelles_regles" },
+        { "titre": "Portail e-Justice européen : aide juridique en Belgique", "url": "https://e-justice.europa.eu/topics/taking-legal-action/legal-aid/be_fr" },
+        { "titre": "Police.be : l'aide juridique gratuite appelée « pro deo »", "url": "https://www.police.be/5337/actualites/laide-juridique-gratuite-appelee-pro-deo" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "justice-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "justice-04",
+      "famille": "justice",
+      "numero": 4,
+      "nom": "Le Matelas au Sol",
+      "rarete": "actu",
+      "en_gros": "Les prisons belges sont pleines à craquer. En juin 2026, 13 617 détenus pour 11 064 places, et 671 dormaient sur un matelas posé par terre.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Les prisons, c'est des hôtels cinq étoiles ! » ou « Il n'y a qu'à libérer tout le monde ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "En juin 2026, combien de détenus y avait-il pour environ 11 000 places ?",
+        "choix": ["Environ 9 000", "Environ 13 600", "Environ 20 000"],
+        "reponse": 1,
+        "explication": "Le gouvernement mise sur de nouvelles places, dont 1 300 annoncées en 2026. Des organisations de droits humains demandent plutôt de réduire le nombre de détenus, avec plus de peines alternatives."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Cellule Pleine", "cout": 1, "degats": 30 },
+          { "nom": "Peine Alternative", "cout": 2, "degats": 40, "effet": "La cible repart dans la pioche au lieu de subir des dégâts", "jeu": { "action": "renvoi" } }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Droits perdent 10 PV.",
+      "liens": ["justice-01"],
+      "sources": [
+        { "titre": "L'Avenir : surpopulation carcérale, les normes non respectées (décembre 2026)", "url": "https://www.lavenir.net/actu/belgique/2026/12/10/surpopulation-carcerale-les-normes-des-cellules-que-la-belgique-ne-respecte-pas-UWYS2IALLVA5PHCC7BQP3BJIHQ/" },
+        { "titre": "La Libre : 1 300 places supplémentaires en prison (août 2026)", "url": "https://www.lalibre.be/belgique/judiciaire/2026/08/02/le-gouvernement-veut-creer-1300-places-supplementaires-en-prison-pour-lutter-contre-la-surpopulation-carcerale-GO7G6EWXV5F6LGVUDLNFZGBPVE/" },
+        { "titre": "Institut fédéral des droits humains : surpopulation carcérale", "url": "https://institutfederaldroitshumains.be/fr/publications/communication-au-conseil-de-leurope-sur-la-surpopulation-carcerale" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "justice-04.svg",
+      "statut": "brouillon",
+      "regle_actu": { "type": "Droits", "pv": -10 }
+    },
+    {
+      "id": "justice-05",
+      "famille": "justice",
+      "numero": 5,
+      "nom": "Le Jury du Peuple",
+      "rarete": "rare",
+      "en_gros": "Pour les crimes les plus graves, ce sont des citoyens tirés au sort qui décident : 12 jurés à la cour d'assises. Toi aussi, tu pourrais être appelé un jour.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Faire juger les crimes par des citoyens tirés au sort : vraie justice du peuple, ou trop risqué ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "À la cour d'assises, ce sont des citoyens tirés au sort qui décident si l'accusé est coupable.",
+        "reponse": true,
+        "explication": "Les 12 jurés sont tirés au sort parmi les électeurs. Pour les uns, c'est la justice rendue au nom du peuple ; pour les autres, une procédure trop lourde qu'il faudrait confier à des juges professionnels."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Tirage au Sort", "cout": 1, "degats": 20, "effet": "Au hasard : +20 dégâts ou rien", "jeu": { "action": "hasard", "valeur": 20 } },
+          { "nom": "Verdict", "cout": 3, "degats": 70 }
+        ]
+      },
+      "liens": ["democratie-02"],
+      "sources": [
+        { "titre": "Cours et tribunaux de Belgique : la cour d'assises", "url": "https://rechtbanken-tribunaux.be/fr/le-systeme-judiciaire-belge/cour-dassises" },
+        { "titre": "Police.be : être désigné juré de cour d'assises", "url": "https://www.police.be/5337/node/19728" },
+        { "titre": "La Libre : faut-il tuer ou sauver la cour d'assises ? (2015)", "url": "https://www.lalibre.be/belgique/2015/10/07/faut-il-tuer-ou-sauver-la-cour-dassises-MXD3SWRDIFA45KT6IMBAU2VS6A/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "justice-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "justice-06",
+      "famille": "justice",
+      "numero": 6,
+      "nom": "Les Gardiens de la Constitution",
+      "rarete": "rare",
+      "en_gros": "La Cour constitutionnelle peut annuler une loi qui viole la Constitution. Elle compte 12 juges : 6 francophones et 6 néerlandophones.",
+      "encadre": {
+        "type": "combo",
+        "titre": "Combo",
+        "texte": "Avec « Le Compte à Rebours » : c'est elle qui a validé l'essentiel de la réforme du chômage."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Que peut faire la Cour constitutionnelle ?",
+        "choix": ["Annuler une loi contraire à la Constitution", "Envoyer quelqu'un en prison", "Dissoudre le Parlement"],
+        "reponse": 0,
+        "explication": "Un citoyen, une association ou un juge peut lui demander de vérifier une loi. Si la loi viole la Constitution, la Cour peut l'annuler, même si le Parlement l'a votée."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Recours en Annulation", "cout": 2, "degats": 40, "effet": "Annule la règle Actu en cours", "jeu": { "action": "annule_actu" } },
+          { "nom": "Arrêt", "cout": 3, "degats": 60 }
+        ]
+      },
+      "combo": { "avec": "secu-04", "effet": "Dégâts doublés quand « Le Compte à Rebours » est aussi dans ton camp" },
+      "liens": ["secu-04", "democratie-05"],
+      "sources": [
+        { "titre": "Portail e-Justice européen : juridictions spécialisées en Belgique", "url": "https://e-justice.europa.eu/topics/taking-legal-action/legal-systems-eu-and-national/national-specialised-courts/be_fr" },
+        { "titre": "La Chambre : la Cour constitutionnelle (PDF)", "url": "https://www.lachambre.be/kvvcr/pdf_sections/jurid/cour_constitutionnelle.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "justice-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "impots-01",
+      "famille": "impots",
+      "numero": 1,
+      "nom": "L'Escalier Fiscal",
+      "rarete": "commune",
+      "en_gros": "L'impôt sur le revenu monte par marches, de 25 % à 50 %. Chaque taux ne touche que la partie de ton revenu qui se trouve sur sa marche.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "Si tu atteins la tranche à 50 %, tout ton salaire est taxé à 50 %. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Ton revenu dépasse le seuil de la tranche à 50 %. Qu'est-ce qui est taxé à 50 % ?",
+        "choix": ["Tout ton revenu", "Seulement la partie au-dessus du seuil", "Rien, c'est une légende"],
+        "reponse": 1,
+        "explication": "Le barème est progressif : la première partie de ton revenu n'est pas taxée du tout, puis chaque tranche a son taux. Ta commune ajoute ensuite sa propre taxe additionnelle."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Première Marche", "cout": 1, "degats": 20 },
+          { "nom": "Tranche à 50 %", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["impots-05"],
+      "sources": [
+        { "titre": "Wolters Kluwer : réforme de l'impôt des personnes physiques (août 2026)", "url": "https://www.wolterskluwer.com/fr-be/expert-insights/personal-income-tax-reform" },
+        { "titre": "SPF Finances : document préparatoire de la déclaration (PDF)", "url": "https://fin.belgium.be/sites/default/files/media/documents/part01fr.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "impots-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "impots-02",
+      "famille": "impots",
+      "numero": 2,
+      "nom": "Le Ticket de Caisse",
+      "rarete": "commune",
+      "en_gros": "Chaque fois que tu achètes quelque chose, tu paies un impôt sans le voir : la TVA. Le taux normal est de 21 %, avec des taux réduits de 12 % et 6 %.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Sur un jeu vidéo à 60 €, environ 10,41 € partent en TVA."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Quel est le taux normal de TVA en Belgique ?",
+        "choix": ["6 %", "12 %", "21 %"],
+        "reponse": 2,
+        "explication": "Le taux de 21 % s'applique par défaut : vêtements, électronique, meubles… Des taux réduits existent, par exemple 12 % pour les repas au restaurant (hors boissons) et 6 % pour certains travaux dans un logement ancien."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 70,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Code-Barres", "cout": 1, "degats": 20 },
+          { "nom": "21 %", "cout": 2, "degats": 40, "effet": "L'adversaire perd 1 € au tour suivant", "jeu": { "action": "budget", "adversaire": -1 } }
+        ]
+      },
+      "sources": [
+        { "titre": "La Libre : pourquoi il est si délicat de toucher à la TVA", "url": "https://www.lalibre.be/belgique/politique-belge/pourquoi-il-est-si-delicat-de-toucher-a-la-tva-en-belgique-5BPHPYWXLBG2FA5Z2GLZC3IWPI/" },
+        { "titre": "BDO : changements de TVA en Belgique en 2026 (en anglais)", "url": "https://www.bdo.global/en-gb/insights/tax/indirect-tax/belgium-vat-and-excise-duty-changes-in-2026" }
+      ],
+      "liens": [],
+      "maj": "2026-12-18",
+      "illustration": "impots-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "impots-03",
+      "famille": "impots",
+      "numero": 3,
+      "nom": "La Montagne de Dettes",
+      "rarete": "commune",
+      "en_gros": "Chaque année, l'État dépense plus qu'il ne gagne : c'est le déficit. Il emprunte la différence, et ces emprunts s'empilent : c'est la dette.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Fin 2025 : une dette de 107,9 % du PIB et un déficit de 5,2 %, le plus gros de la zone euro."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Le « déficit » de l'État, c'est…",
+        "choix": ["Ce qu'il dépense en plus de ce qu'il gagne en un an", "Le total de tout ce qu'il doit", "Les impôts que personne n'a payés"],
+        "reponse": 0,
+        "explication": "Le déficit se mesure sur une année ; la dette, c'est l'addition de tous les déficits passés. Pour les uns, il faut réduire vite les dépenses ; pour les autres, couper trop fort freine l'économie et les services publics."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Intérêts", "cout": 1, "degats": 20, "effet": "+10 dégâts par tour passé en jeu", "jeu": { "action": "cumul", "valeur": 10 } },
+          { "nom": "Plan d'Économies", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["pensions-06"],
+      "sources": [
+        { "titre": "La DH : le plus gros déficit de la zone euro (avril 2026)", "url": "https://www.dhnet.be/actu/economie/2026/04/22/la-belgique-affichait-lannee-derniere-le-plus-gros-deficit-budgetaire-de-la-zone-euro-ZARSIRABUZE5RCIB5BGT2FX4ME/" },
+        { "titre": "La Libre : 14 milliards à trouver d'ici 2028, selon la Banque nationale (juin 2026)", "url": "https://www.lalibre.be/economie/conjoncture/2026/06/12/il-faut-trouver-14-milliards-dici-fin-2028-pour-arriver-a-un-deficit-tenable-estime-la-banque-nationale-UPX5DADVT5DCVCCEA2QFMJVSWI/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "impots-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "impots-04",
+      "famille": "impots",
+      "numero": 4,
+      "nom": "La Taxe des Plus-Values",
+      "rarete": "actu",
+      "en_gros": "Depuis le 1er janvier 2026, le bénéfice fait en revendant des actions ou des fonds est taxé à 10 %. Les 10 000 premiers euros de bénéfice par an et par personne sont exonérés.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Enfin les riches paient leur part ! » ou « On punit ceux qui épargnent et investissent ! » Et toi ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Depuis 2026, quand tu revends des actions avec un gros bénéfice, une partie de ce bénéfice peut être taxée.",
+        "reponse": true,
+        "explication": "La taxe, votée à la Chambre en avril 2026, prélève 10 % au-delà de l'exonération annuelle. Ses partisans y voient plus de justice entre revenus du travail et du capital ; ses opposants craignent qu'elle décourage l'investissement."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "10 %", "cout": 1, "degats": 30 },
+          { "nom": "Exonération", "cout": 2, "degats": 40, "effet": "Bloque la prochaine attaque adverse de type Budget", "jeu": { "action": "bouclier", "type": "Budget" } }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Budget gagnent 10 PV.",
+      "liens": ["impots-06"],
+      "sources": [
+        { "titre": "La DH : la Chambre adopte la taxe sur les plus-values (avril 2026)", "url": "https://www.dhnet.be/actu/monde/2026/04/03/cest-officiel-la-chambre-adopte-la-taxe-sur-les-plus-values-6X6L6RXRM5DSFNCF2MC566VTUE/" },
+        { "titre": "RTBF : près de 290 millions déjà récoltés", "url": "https://www.rtbf.be/article/taxe-sur-les-plus-values-pres-de-290-millions-d-euros-deja-recoltes-l-objectif-2026-depasse-11823919" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "impots-04.svg",
+      "statut": "brouillon",
+      "regle_actu": { "type": "Budget", "pv": 10 }
+    },
+    {
+      "id": "impots-05",
+      "famille": "impots",
+      "numero": 5,
+      "nom": "Le Code Postal Fiscal",
+      "rarete": "rare",
+      "en_gros": "Ta commune ajoute sa propre taxe à ton impôt sur le revenu : les « additionnels communaux ». Chaque conseil communal choisit son taux.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Deux voisins, même salaire, mais de part et d'autre d'une limite communale : même impôt ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Toutes les communes appliquent la même taxe additionnelle sur ton impôt.",
+        "reponse": false,
+        "explication": "Chaque commune vote son taux, souvent entre 6 et 9 % de l'impôt fédéral. En 2026, 24 communes wallonnes l'ont augmenté pour équilibrer leur budget."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Additionnel", "cout": 1, "degats": 20, "effet": "+10 dégâts si une carte Institution est aussi dans ton camp", "jeu": { "action": "bonus", "valeur": 10, "si_type": "Institution" } },
+          { "nom": "Conseil Communal", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["institutions-03", "impots-01"],
+      "sources": [
+        { "titre": "Union des Villes et Communes de Wallonie : taux additionnels à l'IPP", "url": "https://uvcw.be/finances/etudes/art-1871" },
+        { "titre": "L'Avenir : 24 communes wallonnes ont augmenté leur taxe (février 2026)", "url": "https://www.lavenir.net/actu/belgique/politique/2026/02/13/impot-sur-les-personnes-physiques-24-communes-de-wallonie-ont-augmente-leur-taxe-sur-le-travail-entre-2025-et-2026-carte-et-tableau-2CV5IETMBVEZZLZNQNPQGQUSQY/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "impots-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "impots-06",
+      "famille": "impots",
+      "numero": 6,
+      "nom": "Le Champion du Monde",
+      "rarete": "rare",
+      "en_gros": "Selon l'OCDE, aucun pays ne taxe autant le salaire d'un célibataire moyen que la Belgique. Impôts et cotisations du travailleur et du patron prennent 52,5 % de ce que le travail coûte.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Moins taxer le travail : bonne idée ? Mais alors, qui paie à la place ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Selon l'OCDE, quel pays taxe le plus le salaire d'un célibataire moyen ?",
+        "choix": ["La France", "La Belgique", "La Suède"],
+        "reponse": 1,
+        "explication": "En 2025, la Belgique arrive en tête des 38 pays de l'OCDE, avec 52,5 % contre 35,1 % en moyenne. Ces prélèvements financent la sécu et les services publics ; certains veulent les baisser, d'autres taxer davantage le capital ou la consommation pour compenser."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Coin Fiscal", "cout": 2, "degats": 40 },
+          { "nom": "Médaille d'Or", "cout": 3, "degats": 70, "effet": "+10 dégâts si une carte Travail est aussi dans ton camp", "jeu": { "action": "bonus", "valeur": 10, "si_famille": "travail" } }
+        ]
+      },
+      "combo": { "avec": "impots-04", "effet": "Dégâts doublés quand « La Taxe des Plus-Values » est aussi dans ton camp" },
+      "liens": ["secu-01", "impots-04"],
+      "sources": [
+        { "titre": "OCDE : Les impôts sur les salaires 2026, vue d'ensemble", "url": "https://www.oecd.org/fr/publications/2026/04/taxing-wages-2026_d1f39986/full-report/overview_d93131c3.html" },
+        { "titre": "RTBF : un travailleur belge isolé reste le plus taxé de l'OCDE", "url": "https://www.rtbf.be/article/un-travailleur-belge-isole-reste-le-plus-taxe-des-pays-membres-de-l-ocde-11713674" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "impots-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "education-01",
+      "famille": "education",
+      "numero": 1,
+      "nom": "L'Appel du Matin",
+      "rarete": "commune",
+      "en_gros": "En Belgique, l'obligation scolaire va de 5 à 18 ans. Elle commence à 5 ans depuis la rentrée 2020.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "De 5 à 18 ans : 13 années d'obligation scolaire."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "En Belgique, aller physiquement à l'école est obligatoire.",
+        "reponse": false,
+        "explication": "Ce qui est obligatoire, c'est d'apprendre, pas forcément à l'école : l'enseignement à domicile est permis, mais contrôlé. Dès 15 ou 16 ans, l'obligation peut aussi se faire à temps partiel, en alternance avec un travail."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Sonnerie", "cout": 1, "degats": 20 },
+          { "nom": "Bulletin", "cout": 2, "degats": 40 }
+        ]
+      },
+      "liens": ["education-03"],
+      "sources": [
+        { "titre": "L'Avenir : l'école obligatoire dès 5 ans (2020)", "url": "https://www.lavenir.net/cnt/dmf20200708_01489626" },
+        { "titre": "Bruxelles-J : qu'est-ce que l'obligation scolaire ?", "url": "https://www.bruxelles-j.be/etudier-se-former/enseignement-secondaire/quest-ce-que-lobligation-scolaire/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "education-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "education-02",
+      "famille": "education",
+      "numero": 2,
+      "nom": "Les Trois Réseaux",
+      "rarete": "commune",
+      "en_gros": "Les écoles francophones sont organisées en réseaux : celles de la Fédération (WBE), celles des communes et provinces, et le « libre », surtout catholique. Toutes sont financées par la Fédération Wallonie-Bruxelles.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Environ 1 élève sur 2 fréquente une école du réseau libre."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Une école catholique financée par la Fédération Wallonie-Bruxelles fait partie de quel réseau ?",
+        "choix": ["Le libre subventionné", "Wallonie-Bruxelles Enseignement", "L'officiel subventionné"],
+        "reponse": 0,
+        "explication": "Le réseau libre regroupe les écoles organisées par des associations, en grande majorité catholiques. Elles suivent les mêmes programmes de base et sont gratuites, comme les écoles publiques."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Pouvoir Organisateur", "cout": 1, "degats": 20 },
+          { "nom": "Pacte Scolaire", "cout": 2, "degats": 40, "effet": "+10 PV à une carte Institution alliée", "jeu": { "action": "soin", "valeur": 10, "cible": "une", "type": "Institution" } }
+        ]
+      },
+      "liens": ["institutions-02"],
+      "sources": [
+        { "titre": "Wallonie.be : comment s'organise l'enseignement ?", "url": "https://wallonie.be/fr/vivre-en-wallonie/etudes-et-formations/systeme-educatif" },
+        { "titre": "Eurydice : organisation du secteur éducatif privé", "url": "https://eurydice.eacea.ec.europa.eu/fr/eurypedia/belgium-french-community/organisation-du-secteur-educatif-prive" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "education-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "education-03",
+      "famille": "education",
+      "numero": 3,
+      "nom": "Le Tronc Commun",
+      "rarete": "commune",
+      "en_gros": "Côté francophone, tous les élèves suivent le même programme jusqu'en 3e secondaire : c'est le « tronc commun ». Le choix d'une filière arrive plus tard.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "Avec le tronc commun, on choisit le général ou le technique dès 12 ans. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Avec le tronc commun, jusqu'à quelle année tous les élèves suivent-ils le même programme ?",
+        "choix": ["La 6e primaire", "La 3e secondaire", "La 6e secondaire"],
+        "reponse": 1,
+        "explication": "Le tronc commun, prévu par le Pacte pour un enseignement d'excellence, se met en place année après année. L'idée : retarder le choix d'orientation pour éviter les filières « de relégation »."
+      },
+      "stats": {
+        "type": "Solidarité",
+        "pv": 80,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Même Programme", "cout": 1, "degats": 20, "effet": "+10 PV à toutes tes cartes Éducation", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes", "famille": "education" } },
+          { "nom": "Orientation", "cout": 2, "degats": 40 }
+        ]
+      },
+      "liens": ["education-04"],
+      "sources": [
+        { "titre": "Pacte pour un enseignement d'excellence : le tronc commun", "url": "https://pactepourunenseignementdexcellence.cfwb.be/mesures/le-tronc-commun-un-nouveau-parcours/" },
+        { "titre": "Ligue de l'Enseignement : ce qui change dans le secondaire", "url": "https://ligue-enseignement.be/education-enseignement/articles/breves/reforme-du-tronc-commun-en-belgique-ce-qui-change-dans-le-secondaire" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "education-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "education-04",
+      "famille": "education",
+      "numero": 4,
+      "nom": "Le Secondaire en Chantier",
+      "rarete": "actu",
+      "en_gros": "En octobre 2026, le gouvernement francophone a approuvé une réforme du début du secondaire. Le CE1D serait remplacé par le CESI et le redoublement redeviendrait possible.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Les profs sont toujours en grève ! » ou « Le gouvernement casse l'école ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Quel certificat doit remplacer le CE1D à la fin du tronc commun ?",
+        "choix": ["Le CEB", "Le CESI", "Le CESS"],
+        "reponse": 1,
+        "explication": "Le CESI, « certificat d'enseignement secondaire inférieur », est prévu par le projet approuvé en octobre 2026. Le gouvernement parle d'une réforme qui finalise le tronc commun ; des syndicats d'enseignants, en grève à plusieurs reprises en 2026, dénoncent ses effets sur l'emploi et les conditions de travail."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Décret", "cout": 1, "degats": 30 },
+          { "nom": "Grève", "cout": 2, "degats": 40, "effet": "Les deux joueurs perdent 1 € au tour suivant", "jeu": { "action": "budget", "soi": -1, "adversaire": -1 } }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Institution perdent 10 PV.",
+      "liens": ["education-03"],
+      "sources": [
+        { "titre": "L'Avenir : le gouvernement approuve la réforme du secondaire inférieur (octobre 2026)", "url": "https://www.lavenir.net/actu/belgique/politique/2026/10/23/cela-finalise-le-deploiement-du-tronc-commun-le-gouvernement-de-la-federation-approuve-la-reforme-du-secondaire-inferieur-SBBGD4KIJVEBPA4JIQSJD6LNIE/" },
+        { "titre": "La DH : réforme du secondaire inférieur (octobre 2026)", "url": "https://www.dhnet.be/actu/belgique/2026/10/23/reforme-du-secondaire-inferieur-le-gouvernement-de-la-fwb-approuve-le-decret-et-adapte-le-tronc-commun-DOEHIPLAS5AFNAVJTAGP4KJ3LI/" },
+        { "titre": "L'Avenir : limiter l'impact de la réforme sur l'emploi des profs (décembre 2026)", "url": "https://www.lavenir.net/actu/belgique/2026/12/18/la-federation-wallonie-bruxelles-veut-limiter-limpact-de-la-reforme-du-secondaire-inferieur-sur-lemploi-des-profs-CYXFMEFDEVDWRMK2BLEX7GBB4U/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "education-04.svg",
+      "statut": "brouillon",
+      "regle_actu": { "type": "Institution", "pv": -10 }
+    },
+    {
+      "id": "education-05",
+      "famille": "education",
+      "numero": 5,
+      "nom": "Le Minerval à Étages",
+      "rarete": "rare",
+      "en_gros": "Depuis la rentrée 2026, les frais d'inscription dans le supérieur francophone dépendent des revenus de la famille. Ils vont de 0 € pour les boursiers à 1 194 € au tarif plein.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "2026-2027 : 0 €, 374 €, 835 € ou 1 194 €, selon ta situation."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Tous les étudiants du supérieur francophone paient le même minerval.",
+        "reponse": false,
+        "explication": "Le gouvernement explique la hausse du tarif plein par un rattrapage : le minerval n'était plus indexé depuis 2011. Des organisations étudiantes dénoncent un frein à l'accès aux études ; près de la moitié des étudiants ont demandé un tarif réduit ou gratuit."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Bourse d'Études", "cout": 1, "degats": 20, "effet": "+20 PV à une carte Droits alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une", "type": "Droits" } },
+          { "nom": "Tarif Plein", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["impots-03"],
+      "sources": [
+        { "titre": "Allocations d'études (FWB) : le minerval", "url": "https://allocations-etudes.cfwb.be/conditions-et-montant/enseignement-superieur/minerval" },
+        { "titre": "RTBF : près de la moitié des étudiants ont demandé un minerval réduit (novembre 2026)", "url": "https://www.rtbf.be/article/pres-de-la-moitie-des-etudiants-de-l-enseignement-superieur-en-federation-wallonie-bruxelles-ont-sollicite-cette-annee-un-minerval-gratuit-ou-reduit-11813266" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "education-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "education-06",
+      "famille": "education",
+      "numero": 6,
+      "nom": "Les Vacances Décalées",
+      "rarete": "rare",
+      "en_gros": "Depuis 2022, les écoles francophones ont des congés plus longs à la Toussaint et au Carnaval, et des grandes vacances plus courtes. Les écoles flamandes ont gardé l'ancien calendrier.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Un élève à Liège et sa cousine à Gand : mêmes vacances ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Les élèves francophones et néerlandophones ont exactement le même calendrier de vacances.",
+        "reponse": false,
+        "explication": "L'enseignement dépend des Communautés : chacune fixe son calendrier. Le francophone alterne 6 à 8 semaines de cours et 2 semaines de congé, avec une rentrée fin août ; seules les vacances de Noël restent communes à coup sûr."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Rentrée Fin Août", "cout": 1, "degats": 20 },
+          { "nom": "Deux Semaines de Congé", "cout": 2, "degats": 50, "effet": "+10 PV à toutes tes cartes", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes" } }
+        ]
+      },
+      "combo": { "avec": "institutions-02", "effet": "Dégâts doublés quand « Les Jumeaux Pas Identiques » est aussi dans ton camp" },
+      "liens": ["institutions-02"],
+      "sources": [
+        { "titre": "La DH : le nouveau calendrier scolaire adopté (2022)", "url": "https://www.dhnet.be/actu/societe/2022/03/30/le-nouveau-calendrier-scolaire-adopte-3N5RRESI5FBYBFQYRIZDG4GPKA/" },
+        { "titre": "La Libre : 4 semaines de congé communes entre francophones et néerlandophones (2024)", "url": "https://www.lalibre.be/belgique/enseignement/2024/08/21/durant-lannee-scolaire-2024-2025-les-eleves-francophones-et-neerlandophones-auront-4-semaines-de-conge-communes-5MZL4SRMBVHFVJK4XRIUDQ23RU/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "education-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "defense-01",
+      "famille": "defense",
+      "numero": 1,
+      "nom": "Le Retour des 2 %",
+      "rarete": "commune",
+      "en_gros": "Après des années d'économies, la Belgique consacre à nouveau 2 % de sa richesse à la défense depuis 2025. En 2014, c'était à peine 0,97 %.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "2025 : 2 % du PIB pour la défense, le double de 2014."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Quelle part de sa richesse la Belgique consacre-t-elle à sa défense en 2026 ?",
+        "choix": ["Environ 0,5 %", "Environ 2 %", "Environ 10 %"],
+        "reponse": 1,
+        "explication": "Le gouvernement a décidé de rester à 2 % du PIB jusqu'en 2029. Cet argent sert surtout à acheter du matériel (avions, drones, véhicules) et à recruter."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 80,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Commande d'Avions", "cout": 2, "degats": 40 },
+          { "nom": "Programmation Militaire", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["defense-06"],
+      "sources": [
+        { "titre": "VRT : 2 % du PIB pour la défense jusqu'en 2029 (juillet 2026)", "url": "https://www.vrt.be/vrtnws/fr/2026/07/08/la-belgique-veut-consacrer-2-de-son-pib-a-la-defense-pour-la-2/" },
+        { "titre": "RTBF : 12 milliards pour la défense, où va notre argent ?", "url": "https://www.rtbf.be/article/12-milliards-d-euros-pour-la-defense-ou-va-notre-argent-11820947" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "defense-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "defense-02",
+      "famille": "defense",
+      "numero": 2,
+      "nom": "Un pour Tous, Version OTAN",
+      "rarete": "commune",
+      "en_gros": "La Belgique fait partie de l'OTAN, une alliance militaire de pays d'Europe et d'Amérique du Nord. Son siège se trouve chez nous, à Bruxelles.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Si un pays de l'OTAN est attaqué, la Belgique doit-elle l'aider ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Le siège de l'OTAN se trouve en Belgique.",
+        "reponse": true,
+        "explication": "Le quartier général de l'OTAN est à Bruxelles. Selon l'article 5 du traité, une attaque contre un membre est considérée comme une attaque contre tous : chacun décide alors comment aider."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Article 5", "cout": 2, "degats": 40, "effet": "+20 PV à toutes tes cartes Défense", "jeu": { "action": "soin", "valeur": 20, "cible": "toutes", "famille": "defense" } },
+          { "nom": "Quartier Général", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["europe"],
+      "sources": [
+        { "titre": "OTAN : la défense collective et l'article 5", "url": "https://www.nato.int/cps/fr/natohq/topics_110496.htm" },
+        { "titre": "Euronews : interview du ministre belge de la Défense (octobre 2026, en anglais)", "url": "https://www.euronews.com/2026/10/01/europe-went-all-in-on-soft-power-for-too-long-belgian-defence-minister-says" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "defense-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "defense-03",
+      "famille": "defense",
+      "numero": 3,
+      "nom": "Les Renforts de l'Ombre",
+      "rarete": "commune",
+      "en_gros": "Inondations, incendies, accidents chimiques : la protection civile vient en renfort des pompiers. Depuis sa réforme de 2019, elle n'a plus que deux casernes.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "2 casernes pour tout le pays : Brasschaat et Crisnée. Il y en avait 6 avant 2019."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "La protection civile ne compte plus que deux casernes en Belgique.",
+        "reponse": true,
+        "explication": "La réforme de 2019 a fermé 4 casernes et confié plus de missions aux zones de secours. Le gouvernement de l'époque y voyait une organisation plus efficace ; des syndicats et des zones de secours ont critiqué des délais d'intervention plus longs."
+      },
+      "stats": {
+        "type": "Solidarité",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Sacs de Sable", "cout": 1, "degats": 20, "effet": "+20 PV à une carte alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une" } },
+          { "nom": "Renfort Lourd", "cout": 2, "degats": 50 }
+        ]
+      },
+      "sources": [
+        { "titre": "Sécurité civile : la réforme de la protection civile (en anglais)", "url": "https://securitecivile.be/en/news/reform-civil-protection" },
+        { "titre": "La Chambre : document parlementaire sur la réforme (2020, PDF)", "url": "https://www.dekamer.be/FLWB/Pdf/55/0947/55K0947001.pdf" }
+      ],
+      "liens": [],
+      "maj": "2026-12-18",
+      "illustration": "defense-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "defense-04",
+      "famille": "defense",
+      "numero": 4,
+      "nom": "L'Appel Volontaire",
+      "rarete": "actu",
+      "en_gros": "Depuis 2026, des jeunes peuvent faire un an de service militaire volontaire, payé environ 2 000 € net par mois. Pour la première année : 500 places et quelque 3 000 candidats.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« On va transformer les jeunes en chair à canon ! » ou « Un an à l'armée, ça leur apprendrait la discipline ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Combien de places offrait la première année du service militaire volontaire ?",
+        "choix": ["50", "500", "50 000"],
+        "reponse": 1,
+        "explication": "Les 500 places ont été attribuées en août 2026, dont 16 % à des jeunes femmes. Le gouvernement veut renforcer la réserve de l'armée ; les opposants y voient une dépense mal placée et une militarisation de la jeunesse."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Lettre à tes 18 Ans", "cout": 1, "degats": 20 },
+          { "nom": "Classe 2026", "cout": 2, "degats": 50, "effet": "+10 PV à cette carte si une carte Défense est aussi dans ton camp", "jeu": { "action": "soin", "valeur": 10, "cible": "soi", "si_famille": "defense" } }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Institution gagnent 10 PV.",
+      "liens": ["defense-01"],
+      "sources": [
+        { "titre": "VRT : les 500 places du service militaire volontaire attribuées (août 2026)", "url": "https://www.vrt.be/vrtnws/fr/2026/08/03/les-500-places-du-service-militaire-volontaire-sont-attribuees" },
+        { "titre": "L'Avenir : plus de 1 700 inscriptions en deux heures (janvier 2026)", "url": "https://www.lavenir.net/actu/belgique/2026/01/06/un-peu-plus-de-1700-inscriptions-au-service-militaire-volontaire-au-cours-des-deux-premieres-heures-IOEVWQ4UPVF7NBVLBXCF2ZKE2A/" },
+        { "titre": "VRT : les jeunes gagneront 2 000 euros par mois (2025)", "url": "https://www.vrt.be/vrtnws/fr/2025/02/27/service-militaire-volontaire-les-jeunes-gagneront-2-000-euros-p/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "defense-04.svg",
+      "statut": "brouillon",
+      "regle_actu": { "type": "Institution", "pv": 10 }
+    },
+    {
+      "id": "defense-05",
+      "famille": "defense",
+      "numero": 5,
+      "nom": "Le Hameçon",
+      "rarete": "rare",
+      "en_gros": "« Ton colis est bloqué, clique ici » : c'est du phishing, une arnaque pour voler tes données. En 2025, les Belges ont signalé près de 10 millions de messages suspects.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "Ta banque peut te demander ton code secret par SMS. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Tu reçois un SMS louche avec un lien. Tu fais quoi ?",
+        "choix": ["Tu cliques pour vérifier", "Tu le transfères à suspect@safeonweb.be et tu le supprimes", "Tu réponds « STOP »"],
+        "reponse": 1,
+        "explication": "Le Centre pour la cybersécurité analyse les messages transférés et bloque les liens dangereux. Ne clique jamais, et ne donne jamais tes codes : aucune banque ne te les demandera."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Lien Piégé", "cout": 1, "degats": 30 },
+          { "nom": "Signalement", "cout": 2, "degats": 40, "effet": "Annule la prochaine attaque adverse", "jeu": { "action": "bouclier" } }
+        ]
+      },
+      "sources": [
+        { "titre": "CCB : près de 10 millions d'alertes en 2025 (en anglais)", "url": "https://ccb.belgium.be/news/phishing-messages-surge-safeonweb-receives-nearly-10-million-suspicious-alerts-2025" },
+        { "titre": "Police.be : pourquoi envoyer les messages suspects à Safeonweb ?", "url": "https://www.police.be/5337/node/20380" }
+      ],
+      "liens": [],
+      "maj": "2026-12-18",
+      "illustration": "defense-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "defense-06",
+      "famille": "defense",
+      "numero": 6,
+      "nom": "L'Objectif 3,5 %",
+      "rarete": "rare",
+      "en_gros": "Les pays de l'OTAN ont promis de consacrer 3,5 % de leur richesse à la défense d'ici 2035, plus 1,5 % à la sécurité au sens large. La Belgique, à 2 %, a encore une longue route.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Plus d'argent pour l'armée : indispensable face aux menaces, ou à prendre ailleurs ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Les pays de l'OTAN se sont engagés à dépenser 3,5 % de leur PIB pour la défense d'ici 2035.",
+        "reponse": true,
+        "explication": "Le ministre belge de la Défense juge cet objectif très difficile avec le budget actuel. Les uns citent la guerre en Ukraine et la menace russe ; les autres craignent des coupes dans la santé, l'école ou les pensions."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Feuille de Route", "cout": 2, "degats": 40 },
+          { "nom": "Effort de Guerre", "cout": 3, "degats": 70, "effet": "Les cartes Solidarité adverses perdent 10 PV", "jeu": { "action": "zone", "valeur": 10, "type": "Solidarité" } }
+        ]
+      },
+      "combo": { "avec": "defense-01", "effet": "Dégâts doublés quand « Le Retour des 2 % » est aussi dans ton camp" },
+      "liens": ["defense-01", "impots-03"],
+      "sources": [
+        { "titre": "VRT : la Belgique reste à 2 % jusqu'en 2029 (juillet 2026, en anglais)", "url": "https://www.vrt.be/vrtnws/en/2026/07/08/belgium-to-keep-defence-spending-at-2-of-gdp-till-2029-commitm/" },
+        { "titre": "Wikipédia : l'accord de l'OTAN sur 5 % d'ici 2035 (en anglais)", "url": "https://en.wikipedia.org/wiki/Agreement_on_5%25_NATO_defence_spending_by_2035" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "defense-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "travail-01",
+      "famille": "travail",
+      "numero": 1,
+      "nom": "Brut ou Net ?",
+      "rarete": "commune",
+      "en_gros": "Ton salaire brut, c'est avant les retenues. On y enlève ta cotisation à la sécu et une avance sur tes impôts : ce qui reste sur ton compte, c'est le net.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "Le salaire brut, c'est ce qui arrive sur ton compte. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Quelle part de ton salaire brut part en cotisations pour la sécu ?",
+        "choix": ["13,07 %", "50 %", "0 %"],
+        "reponse": 0,
+        "explication": "Le travailleur paie 13,07 % de cotisations sociales. Ensuite, l'employeur retient le « précompte professionnel », une avance sur ton impôt de l'année."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Fiche de Paie", "cout": 1, "degats": 20 },
+          { "nom": "Précompte", "cout": 2, "degats": 40 }
+        ]
+      },
+      "liens": ["secu-01", "impots-01"],
+      "sources": [
+        { "titre": "ONSS : quelles cotisations ?", "url": "https://www.socialsecurity.be/site_fr/employer/infos/employers_nsso/which-contributions.htm" },
+        { "titre": "CSC : l'index et ton salaire", "url": "https://www.lacsc.be/vos-droits/travailler-dans-le-secteur-prive/salaire/index-salaire" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "travail-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "travail-02",
+      "famille": "travail",
+      "numero": 2,
+      "nom": "Le Plancher Salarial",
+      "rarete": "commune",
+      "en_gros": "En Belgique, aucun employeur ne peut payer un temps plein sous le salaire minimum. Et beaucoup de secteurs ont des barèmes encore plus élevés.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Depuis avril 2026 : 2 189,81 € brut par mois pour un temps plein."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "En Belgique, il existe un salaire minimum valable dans tous les secteurs.",
+        "reponse": true,
+        "explication": "Ce « revenu minimum mensuel moyen garanti » est fixé par une convention signée entre syndicats et patrons au Conseil national du travail. Les montants sont plus bas pour les plus jeunes."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Minimum Garanti", "cout": 1, "degats": 20, "effet": "+10 PV à une carte Droits alliée", "jeu": { "action": "soin", "valeur": 10, "cible": "une", "type": "Droits" } },
+          { "nom": "Barème Sectoriel", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["travail-06"],
+      "sources": [
+        { "titre": "CSC : le salaire minimum", "url": "https://www.lacsc.be/ma-carriere/travailler-dans-le-secteur-prive/salaire/salaire-minimum" },
+        { "titre": "Securex : le salaire minimum augmente au 1er avril 2026", "url": "https://www.securex.be/fr/lex4you/employeur/actualites/le-rmmmg-augmente-au-1er-avril-2026" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "travail-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "travail-03",
+      "famille": "travail",
+      "numero": 3,
+      "nom": "Le Trio Syndical",
+      "rarete": "commune",
+      "en_gros": "Trois grands syndicats défendent les travailleurs : la CSC (chrétienne), la FGTB (socialiste) et Synova (libérale, ex-CGSLB). Environ un travailleur sur deux est affilié.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "Élections sociales 2024 : CSC 53,3 %, FGTB 34,7 %, libéraux 10,8 % des sièges."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Quels sont les trois grands syndicats belges ?",
+        "choix": ["CSC, FGTB et Synova", "FEB, UWE et Unizo", "PS, MR et N-VA"],
+        "reponse": 0,
+        "explication": "FEB, UWE et Unizo sont des organisations patronales, PS, MR et N-VA des partis. En Belgique, les syndicats versent aussi les allocations de chômage à leurs affiliés."
+      },
+      "stats": {
+        "type": "Solidarité",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Front Commun", "cout": 1, "degats": 30 },
+          { "nom": "Délégué Syndical", "cout": 2, "degats": 40, "effet": "+10 PV à toutes tes cartes Travail", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes", "famille": "travail" } }
+        ]
+      },
+      "liens": ["secu-04"],
+      "sources": [
+        { "titre": "SPF Emploi : résultats définitifs des élections sociales 2024", "url": "https://emploi.belgique.be/fr/themes/concertation-sociale/elections-sociales-2024/resultats-definitifs-des-elections-sociales" },
+        { "titre": "Eurofound : acteurs et institutions en Belgique (en anglais)", "url": "https://www.eurofound.europa.eu/countries/belgium/actors-and-institutions" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "travail-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "travail-04",
+      "famille": "travail",
+      "numero": 4,
+      "nom": "L'Index en Centimes",
+      "rarete": "actu",
+      "en_gros": "En 2026 et 2028, la partie des salaires au-dessus de 4 000 € brut n'est pas indexée. Le 23 novembre 2026, 50 000 à 70 000 personnes ont manifesté à Bruxelles contre la politique du gouvernement.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« Les syndicats bloquent tout le pays ! » ou « Le gouvernement nous vole notre salaire ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "En 2026, quelle partie du salaire n'est plus indexée ?",
+        "choix": ["Tout le salaire", "La partie au-dessus de 4 000 € brut", "Les salaires sous 2 000 €"],
+        "reponse": 1,
+        "explication": "La mesure fait partie de la loi-programme votée le 29 mai 2026. Pour le gouvernement, elle aide le budget et les entreprises ; pour les syndicats, c'est une perte de pouvoir d'achat, et d'autres changements de l'index restaient en discussion fin 2026."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Plafond à 4 000 €", "cout": 1, "degats": 30 },
+          { "nom": "Manif Nationale", "cout": 2, "degats": 40, "effet": "Les deux joueurs perdent 1 € au tour suivant", "jeu": { "action": "budget", "soi": -1, "adversaire": -1 } }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Solidarité perdent 10 PV.",
+      "liens": ["travail-05", "pensions-04"],
+      "sources": [
+        { "titre": "CSC : indexations et sauts d'index partiels dès le 1er juillet 2026", "url": "https://www.lacsc.be/page-dactualites/2026/06/29/salaire-belgique-plusieurs-indexations-et-sauts-d-index-partiels-des-le-1er-juillet-2026" },
+        { "titre": "RTBF : ce que l'indexation plafonnée change pour ton revenu", "url": "https://www.rtbf.be/article/ce-que-l-indexation-plafonnee-des-salaires-des-pensions-et-allocations-aura-comme-consequence-sur-votre-revenu-11636721" },
+        { "titre": "L'Avenir : la manifestation nationale du 23 novembre 2026", "url": "https://www.lavenir.net/actu/belgique/2026/11/23/manifestation-nationale-du-23-novembre-les-transports-en-commun-perturbes-greve-du-trafic-aerien-direct-WLYE7H6MXFGUTJ4YDJJTDTZH54/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "travail-04.svg",
+      "statut": "brouillon",
+      "regle_actu": { "type": "Solidarité", "pv": -10 }
+    },
+    {
+      "id": "travail-05",
+      "famille": "travail",
+      "numero": 5,
+      "nom": "La Machine à Suivre les Prix",
+      "rarete": "rare",
+      "en_gros": "Quand les prix montent, la plupart des salaires et des allocations montent aussi, automatiquement : c'est l'indexation. La Belgique est l'un des très rares pays d'Europe à fonctionner ainsi.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "L'indexation automatique : bouclier indispensable, ou boulet pour les entreprises ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "En Belgique, la plupart des salaires augmentent automatiquement quand les prix augmentent.",
+        "reponse": true,
+        "explication": "Les salaires suivent un indice des prix, avec des règles différentes selon les secteurs. Les syndicats y voient une protection du pouvoir d'achat ; des économistes et des patrons disent qu'elle rend le travail belge plus cher que chez nos voisins."
+      },
+      "stats": {
+        "type": "Solidarité",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Indice Santé", "cout": 1, "degats": 20, "effet": "+10 PV à toutes tes cartes", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes" } },
+          { "nom": "Pouvoir d'Achat", "cout": 3, "degats": 60 }
+        ]
+      },
+      "combo": { "avec": "travail-04", "effet": "Dégâts doublés quand « L'Index en Centimes » est aussi dans ton camp" },
+      "liens": ["travail-04"],
+      "sources": [
+        { "titre": "CSC : l'index et ton salaire", "url": "https://www.lacsc.be/vos-droits/travailler-dans-le-secteur-prive/salaire/index-salaire" },
+        { "titre": "RTBF : indexation automatique, quelles pistes de réforme ?", "url": "https://www.rtbf.be/article/indexation-automatique-des-salaires-quelles-sont-les-pistes-de-reforme-plus-ou-moins-realistes-11817912" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "travail-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "travail-06",
+      "famille": "travail",
+      "numero": 6,
+      "nom": "La Table à Trois",
+      "rarete": "rare",
+      "en_gros": "En Belgique, syndicats et patrons négocient ensemble les salaires et les conditions de travail, parfois avec le gouvernement. C'est la « concertation sociale ».",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Ton salaire minimum, c'est le gouvernement qui l'a fixé seul ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Qui signe les conventions collectives de travail (CCT) ?",
+        "choix": ["Les syndicats et les organisations patronales", "Le Roi", "Les tribunaux du travail"],
+        "reponse": 0,
+        "explication": "Une CCT est un accord entre syndicats et patrons, pour un secteur ou pour tout le pays. Rendue obligatoire, elle s'applique à tous les travailleurs concernés, affiliés ou non."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Accord Interprofessionnel", "cout": 2, "degats": 40, "effet": "+10 PV à toutes tes cartes Travail", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes", "famille": "travail" } },
+          { "nom": "CCT", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["travail-02", "travail-03"],
+      "sources": [
+        { "titre": "Eurofound : acteurs et institutions en Belgique (en anglais)", "url": "https://www.eurofound.europa.eu/countries/belgium/actors-and-institutions" },
+        { "titre": "La Libre : la position des syndicats reste plus solide que jamais (2024)", "url": "https://www.lalibre.be/economie/mes-finances/2024/05/18/la-position-des-syndicats-dans-les-entreprises-reste-plus-solide-que-jamais-XHCMI3R6YNDKNPWAO4AZAZI6QM/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "travail-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "europe-01",
+      "famille": "europe",
+      "numero": 1,
+      "nom": "Les 27 Colocataires",
+      "rarete": "commune",
+      "en_gros": "L'Union européenne réunit 27 pays qui décident ensemble de nombreuses règles : commerce, environnement, téléphonie… La Belgique est l'un des 6 pays fondateurs.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "La Belgique a participé à la création de l'Europe en 1957. → Vrai !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Combien de pays compte l'Union européenne ?",
+        "choix": ["12", "27", "50"],
+        "reponse": 1,
+        "explication": "Ils étaient 6 au départ, en 1957 : la Belgique, la France, l'Allemagne, l'Italie, les Pays-Bas et le Luxembourg. Le Royaume-Uni est sorti en 2020, ce qui ramène le total à 27."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Marché Unique", "cout": 1, "degats": 20 },
+          { "nom": "Traité de Rome", "cout": 2, "degats": 50 }
+        ]
+      },
+      "liens": ["europe-02"],
+      "sources": [
+        { "titre": "Union européenne : les pays de l'UE", "url": "https://european-union.europa.eu/principles-countries-history/eu-countries_fr" },
+        { "titre": "Vie-publique : 2024-2029, le nouveau Parlement européen", "url": "https://www.vie-publique.fr/parole-dexpert/294955-2024-2029-le-nouveau-parlement-europeen-par-francisco-roa-bastos" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "europe-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "europe-02",
+      "famille": "europe",
+      "numero": 2,
+      "nom": "Le Trio de Bruxelles",
+      "rarete": "commune",
+      "en_gros": "Dans l'Union européenne, la Commission propose les lois, puis le Parlement et le Conseil des ministres des pays les votent. Chaque pays a un commissaire : pour la Belgique, Hadja Lahbib.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Les lois européennes, ce sont des fonctionnaires non élus qui les décident seuls ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Qui propose les nouvelles lois européennes ?",
+        "choix": ["La Commission européenne", "Le Roi des Belges", "L'OTAN"],
+        "reponse": 0,
+        "explication": "La Commission propose, mais ce sont les députés européens élus et les ministres des 27 pays qui décident. Hadja Lahbib y est chargée de l'égalité et de la préparation aux crises."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Proposition de Directive", "cout": 1, "degats": 20 },
+          { "nom": "Trilogue", "cout": 2, "degats": 40, "effet": "La prochaine attaque adverse a 1 chance sur 2 de rater", "jeu": { "action": "etourdir" } }
+        ]
+      },
+      "liens": ["europe-03", "democratie-03"],
+      "sources": [
+        { "titre": "Commission européenne : Hadja Lahbib", "url": "https://commission.europa.eu/about/organisation/college-commissioners/hadja-lahbib_en" },
+        { "titre": "La DH : le portefeuille de Hadja Lahbib (2024)", "url": "https://www.dhnet.be/actu/belgique/2024/09/17/commission-europeenne-hadja-lahbib-obtient-le-portefeuille-de-laide-humanitaire-et-de-la-gestion-des-crise-U75VSPU2DRBLZNO7KSI7BUAZCY/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "europe-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "europe-03",
+      "famille": "europe",
+      "numero": 3,
+      "nom": "Les 22 Sièges",
+      "rarete": "commune",
+      "en_gros": "Le Parlement européen compte 720 députés élus dans les 27 pays. La Belgique en élit 22 : 13 néerlandophones, 8 francophones et 1 germanophone.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "22 eurodéputés belges sur 720, élus le 9 juin 2024."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Les Belges élisent 22 députés au Parlement européen.",
+        "reponse": true,
+        "explication": "Le nombre de sièges dépend de la population de chaque pays. La Belgique en a gagné un en 2024, passant de 21 à 22."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Vote Européen", "cout": 1, "degats": 20 },
+          { "nom": "Hémicycle", "cout": 2, "degats": 40 }
+        ]
+      },
+      "liens": ["democratie-05"],
+      "sources": [
+        { "titre": "La Libre : un siège supplémentaire pour la Belgique dès 2024", "url": "https://www.lalibre.be/international/europe/2023/09/13/la-belgique-aura-un-siege-supplementaire-au-parlement-europeen-des-2024-BSLBNN3O5NHQZISSX5X4T5BKAA/" },
+        { "titre": "Parlement européen : bureau de liaison en Belgique", "url": "https://brussels.europarl.europa.eu/" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "europe-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "europe-04",
+      "famille": "europe",
+      "numero": 4,
+      "nom": "Le Trésor Gelé",
+      "rarete": "actu",
+      "en_gros": "Environ 190 milliards d'euros appartenant à la Russie sont gelés chez Euroclear, une société basée à Bruxelles. Fin 2025, la Belgique a refusé qu'on les utilise directement pour aider l'Ukraine sans garanties de tous les pays.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Cliché vs cliché",
+        "texte": "« La Belgique protège la Russie ! » ou « L'Europe veut nous faire porter tous les risques ! » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Où se trouve la plus grande partie des avoirs russes gelés en Europe ?",
+        "choix": ["À Bruxelles, chez Euroclear", "À Francfort, à la Banque centrale européenne", "À Genève, en Suisse"],
+        "reponse": 0,
+        "explication": "En décembre 2025, les dirigeants européens ont choisi un prêt commun de 90 milliards d'euros pour l'Ukraine, tout en gardant la possibilité d'utiliser ces avoirs plus tard. Pour les uns, la Russie doit payer les dégâts de sa guerre ; pour le gouvernement belge, utiliser ces fonds sans partage des risques exposerait la Belgique à des procès."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 60,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Coffre-Fort", "cout": 1, "degats": 20, "effet": "Bloque la prochaine attaque adverse de type Budget", "jeu": { "action": "bouclier", "type": "Budget" } },
+          { "nom": "Prêt de Réparation", "cout": 3, "degats": 70 }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Budget coûtent 1 € de plus.",
+      "liens": ["defense-06"],
+      "sources": [
+        { "titre": "NPR : accord sur un prêt à l'Ukraine sans les avoirs russes (décembre 2025, en anglais)", "url": "https://www.npr.org/2025/12/19/g-s1-102967/eu-leaders-agree-on-ukraine-loan" },
+        { "titre": "Centre for European Reform : le prêt de réparation (décembre 2025, PDF en anglais)", "url": "https://www.cer.eu/sites/default/files/ST_ST_ukraine_rep_loan_18.12.25.pdf" },
+        { "titre": "Kyiv Post : la position du Premier ministre belge (en anglais)", "url": "https://www.kyivpost.com/post/65189" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "europe-04.svg",
+      "statut": "brouillon",
+      "regle_actu": { "type": "Budget", "cout": 1 }
+    },
+    {
+      "id": "europe-05",
+      "famille": "europe",
+      "numero": 5,
+      "nom": "La Monnaie Commune",
+      "rarete": "rare",
+      "en_gros": "Depuis le 1er janvier 2002, les Belges paient en euros, comme une vingtaine d'autres pays de l'Union. Chaque pays grave sa propre face sur les pièces.",
+      "encadre": {
+        "type": "question_piege",
+        "titre": "Question piège",
+        "texte": "Une pièce de 1 € avec un aigle allemand, tu peux la dépenser à Liège ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Depuis quand paie-t-on en euros en Belgique ?",
+        "choix": ["1992", "2002", "2012"],
+        "reponse": 1,
+        "explication": "Les pièces et billets en euros sont arrivés le 1er janvier 2002, remplaçant le franc belge. Toutes les pièces en euros sont valables partout dans la zone euro, quelle que soit leur face nationale."
+      },
+      "stats": {
+        "type": "Budget",
+        "pv": 90,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Pièce Nationale", "cout": 1, "degats": 20 },
+          { "nom": "Zone Euro", "cout": 2, "degats": 50, "effet": "+10 PV à toutes tes cartes de type Budget", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes", "type": "Budget" } }
+        ]
+      },
+      "liens": ["impots-02"],
+      "sources": [
+        { "titre": "Union européenne : les pays qui utilisent l'euro", "url": "https://european-union.europa.eu/institutions-law-budget/euro/countries-using-euro_fr" },
+        { "titre": "Vie-publique : 2024-2029, le nouveau Parlement européen", "url": "https://www.vie-publique.fr/parole-dexpert/294955-2024-2029-le-nouveau-parlement-europeen-par-francisco-roa-bastos" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "europe-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "europe-06",
+      "famille": "europe",
+      "numero": 6,
+      "nom": "La Capitale de l'Europe",
+      "rarete": "rare",
+      "en_gros": "Bruxelles accueille la Commission européenne, le Conseil, une grande partie du travail du Parlement européen, et le siège de l'OTAN. Des dizaines de milliers de personnes y travaillent pour ces institutions.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "Être la capitale de l'Europe : une chance pour Bruxelles, ou des loyers et des embouteillages en plus ?"
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Le Parlement européen se réunit uniquement à Bruxelles.",
+        "reponse": false,
+        "explication": "Les grandes séances plénières ont lieu à Strasbourg, en France ; commissions et réunions de groupes se tiennent surtout à Bruxelles. Ces allers-retours coûtent cher, et beaucoup demandent de choisir un seul siège."
+      },
+      "stats": {
+        "type": "Institution",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Quartier Européen", "cout": 2, "degats": 40 },
+          { "nom": "Sommet", "cout": 3, "degats": 60, "effet": "+20 PV à une carte Institution alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une", "type": "Institution" } }
+        ]
+      },
+      "combo": { "avec": "defense-02", "effet": "Dégâts doublés quand « Un pour Tous, Version OTAN » est aussi dans ton camp" },
+      "liens": ["defense-02", "europe-02"],
+      "sources": [
+        { "titre": "Parlement européen : bureau de liaison en Belgique", "url": "https://brussels.europarl.europa.eu/" },
+        { "titre": "Vie-publique : 2024-2029, le nouveau Parlement européen", "url": "https://www.vie-publique.fr/parole-dexpert/294955-2024-2029-le-nouveau-parlement-europeen-par-francisco-roa-bastos" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "europe-06.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "droits-01",
+      "famille": "droits",
+      "numero": 1,
+      "nom": "Le Livre de 1831",
+      "rarete": "commune",
+      "en_gros": "La Constitution, c'est la loi la plus importante du pays : toutes les autres doivent la respecter. La nôtre date de 1831 et garantit tes libertés : opinion, religion, réunion, enseignement…",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "1831 : l'une des plus anciennes constitutions encore en vigueur en Europe."
+      },
+      "question": {
+        "type": "choix",
+        "texte": "En quelle année la Constitution belge a-t-elle été écrite ?",
+        "choix": ["1789", "1831", "1993"],
+        "reponse": 1,
+        "explication": "Elle a été adoptée juste après l'indépendance, en 1831. Elle a été révisée de nombreuses fois, par exemple en 1993 pour faire de la Belgique un État fédéral."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Article Premier", "cout": 1, "degats": 20 },
+          { "nom": "Libertés Fondamentales", "cout": 2, "degats": 50, "effet": "+10 PV à toutes tes cartes de type Droits", "jeu": { "action": "soin", "valeur": 10, "cible": "toutes", "type": "Droits" } }
+        ]
+      },
+      "liens": ["justice-06", "institutions-01"],
+      "sources": [
+        { "titre": "La Chambre : fiche sur la Constitution et l'État fédéral (PDF)", "url": "https://www.lachambre.be/kvvcr/pdf_sections/pri/fiche/fr_01_00.pdf" },
+        { "titre": "Province de Liège : fiche citoyenne sur les libertés (PDF)", "url": "https://www.provincedeliege.be/sites/default/files/media/524/EPL_Debout_Citoyen_FICHEP2.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "droits-01.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "droits-02",
+      "famille": "droits",
+      "numero": 2,
+      "nom": "Dis-le, mais pas n'importe comment",
+      "rarete": "commune",
+      "en_gros": "La Constitution garantit la liberté d'expression, mais pas sans limites. Les appels à la haine raciste ou la négation du génocide des Juifs sont des délits.",
+      "encadre": {
+        "type": "vrai_faux",
+        "titre": "Vrai ou faux ?",
+        "texte": "En Belgique, on peut tout dire, c'est la liberté d'expression. → Faux !"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Lequel de ces propos peut être puni par la loi en Belgique ?",
+        "choix": ["Critiquer durement le gouvernement", "Nier le génocide des Juifs par les nazis", "Se moquer d'un parti politique"],
+        "reponse": 1,
+        "explication": "Une loi de 1981 punit l'incitation à la haine raciste, une loi de 1995 la négation de la Shoah. Pour les uns, ces limites protègent contre la haine ; pour d'autres, c'est au débat, plus qu'au juge, de combattre les idées choquantes."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Liberté d'Opinion", "cout": 1, "degats": 20 },
+          { "nom": "Ligne Rouge", "cout": 2, "degats": 40, "effet": "Annule la prochaine attaque adverse", "jeu": { "action": "bouclier" } }
+        ]
+      },
+      "liens": ["droits-01", "droits-06"],
+      "sources": [
+        { "titre": "Cour constitutionnelle : arrêt 45/96 sur la loi de 1995 (PDF)", "url": "https://www.const-court.be/public/f/1996/1996-045f.pdf" },
+        { "titre": "Province de Liège : fiche citoyenne sur les libertés (PDF)", "url": "https://www.provincedeliege.be/sites/default/files/media/524/EPL_Debout_Citoyen_FICHEP2.pdf" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "droits-02.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "droits-03",
+      "famille": "droits",
+      "numero": 3,
+      "nom": "Tes Données, Tes Règles",
+      "rarete": "commune",
+      "en_gros": "Depuis 2018, une loi européenne, le RGPD, protège tes données personnelles. Tu peux demander à une entreprise ce qu'elle sait sur toi, le faire corriger ou effacer.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "13 ans : l'âge à partir duquel tu peux t'inscrire seul sur un réseau social en Belgique."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "Tu as le droit de demander à une entreprise quelles données elle possède sur toi.",
+        "reponse": true,
+        "explication": "C'est le « droit d'accès » : l'entreprise doit te répondre dans un délai d'un mois. Si elle refuse, tu peux porter plainte auprès de l'Autorité de protection des données."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 80,
+        "cout": 1,
+        "attaques": [
+          { "nom": "Droit d'Accès", "cout": 1, "degats": 20 },
+          { "nom": "Droit à l'Oubli", "cout": 2, "degats": 40, "effet": "La cible repart dans la pioche au lieu de subir des dégâts", "jeu": { "action": "renvoi" } }
+        ]
+      },
+      "liens": ["defense-05"],
+      "sources": [
+        { "titre": "Autorité de protection des données : ordonnance 28/2026 sur le droit d'accès (PDF)", "url": "https://www.autoriteprotectiondonnees.be/publications/ordonnance-n0-28-2026.pdf" },
+        { "titre": "be.brussels : les photos d'enfants en ligne, ce n'est pas anodin", "url": "https://be.brussels/fr/propos-de-la-region/photos-denfants-en-ligne-ce-nest-pas-anodin" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "droits-03.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "droits-04",
+      "famille": "droits",
+      "numero": 4,
+      "nom": "L'IVG dans la Constitution ?",
+      "rarete": "actu",
+      "en_gros": "Plusieurs partis veulent inscrire le droit à l'avortement dans la Constitution. Fin 2026, la majorité reste divisée et rien n'a été voté.",
+      "encadre": {
+        "type": "cliche_vs_cliche",
+        "titre": "Arguments vs arguments",
+        "texte": "« C'est déjà légal, ce serait juste un symbole. » ou « Un droit qui n'est pas dans la Constitution peut être retiré. » Et toi ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Depuis quand l'avortement est-il dépénalisé en Belgique ?",
+        "choix": ["1970", "1990", "2020"],
+        "reponse": 1,
+        "explication": "La loi date de 1990 : le roi Baudouin, refusant de la signer, a été déclaré « dans l'impossibilité de régner » pendant deux jours. Aujourd'hui, les partisans de l'inscription veulent protéger ce droit pour toujours ; d'autres jugent la loi suffisante, ou s'opposent à l'avortement pour des raisons éthiques."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 60,
+        "cout": 2,
+        "attaques": [
+          { "nom": "Révision", "cout": 2, "degats": 40 },
+          { "nom": "Article 22", "cout": 3, "degats": 60 }
+        ]
+      },
+      "effet_actu": "Pendant la partie, les cartes de type Droits gagnent 10 PV.",
+      "liens": ["democratie-03", "democratie-04"],
+      "sources": [
+        { "titre": "La Libre : Les Engagés prêts à inscrire l'IVG dans la Constitution, mais pas tout de suite (janvier 2026)", "url": "https://www.lalibre.be/belgique/politique-belge/2026/01/08/les-engages-prets-a-inscrire-le-droit-a-livg-dans-la-constitution-mais-pas-tout-de-suite-6RUS5GKBCZGU7GKU5CMVHKIRYU/" },
+        { "titre": "UCLouvain Saint-Louis (CIRC) : l'avortement dans la Constitution, enjeux juridiques", "url": "https://www.circ.usaintlouis.be/avortementconstitution/" },
+        { "titre": "Institut européen de bioéthique : un point de vue critique", "url": "https://ieb-eib.org/fr/avortement/avortement-dans-la-constitution-belge-derriere-le-symbole-quels-enjeux-pour-notre-societe" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "droits-04.svg",
+      "statut": "brouillon",
+      "regle_actu": { "type": "Droits", "pv": 10 }
+    },
+    {
+      "id": "droits-05",
+      "famille": "droits",
+      "numero": 5,
+      "nom": "Le Oui pour Tous",
+      "rarete": "rare",
+      "en_gros": "Le 1er juin 2003, la Belgique a ouvert le mariage aux couples de même sexe. Elle était le deuxième pays au monde, juste après les Pays-Bas.",
+      "encadre": {
+        "type": "chiffre",
+        "titre": "Le chiffre",
+        "texte": "2003 : la Belgique, 2e pays au monde à ouvrir le mariage aux couples de même sexe."
+      },
+      "question": {
+        "type": "vrai_faux",
+        "texte": "La Belgique a été le premier pays au monde à ouvrir le mariage aux couples de même sexe.",
+        "reponse": false,
+        "explication": "Les Pays-Bas l'ont fait en 2001, la Belgique en 2003. L'adoption par les couples de même sexe a suivi en 2006."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Alliance", "cout": 1, "degats": 20, "effet": "+20 PV à une carte alliée", "jeu": { "action": "soin", "valeur": 20, "cible": "une" } },
+          { "nom": "Égalité", "cout": 3, "degats": 60 }
+        ]
+      },
+      "liens": ["droits-06"],
+      "sources": [
+        { "titre": "La Libre : « Le mariage homo était inéluctable » (2003)", "url": "https://www.lalibre.be/belgique/2003/01/31/le-mariage-homo-etait-ineluctable-ELYBDANQPNAODEECGM7MFVFNUY/" },
+        { "titre": "Wikipédia : le mariage homosexuel en Belgique (en anglais)", "url": "https://en.wikipedia.org/wiki/Same-sex_marriage_in_Belgium" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "droits-05.svg",
+      "statut": "brouillon"
+    },
+    {
+      "id": "droits-06",
+      "famille": "droits",
+      "numero": 6,
+      "nom": "Le Gendarme de l'Égalité",
+      "rarete": "rare",
+      "en_gros": "Refusé pour un logement ou un job à cause de ton origine, d'un handicap ou de ton orientation sexuelle ? C'est interdit, et Unia peut t'aider gratuitement.",
+      "encadre": {
+        "type": "a_table",
+        "titre": "À table",
+        "texte": "CV anonymes, quotas, tests surprises chez les employeurs : de bonnes armes contre la discrimination ?"
+      },
+      "question": {
+        "type": "choix",
+        "texte": "Un propriétaire refuse de te louer un studio à cause de ton origine. Qui peut t'aider ?",
+        "choix": ["Unia", "Le syndicat d'initiative", "La Cour des comptes"],
+        "reponse": 0,
+        "explication": "Unia reçoit les signalements de discrimination, conseille et peut aller en justice. Les dossiers les plus nombreux concernent le racisme, puis le handicap."
+      },
+      "stats": {
+        "type": "Droits",
+        "pv": 100,
+        "cout": 3,
+        "attaques": [
+          { "nom": "Signalement", "cout": 1, "degats": 20 },
+          { "nom": "Action en Justice", "cout": 3, "degats": 60, "effet": "Dégâts doublés contre une carte Budget", "jeu": { "action": "double", "type": "Budget" } }
+        ]
+      },
+      "combo": { "avec": "droits-02", "effet": "Dégâts doublés quand « Dis-le, mais pas n'importe comment » est aussi dans ton camp" },
+      "liens": ["droits-02"],
+      "sources": [
+        { "titre": "Wallonie.be : signaler une discrimination", "url": "https://www.wallonie.be/fr/demarches/signaler-une-discrimination" },
+        { "titre": "RTBF : 487 dossiers de discrimination ouverts à Bruxelles par Unia en 2024", "url": "https://www.rtbf.be/article/487-dossiers-de-discrimination-ouverts-a-bruxelles-par-unia-en-2024-un-chiffre-en-hausse-11610531" }
+      ],
+      "maj": "2026-12-18",
+      "illustration": "droits-06.svg",
+      "statut": "brouillon"
+    }
+  ]
+}
