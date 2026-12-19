@@ -3,6 +3,8 @@
 Jeu de cartes à collectionner qui explique la Belgique aux 15-25 ans.
 Voir [`cahier-des-charges.md`](cahier-des-charges.md).
 
+© 2026 Thomas Dewel. Tous droits réservés (voir [LICENSE](LICENSE)).
+
 **Étape 1 — prototype web (PWA)** : accueil, ouverture de booster avec question,
 album par famille, détail d'une carte (recto et verso avec sources).
 
@@ -115,6 +117,14 @@ flutter build web --release --no-web-resources-cdn --base-href /jeu-de-cartes/
 
 Le contenu de `build/web` est publié sur la branche `gh-pages` (GitHub Pages).
 
-## Licences
+## Droits d'auteur
 
-Polices sous licence SIL Open Font License (fichiers `assets/fonts/OFL-*.txt`).
+© 2026 Thomas Dewel. Tous droits réservés.
+
+Ce dépôt est public pour pouvoir être consulté, mais **il n'est pas sous
+licence libre** : toute reproduction ou réutilisation, même partielle, demande
+une autorisation écrite. Voir le fichier [LICENSE](LICENSE).
+
+Éléments de tiers : polices sous licence SIL Open Font License (fichiers
+`assets/fonts/OFL-*.txt`) ; les bibliothèques logicielles gardent leur propre
+licence.

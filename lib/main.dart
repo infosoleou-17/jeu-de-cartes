@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:jeu_de_cartes/app.dart';
@@ -10,6 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  LicenseRegistry.addLicense(_licencesPolices);
   await initializeDateFormatting('fr');
   final preferences = await SharedPreferences.getInstance();
   runApp(
@@ -34,5 +37,17 @@ Future<CompteService> _compteEnLigne() async {
     return CompteSupabase(supabase.client);
   } on Exception {
     return const CompteHorsLigne();
+  }
+}
+
+/// Licences des polices, affichées avec celles des bibliothèques.
+Stream<LicenseEntry> _licencesPolices() async* {
+  for (final (police, fichier) in [
+    ('Bricolage Grotesque', 'assets/fonts/OFL-bricolagegrotesque.txt'),
+    ('Inter', 'assets/fonts/OFL-inter.txt'),
+  ]) {
+    yield LicenseEntryWithLineBreaks([
+      police,
+    ], await rootBundle.loadString(fichier));
   }
 }

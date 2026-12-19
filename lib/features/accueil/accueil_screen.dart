@@ -163,6 +163,20 @@ class _Contenu extends ConsumerWidget {
                   minimumSize: const Size(Fanzine.cibleMin, Fanzine.cibleMin),
                   foregroundColor: Couleurs.encreDouce,
                 ),
+                onPressed: () => context.push(Routes.mentions),
+                child: Text(
+                  '${l10n.mentionsLien} · © 2026 Thomas Dewel',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(decoration: TextDecoration.underline),
+                ),
+              ),
+            ),
+            Center(
+              child: TextButton(
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(Fanzine.cibleMin, Fanzine.cibleMin),
+                  foregroundColor: Couleurs.encreDouce,
+                ),
                 onPressed: () {
                   ref.read(collectionProvider.notifier).rechargerBoosters();
                   ScaffoldMessenger.of(
