@@ -64,6 +64,20 @@ Les points à vérifier se notent dans `relecture/notes.json`. Pour remettre
 Sans ce champ, il reprend l'encadré À table, Cliché vs cliché ou Question piège,
 et sinon la question de la carte.
 
+### Corriger une carte sans nouvelle version de l'appli
+
+Quand une loi change (cartes Actu) ou que le comité demande une correction :
+
+1. corrige la carte dans `assets/data/cartes.json` **et avance sa date `maj`** ;
+2. lance `flutter test` (il vérifie notamment les espaces insécables) ;
+3. publie-la : `python3 tool/publier_carte.py secu-04`.
+
+Les joueurs la reçoivent à leur prochain démarrage et la gardent pour jouer
+hors connexion. Ceux qui possèdent une carte Actu modifiée sont prévenus sur
+l'accueil. `--liste` montre les cartes publiées, `--retirer ID` en retire une.
+Une carte publiée n'est utilisée que si sa date est plus récente que celle de
+l'appli : la version suivante de l'appli la remplace donc naturellement.
+
 ## Le combat « Cliché Battle »
 
 Le moteur du combat est dans `lib/features/combat/moteur/` : il ne dépend pas

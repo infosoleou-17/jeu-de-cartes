@@ -367,6 +367,41 @@ final class Catalogue {
     return null;
   }
 
+  /// Ce catalogue, où chaque carte de [corrections] (format de
+  /// `cartes.json`) remplace la carte de même identifiant si sa date `maj`
+  /// est plus récente.
+  ///
+  /// Une correction pour une carte inconnue, d'une autre famille ou mal
+  /// formée est ignorée : une erreur sur le serveur ne casse jamais le jeu.
+  Catalogue avecCorrections(Iterable<Map<String, dynamic>> corrections) {
+    final remplacantes = <String, Carte>{};
+    for (final json in corrections) {
+      final Carte nouvelle;
+      try {
+        nouvelle = Carte.depuisJson(json);
+      } on Object {
+        continue;
+      }
+      final actuelle = remplacantes[nouvelle.id] ?? carte(nouvelle.id);
+      if (actuelle != null &&
+          actuelle.famille == nouvelle.famille &&
+          actuelle.numero == nouvelle.numero &&
+          nouvelle.maj.isAfter(actuelle.maj)) {
+        remplacantes[nouvelle.id] = nouvelle;
+      }
+    }
+    if (remplacantes.isEmpty) return this;
+    return Catalogue(
+      version: version,
+      maj: maj,
+      familles: familles,
+      cartes: List.unmodifiable([
+        for (final c in cartes) remplacantes[c.id] ?? c,
+      ]),
+      types: types,
+    );
+  }
+
   /// Cartes d'une famille, triées par numéro.
   List<Carte> cartesDe(String familleId) => [
     for (final c in cartes)
