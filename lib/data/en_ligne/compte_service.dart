@@ -46,6 +46,67 @@ final class Ami {
   final int cartes;
 }
 
+/// État d'un échange.
+enum StatutEchange {
+  enAttente,
+  accepte,
+  refuse,
+  annule,
+
+  /// Accepté trop tard : un des doubles n'existait plus.
+  impossible;
+
+  static StatutEchange depuisJson(String valeur) => switch (valeur) {
+    'en_attente' => enAttente,
+    'accepte' => accepte,
+    'refuse' => refuse,
+    'annule' => annule,
+    _ => impossible,
+  };
+}
+
+/// Un échange proposé ou reçu, vu par le joueur connecté.
+@immutable
+final class Echange {
+  const Echange({
+    required this.id,
+    required this.recu,
+    required this.amiId,
+    required this.pseudo,
+    required this.carteDonnee,
+    required this.carteDemandee,
+    required this.statut,
+  });
+
+  factory Echange.depuisJson(Map<String, dynamic> json) => Echange(
+    id: json['id'] as String,
+    recu: json['recu'] as bool,
+    amiId: json['ami'] as String,
+    pseudo: json['pseudo'] as String,
+    carteDonnee: json['carte_donnee'] as String,
+    carteDemandee: json['carte_demandee'] as String,
+    statut: StatutEchange.depuisJson(json['statut'] as String),
+  );
+
+  final String id;
+
+  /// Vrai si c'est l'ami qui propose (au joueur de répondre).
+  final bool recu;
+  final String amiId;
+
+  /// Pseudo de l'ami.
+  final String pseudo;
+
+  /// Carte que donne celui qui propose.
+  final String carteDonnee;
+
+  /// Carte que demande celui qui propose.
+  final String carteDemandee;
+  final StatutEchange statut;
+
+  bool get enAttente => statut == StatutEchange.enAttente;
+}
+
 /// Ce qui peut mal tourner avec le compte en ligne.
 enum ErreurCompte {
   /// Pas d'internet, ou serveur injoignable.
@@ -59,6 +120,12 @@ enum ErreurCompte {
 
   /// On a tapé son propre code ami.
   propreCode,
+
+  /// La carte n'est plus en double (ou déjà promise dans un autre échange).
+  pasUnDouble,
+
+  /// Trop de propositions d'échange en attente.
+  tropDePropositions,
 
   /// Un profil existe déjà sur cet appareil.
   dejaCree,
@@ -99,9 +166,25 @@ abstract interface class CompteService {
   /// Supprime le compte et toutes ses données en ligne.
   Future<void> supprimerCompte();
 
-  Future<Collection?> lireCollection();
+  /// Envoie la collection ; le serveur la fusionne avec la sienne et renvoie
+  /// le résultat (avec les échanges acceptés entre-temps).
+  Future<Collection?> enregistrerCollection(Collection collection);
 
-  Future<void> ecrireCollection(Collection collection);
+  /// Doubles d'un ami : carte → nombre d'exemplaires.
+  Future<Map<String, int>> doublesDe(String amiId);
+
+  Future<void> proposerEchange({
+    required String amiId,
+    required String carteDonnee,
+    required String carteDemandee,
+  });
+
+  /// Accepte ou refuse un échange reçu. Renvoie son nouvel état.
+  Future<StatutEchange> repondreEchange(String id, {required bool accepter});
+
+  Future<void> annulerEchange(String id);
+
+  Future<List<Echange>> echanges();
 }
 
 /// Le service du compte. Remplacé au démarrage de l'appli (voir `main.dart`)
@@ -142,10 +225,30 @@ final class CompteHorsLigne implements CompteService {
   Future<void> supprimerCompte() async => _horsLigne();
 
   @override
-  Future<Collection?> lireCollection() async => null;
+  Future<Collection?> enregistrerCollection(Collection collection) async =>
+      null;
 
   @override
-  Future<void> ecrireCollection(Collection collection) async {}
+  Future<Map<String, int>> doublesDe(String amiId) async => _horsLigne();
+
+  @override
+  Future<void> proposerEchange({
+    required String amiId,
+    required String carteDonnee,
+    required String carteDemandee,
+  }) async => _horsLigne();
+
+  @override
+  Future<StatutEchange> repondreEchange(
+    String id, {
+    required bool accepter,
+  }) async => _horsLigne();
+
+  @override
+  Future<void> annulerEchange(String id) async => _horsLigne();
+
+  @override
+  Future<List<Echange>> echanges() async => const [];
 }
 
 /// Règle du pseudo, la même que sur le serveur : 3 à 16 lettres, chiffres,

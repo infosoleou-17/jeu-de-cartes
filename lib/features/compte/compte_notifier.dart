@@ -20,6 +20,7 @@ final class EtatCompte {
     this.occupe = false,
     this.profil,
     this.amis = const [],
+    this.echanges = const [],
     this.codeSauvegarde,
   });
 
@@ -30,6 +31,12 @@ final class EtatCompte {
   final bool occupe;
   final Profil? profil;
   final List<Ami> amis;
+
+  /// Échanges en attente et derniers échanges terminés.
+  final List<Echange> echanges;
+
+  /// Propositions reçues auxquelles le joueur doit répondre.
+  int get aRepondre => echanges.where((e) => e.recu && e.enAttente).length;
 
   /// Code de sauvegarde tout juste créé, montré une seule fois.
   final String? codeSauvegarde;
@@ -42,6 +49,7 @@ final class EtatCompte {
     Profil? profil,
     bool sansProfil = false,
     List<Ami>? amis,
+    List<Echange>? echanges,
     String? codeSauvegarde,
     bool sansCode = false,
   }) => EtatCompte(
@@ -49,6 +57,7 @@ final class EtatCompte {
     occupe: occupe ?? this.occupe,
     profil: sansProfil ? null : profil ?? this.profil,
     amis: amis ?? this.amis,
+    echanges: echanges ?? this.echanges,
     codeSauvegarde: sansCode ? null : codeSauvegarde ?? this.codeSauvegarde,
   );
 }
@@ -84,20 +93,29 @@ class CompteNotifier extends Notifier<EtatCompte> {
       state = state.copier(chargement: false, profil: profil);
       await _synchroniser();
       await _rafraichirAmis();
+      await _rafraichirEchanges();
     } on CompteException {
       if (ref.mounted) state = state.copier(chargement: false);
     }
   }
 
-  /// Fusionne la collection du serveur dans celle de l'appareil, puis renvoie
-  /// le résultat au serveur.
+  /// Envoie la collection de l'appareil ; le serveur la fusionne avec la
+  /// sienne et renvoie le résultat (échanges acceptés compris), qu'on
+  /// fusionne à son tour ici.
   Future<void> _synchroniser() async {
-    final distante = await _service.lireCollection();
-    if (!ref.mounted) return;
-    if (distante != null) {
-      ref.read(collectionProvider.notifier).fusionnerAvec(distante);
+    final fusion = await _service.enregistrerCollection(
+      ref.read(collectionProvider),
+    );
+    if (fusion != null && ref.mounted) {
+      ref.read(collectionProvider.notifier).fusionnerAvec(fusion);
     }
-    await _service.ecrireCollection(ref.read(collectionProvider));
+  }
+
+  Future<void> _rafraichirEchanges() async {
+    final echanges = await _service.echanges();
+    if (ref.mounted) {
+      state = state.copier(echanges: List.unmodifiable(echanges));
+    }
   }
 
   Future<void> _rafraichirAmis() async {
@@ -109,12 +127,8 @@ class CompteNotifier extends Notifier<EtatCompte> {
     if (!state.connecte) return;
     _envoi?.cancel();
     _envoi = Timer(ref.read(delaiSynchroProvider), () {
-      unawaited(
-        _service
-            .ecrireCollection(ref.read(collectionProvider))
-            // Hors ligne : on renverra au prochain changement.
-            .catchError((Object _) {}),
-      );
+      // Hors ligne : on renverra au prochain changement.
+      unawaited(_synchroniser().catchError((Object _) {}));
     });
   }
 
@@ -152,6 +166,7 @@ class CompteNotifier extends Notifier<EtatCompte> {
     state = state.copier(profil: profil);
     await _synchroniser();
     await _rafraichirAmis();
+    await _rafraichirEchanges();
   });
 
   Future<ErreurCompte?> genererCodeSauvegarde() => _action(() async {
@@ -172,7 +187,46 @@ class CompteNotifier extends Notifier<EtatCompte> {
     await _rafraichirAmis();
   });
 
-  Future<ErreurCompte?> rafraichir() => _action(_rafraichirAmis);
+  /// Relit amis, échanges et collection (après un échange accepté par
+  /// l'ami, par exemple).
+  Future<ErreurCompte?> rafraichir() => _action(() async {
+    await _synchroniser();
+    await _rafraichirAmis();
+    await _rafraichirEchanges();
+  });
+
+  /// Doubles d'un ami, pour lui proposer un échange.
+  Future<Map<String, int>> doublesDe(String amiId) => _service.doublesDe(amiId);
+
+  Future<ErreurCompte?> proposerEchange({
+    required String amiId,
+    required String carteDonnee,
+    required String carteDemandee,
+  }) => _action(() async {
+    // Le serveur doit connaître nos doubles avant de vérifier la proposition.
+    await _synchroniser();
+    await _service.proposerEchange(
+      amiId: amiId,
+      carteDonnee: carteDonnee,
+      carteDemandee: carteDemandee,
+    );
+    await _rafraichirEchanges();
+  });
+
+  /// Répond à un échange reçu. Renvoie l'erreur, ou null ; si l'échange
+  /// n'était plus possible, l'état « impossible » apparaît dans la liste.
+  Future<ErreurCompte?> repondreEchange(String id, {required bool accepter}) =>
+      _action(() async {
+        await _synchroniser();
+        await _service.repondreEchange(id, accepter: accepter);
+        await _synchroniser();
+        await _rafraichirEchanges();
+      });
+
+  Future<ErreurCompte?> annulerEchange(String id) => _action(() async {
+    await _service.annulerEchange(id);
+    await _rafraichirEchanges();
+  });
 
   /// Supprime le compte en ligne. Les cartes restent sur cet appareil.
   Future<ErreurCompte?> supprimer() => _action(() async {

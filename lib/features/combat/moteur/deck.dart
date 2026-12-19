@@ -23,7 +23,7 @@ const int exemplairesMaxParDeck = 2;
 /// au hasard par des cartes prêtées jusqu'à [ReglesCombat.tailleDeck].
 Deck deckDuJoueur(Catalogue catalogue, Collection collection, Random alea) {
   final siennes = <Carte>[
-    for (final MapEntry(:key, :value) in collection.exemplaires.entries)
+    for (final MapEntry(:key, :value) in collection.cartes.entries)
       if (catalogue.carte(key) case final carte?)
         for (var i = 0; i < min(value, exemplairesMaxParDeck); i++) carte,
   ]..shuffle(alea);
