@@ -59,6 +59,8 @@ flutter:
   assets:
     - assets/data/
     - assets/illustrations/
+    - assets/fonts/OFL-bricolagegrotesque.txt
+    - assets/fonts/OFL-inter.txt
 
   fonts:
     - family: Bricolage
