@@ -64,6 +64,20 @@ Les points à vérifier se notent dans `relecture/notes.json`. Pour remettre
 Sans ce champ, il reprend l'encadré À table, Cliché vs cliché ou Question piège,
 et sinon la question de la carte.
 
+### Corriger une carte sans nouvelle version de l'appli
+
+Quand une loi change (cartes Actu) ou que le comité demande une correction :
+
+1. corrige la carte dans `assets/data/cartes.json` **et avance sa date `maj`** ;
+2. lance `flutter test` (il vérifie notamment les espaces insécables) ;
+3. publie-la : `python3 tool/publier_carte.py secu-04`.
+
+Les joueurs la reçoivent à leur prochain démarrage et la gardent pour jouer
+hors connexion. Ceux qui possèdent une carte Actu modifiée sont prévenus sur
+l'accueil. `--liste` montre les cartes publiées, `--retirer ID` en retire une.
+Une carte publiée n'est utilisée que si sa date est plus récente que celle de
+l'appli : la version suivante de l'appli la remplace donc naturellement.
+
 ## Le combat « Cliché Battle »
 
 Le moteur du combat est dans `lib/features/combat/moteur/` : il ne dépend pas
@@ -97,6 +111,25 @@ Le compte est facultatif : sans lui, tout le jeu marche hors ligne.
   joueurs, pas de messagerie.
 - **Données gardées** : le pseudo, la collection et la liste d'amis, sur un
   serveur en Europe. « Supprimer mon compte » efface tout.
+
+- **Duels** : on défie un ami depuis « Mon compte » (bouton éclair). Chacun
+  joue son tour quand il veut ; l'accueil prévient quand c'est à soi.
+
+### Comment marchent les duels
+
+Le serveur ne garde qu'une graine (le hasard de la partie), les deux decks et
+la liste des actions jouées (`supabase/migrations/20261219160000_duels.sql`).
+Chaque téléphone rejoue ces actions avec le moteur du combat pour reconstruire
+la partie (`lib/features/duel/rejeu_duel.dart`) ; un test vérifie sur des
+dizaines de parties que les deux joueurs voient exactement la même chose. Le
+serveur vérifie qui a le droit de jouer et à quel moment. Aucune récompense
+n'est attachée à un duel : tricher ne rapporterait rien.
+
+Si une carte corrigée à distance change ses PV ou ses attaques, une partie en
+cours entre deux applis de versions différentes peut ne plus se rejouer : un
+message demande alors de mettre l'appli à jour. Mieux vaut donc réserver les
+corrections à distance aux textes, et changer les chiffres avec une nouvelle
+version de l'appli.
 
 La base est décrite dans `supabase/migrations/`. Chaque joueur ne peut lire et
 modifier que ses propres données : les règles de sécurité de la base le

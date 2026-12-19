@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:jeu_de_cartes/app.dart';
 import 'package:jeu_de_cartes/data/donnees_providers.dart';
+import 'package:jeu_de_cartes/data/en_ligne/cartes_distantes.dart';
 import 'package:jeu_de_cartes/data/en_ligne/compte_service.dart';
 import 'package:jeu_de_cartes/data/en_ligne/compte_supabase.dart';
+import 'package:jeu_de_cartes/data/en_ligne/duel_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -19,7 +21,13 @@ Future<void> main() async {
     ProviderScope(
       overrides: [
         preferencesProvider.overrideWithValue(preferences),
-        compteServiceProvider.overrideWithValue(await _compteEnLigne()),
+        if (await _serveur() case final client?) ...[
+          compteServiceProvider.overrideWithValue(CompteSupabase(client)),
+          duelServiceProvider.overrideWithValue(CompteSupabase(client)),
+          sourceCartesDistantesProvider.overrideWithValue(
+            CartesDistantesSupabase(client),
+          ),
+        ],
       ],
       child: const App(),
     ),
@@ -27,16 +35,16 @@ Future<void> main() async {
 }
 
 /// Relie l'appli au serveur. S'il est injoignable, le jeu reste jouable :
-/// seul le compte en ligne est indisponible.
-Future<CompteService> _compteEnLigne() async {
+/// seuls le compte en ligne et les cartes corrigées sont indisponibles.
+Future<SupabaseClient?> _serveur() async {
   try {
     final supabase = await Supabase.initialize(
       url: urlSupabase,
       publishableKey: clePubliqueSupabase,
     );
-    return CompteSupabase(supabase.client);
+    return supabase.client;
   } on Exception {
-    return const CompteHorsLigne();
+    return null;
   }
 }
 

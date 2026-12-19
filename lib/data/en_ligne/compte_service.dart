@@ -130,6 +130,15 @@ enum ErreurCompte {
   /// Un profil existe déjà sur cet appareil.
   dejaCree,
 
+  /// Trop de duels ouverts en même temps.
+  tropDeDuels,
+
+  /// L'ami a joué entre-temps : il faut recharger la partie.
+  pasTonTour,
+
+  /// Duel terminé, annulé ou inconnu.
+  duelIntrouvable,
+
   inconnue,
 }
 

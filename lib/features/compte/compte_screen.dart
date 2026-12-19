@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:jeu_de_cartes/data/donnees_providers.dart';
 import 'package:jeu_de_cartes/data/en_ligne/compte_service.dart';
+import 'package:jeu_de_cartes/data/en_ligne/duel_service.dart';
 import 'package:jeu_de_cartes/features/compte/compte_notifier.dart';
 import 'package:jeu_de_cartes/l10n/l10n.dart';
 import 'package:jeu_de_cartes/routing/routes.dart';
@@ -22,6 +23,9 @@ String texteErreur(AppLocalizations l10n, ErreurCompte erreur) =>
       ErreurCompte.dejaCree => l10n.erreurDejaCree,
       ErreurCompte.pasUnDouble => l10n.erreurPasUnDouble,
       ErreurCompte.tropDePropositions => l10n.erreurTropDePropositions,
+      ErreurCompte.tropDeDuels => l10n.erreurTropDeDuels,
+      ErreurCompte.pasTonTour => l10n.erreurPasTonTour,
+      ErreurCompte.duelIntrouvable => l10n.erreurDuelIntrouvable,
       ErreurCompte.inconnue => l10n.erreurInconnue,
     };
 
@@ -311,6 +315,13 @@ class _ConnecteState extends ConsumerState<_Connecte> {
     if (mounted) _signaler(context, erreur);
   }
 
+  Future<void> _defier(Ami ami) async {
+    final erreur = await _notifier.defier(ami.id);
+    if (mounted) {
+      _signaler(context, erreur, succes: context.l10n.duelDefiEnvoyeOk);
+    }
+  }
+
   Future<void> _supprimer() async {
     final l10n = context.l10n;
     if (!await _confirmer(
@@ -383,6 +394,14 @@ class _ConnecteState extends ConsumerState<_Connecte> {
         ),
         const SizedBox(height: 30),
 
+        // Duels
+        if (etat.duels.isNotEmpty) ...[
+          _Titre(l10n.duelsTitre),
+          const SizedBox(height: 10),
+          for (final d in etat.duels) _LigneDuel(duel: d, actif: actif),
+          const SizedBox(height: 26),
+        ],
+
         // Amis
         if (etat.echanges.isNotEmpty) ...[
           _Titre(l10n.echangesTitre),
@@ -423,6 +442,11 @@ class _ConnecteState extends ConsumerState<_Connecte> {
                       ),
                     ),
                     IconButton(
+                      tooltip: l10n.compteDefier(ami.pseudo),
+                      icon: const Icon(Icons.bolt, size: 30),
+                      onPressed: actif ? () => _defier(ami) : null,
+                    ),
+                    IconButton(
                       tooltip: l10n.compteEchangerAvec(ami.pseudo),
                       icon: const Icon(Icons.swap_horiz, size: 28),
                       onPressed: actif
@@ -438,6 +462,10 @@ class _ConnecteState extends ConsumerState<_Connecte> {
                 ),
               ),
             ),
+        if (etat.amis.isNotEmpty && etat.duels.isEmpty) ...[
+          const SizedBox(height: 4),
+          Text(l10n.duelsAide, style: textes.bodyMedium),
+        ],
         const SizedBox(height: 16),
         _Champ(
           controleur: _codeAmi,
@@ -529,6 +557,143 @@ class _ConnecteState extends ConsumerState<_Connecte> {
 }
 
 /// Un échange dans la liste : à accepter, en attente, ou terminé.
+/// Un duel : défi reçu ou envoyé, partie en cours ou terminée.
+class _LigneDuel extends ConsumerWidget {
+  const _LigneDuel({required this.duel, required this.actif});
+
+  final ResumeDuel duel;
+  final bool actif;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final d = duel;
+    final notifier = ref.read(compteProvider.notifier);
+    final recu = d.statut == StatutDuel.propose && d.role == RoleDuel.b;
+    final texte = switch (d.statut) {
+      StatutDuel.propose when recu => l10n.duelDefiRecu(d.pseudo),
+      StatutDuel.propose => l10n.duelDefiEnvoye(d.pseudo),
+      StatutDuel.enCours when d.monTour => l10n.duelTonTour(d.pseudo),
+      StatutDuel.enCours => l10n.duelSonTour(d.pseudo),
+      StatutDuel.fini when d.abandon => l10n.duelAbandonFin(
+        d.gagne ?? false ? 'oui' : 'non',
+        d.pseudo,
+      ),
+      StatutDuel.fini when d.gagne ?? false => l10n.duelGagne(d.pseudo),
+      StatutDuel.fini => l10n.duelPerdu(d.pseudo),
+      StatutDuel.refuse => l10n.duelRefuseLigne(d.pseudo),
+      StatutDuel.annule => l10n.duelAnnuleLigne(d.pseudo),
+    };
+
+    Future<void> ouvrir() async {
+      await context.push(Routes.duel(d.id));
+      await notifier.rafraichirDuels();
+    }
+
+    Future<void> accepter() async {
+      final erreur = await notifier.accepterDuel(d.id);
+      if (!context.mounted) return;
+      if (erreur != null) {
+        _signaler(context, erreur);
+      } else {
+        await ouvrir();
+      }
+    }
+
+    Future<void> quitter() async {
+      final erreur = await notifier.quitterDuel(d.id);
+      if (context.mounted) _signaler(context, erreur);
+    }
+
+    final ouvert = d.statut.ouvert;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Opacity(
+        opacity: ouvert ? 1 : 0.6,
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+          decoration: Fanzine.boite(
+            fond: d.monTour ? Couleurs.jaune : Couleurs.blanc,
+            ombre: ouvert ? 4 : 0,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.bolt, size: 24),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(
+                      texte,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                ],
+              ),
+              if (recu) ...[
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: BoutonFanzine(
+                        libelle: l10n.duelAccepter,
+                        compact: true,
+                        fond: Couleurs.blanc,
+                        onPressed: actif ? accepter : null,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: BoutonFanzine(
+                        libelle: l10n.duelRefuser,
+                        compact: true,
+                        fond: Couleurs.rose,
+                        onPressed: actif ? quitter : null,
+                      ),
+                    ),
+                  ],
+                ),
+              ] else if (d.statut == StatutDuel.propose)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton(
+                    style: TextButton.styleFrom(
+                      foregroundColor: Couleurs.encre,
+                      minimumSize: const Size(
+                        Fanzine.cibleMin,
+                        Fanzine.cibleMin,
+                      ),
+                    ),
+                    onPressed: actif ? quitter : null,
+                    child: Text(
+                      l10n.duelAnnuler,
+                      style: const TextStyle(
+                        decoration: TextDecoration.underline,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                )
+              else if (d.statut != StatutDuel.refuse &&
+                  d.statut != StatutDuel.annule) ...[
+                const SizedBox(height: 10),
+                BoutonFanzine(
+                  libelle: d.monTour ? l10n.duelJouer : l10n.duelVoir,
+                  icone: d.monTour ? Icons.play_arrow : Icons.visibility,
+                  compact: true,
+                  fond: d.monTour ? Couleurs.rouge : Couleurs.papier,
+                  onPressed: ouvrir,
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _LigneEchange extends ConsumerWidget {
   const _LigneEchange({required this.echange, required this.actif});
 
